@@ -8,7 +8,6 @@ import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { CaseCard } from "@/components/sections/CaseCard";
 import { Reviews } from "@/components/sections/Reviews";
-import { Contact } from "@/components/sections/Contact";
 import { FitGrid } from "@/components/fitness/FitGrid";
 import { FitFunnel } from "@/components/fitness/FitFunnel";
 import { FitPackages } from "@/components/fitness/FitPackages";
@@ -22,6 +21,7 @@ import { AiChat } from "@/components/sections/AiChat";
 import { FitHeroStats } from "@/components/fitness/FitHeroStats";
 import { FitCrm } from "@/components/fitness/FitCrm";
 import { FitScrollLit } from "@/components/fitness/FitScrollLit";
+import { FitOptin, FitOptinForm } from "@/components/fitness/FitOptin";
 
 /**
  * Landing per palestre e centri fitness. Non è nel menu, nel footer né nella sitemap e non va indicizzata:
@@ -82,6 +82,7 @@ export default function PalestrePage() {
   return (
     <div className="fit fit-page">
       <FitScrollLit />
+      <FitOptin />
       {/* barra in alto, al posto del menu del sito */}
       <div className="fit-bar fixed inset-x-0 top-0 z-50">
         <div className="container-x flex h-16 items-center justify-between gap-4">
@@ -468,10 +469,37 @@ export default function PalestrePage() {
 
       <Sep />
 
-      {/* CONTATTI */}
-      <div className="fit-band">
-        <Contact />
-      </div>
+      {/* CONTATTI: lo stesso modulo del popup, in pagina */}
+      <section id="contatti" aria-labelledby="fit-contact" className="fit-band relative isolate overflow-hidden py-20 lg:py-28">
+        <div className="fit-squares" aria-hidden="true" />
+        <div className="container-x relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <Reveal y={12} blur={0}>
+            <Kicker>Call gratuita · 30 minuti</Kicker>
+            <Title id="fit-contact">Prenota la tua <G>call gratuita</G>.</Title>
+            <p className="mt-5 max-w-lg text-[1.0625rem] text-white/70 fit-sub">Lasciaci i tuoi dati: subito dopo ti mostriamo un video di 4 minuti su come portiamo nuovi iscritti alle palestre, e scegli quando sentirci.</p>
+            <ul className="mt-6 grid max-w-md gap-2.5">
+              {(
+                [
+                  ["clock", "Ti richiamiamo entro 24 ore"],
+                  ["target", "Analizziamo palestra, zona e numeri"],
+                  ["shield", "Una sola palestra per zona"],
+                ] as const
+              ).map(([ic, t]) => (
+                <li key={t} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-white">
+                  <span className="fit-ico grid h-9 w-9 shrink-0 place-items-center rounded-lg"><Icon name={ic} className="h-4 w-4" strokeWidth={2.2} /></span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="fit-btn fit-btn--ghost mt-7">
+              <SocialIcon id="whatsapp" className="h-5 w-5 text-[#25d366]" /> Preferisci WhatsApp? Scrivici
+            </a>
+          </Reveal>
+          <Reveal y={16} blur={0} className="fit-answer relative rounded-3xl p-6 sm:p-8">
+            <FitOptinForm idPrefix="fop" />
+          </Reveal>
+        </div>
+      </section>
 
       <footer className="border-t border-fit-300/15 bg-black py-8">
         <div className="container-x flex flex-wrap items-center justify-between gap-4 text-[0.8125rem] text-white/50">

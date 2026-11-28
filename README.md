@@ -26,6 +26,8 @@ Su Vercel: nuovo progetto con **Root Directory = `triskell-agency`**.
 | Risultati | `/risultati` | Tutti i casi studio con scheda completa + muro dei numeri |
 | Chi siamo | `/chi-siamo` | Tomaso e William, presentazione cinematografica + metodo |
 | Contatti | `/contatti` | Form "Prenota la call gratuita" + FAQ |
+| Landing palestre | `/palestre` | Non indicizzata, fuori dal menu. Ogni "Prenota la call" apre il popup opt-in (`FitOptin.tsx`); dopo l'invio → `/palestre/video` |
+| VSL palestre | `/palestre/video` | Video YouTube non in elenco (`FIT_VSL_YOUTUBE_ID` in `src/lib/fitLead.ts`), capitoli, scelta dell'orario su WhatsApp, casi |
 | Legali | `/privacy`, `/cookie` | |
 
 I vecchi percorsi `/agency/*` del sito Ecosystem rimandano alle pagine nuove (`next.config.ts`).
@@ -40,5 +42,6 @@ I vecchi percorsi `/agency/*` del sito Ecosystem rimandano alle pagine nuove (`n
 | Colori, font | `src/styles/tokens.css` |
 | Sezioni nuove | `AgencyHero`, `ServiceMarquee`, `NumbersWall`, `ForWho`, `AiAgents` + `AgentConsole`, `Benefits`, `TeamTeaser`, `EcosystemLink`, `WebsitesTeaser` in `src/components/sections/` (stili in fondo a `globals.css`) |
 | Form contatti | `ContactForm.tsx` + `src/app/api/contact/route.ts` (vedi `.env.example`) |
+| Modulo palestre | `src/components/fitness/FitOptin.tsx` + `src/app/api/palestre/lead/route.ts` (Brevo/Supabase in `.env.example`) |
 
 Ogni animazione ha una versione ferma con `prefers-reduced-motion`.
