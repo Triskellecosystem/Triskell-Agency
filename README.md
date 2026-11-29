@@ -28,6 +28,7 @@ Su Vercel: nuovo progetto con **Root Directory = `triskell-agency`**.
 | Contatti | `/contatti` | Form "Prenota la call gratuita" + FAQ |
 | Landing palestre | `/palestre` | Non indicizzata, fuori dal menu. Ogni "Prenota la call" apre il popup opt-in (`FitOptin.tsx`); dopo l'invio → `/palestre/video` |
 | VSL palestre | `/palestre/video` | Video YouTube non in elenco (`FIT_VSL_YOUTUBE_ID` in `src/lib/fitLead.ts`), capitoli, scelta dell'orario su WhatsApp, casi |
+| Questionario palestre | `/palestre/questionario` | Non indicizzato. 12 domande a schermate per titolari e personal trainer (`src/lib/fitQuiz.ts`) + contatti; invio con `sendFitQuiz` (`src/lib/fitSubmit.ts`) → `/api/palestre/questionario` |
 | Legali | `/privacy`, `/cookie` | |
 
 I vecchi percorsi `/agency/*` del sito Ecosystem rimandano alle pagine nuove (`next.config.ts`).

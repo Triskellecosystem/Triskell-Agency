@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { getLenis } from "@/lib/lenis";
+import { sendFitLead } from "@/lib/fitSubmit";
 import { FIT_LIMITS, FIT_MEMBERS, FIT_VSL_PATH, validateFitLead, type FitLead, type FitLeadErrors, type FitLeadField } from "@/lib/fitLead";
 
 const EMPTY: FitLead = { name: "", gym: "", city: "", email: "", phone: "", members: "", consent: false, website: "" };
@@ -42,8 +43,7 @@ export function FitOptinForm({ idPrefix = "fo", onDone }: { idPrefix?: string; o
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/palestre/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
-      if (!res.ok) throw new Error(String(res.status));
+      await sendFitLead(v);
       try {
         sessionStorage.setItem("fit-lead", JSON.stringify({ name: v.name.trim().split(/\s+/)[0], gym: v.gym.trim() }));
       } catch {}

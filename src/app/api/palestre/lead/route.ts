@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateFitLead, type FitLead } from "@/lib/fitLead";
+import { deliver } from "../_deliver";
 
 export const runtime = "nodejs";
 
@@ -39,43 +40,18 @@ export async function POST(req: Request) {
   };
   console.info("[palestre-lead]", JSON.stringify(lead));
 
-  const delivered: string[] = [];
-
-  if (process.env.BREVO_API_KEY) {
-    try {
-      const [first, ...rest] = lead.name.split(/\s+/);
-      const listId = Number(process.env.BREVO_LIST_ID);
-      const res = await fetch("https://api.brevo.com/v3/contacts", {
-        method: "POST",
-        headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
-        body: JSON.stringify({
-          email: lead.email,
-          updateEnabled: true,
-          ...(Number.isFinite(listId) && listId > 0 ? { listIds: [listId] } : {}),
-          attributes: { FIRSTNAME: first, LASTNAME: rest.join(" "), PALESTRA: lead.gym, CITTA: lead.city, TELEFONO: lead.phone, ISCRITTI: lead.members },
-        }),
-      });
-      if (res.ok || res.status === 204) delivered.push("brevo");
-      else console.error("[palestre-lead] brevo", res.status, await res.text());
-    } catch (err) {
-      console.error("[palestre-lead] brevo", err);
-    }
-  }
-
-  if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-    try {
-      const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-      const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/fit_leads`, {
-        method: "POST",
-        headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json", prefer: "return=minimal" },
-        body: JSON.stringify(lead),
-      });
-      if (res.ok) delivered.push("supabase");
-      else console.error("[palestre-lead] supabase", res.status, await res.text());
-    } catch (err) {
-      console.error("[palestre-lead] supabase", err);
-    }
-  }
+  const [first, ...rest] = lead.name.split(/\s+/);
+  const delivered = await deliver(
+    {
+      email: lead.email,
+      firstName: first ?? "",
+      lastName: rest.join(" "),
+      attributes: { PALESTRA: lead.gym, CITTA: lead.city, TELEFONO: lead.phone, ISCRITTI: lead.members },
+      table: "fit_leads",
+      row: lead,
+    },
+    "palestre-lead",
+  );
 
   return NextResponse.json({ ok: true, delivered });
 }
