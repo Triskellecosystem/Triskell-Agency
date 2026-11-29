@@ -5,7 +5,9 @@ import Image from "next/image";
 import { Icon } from "@/components/ui/Icon";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { site } from "@/content/site";
-import { FIT_VSL_YOUTUBE_ID } from "@/lib/fitLead";
+import Link from "next/link";
+import { FIT_VSL_YOUTUBE_ID, readFitLocal, saveFitLocal } from "@/lib/fitLead";
+import { FIT_QUIZ_PATH } from "@/lib/fitQuiz";
 
 const CHAPTERS = [
   { t: 0, label: "Per chi è" },
@@ -21,11 +23,10 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 function useLead() {
   const [lead, setLead] = useState<{ name?: string; gym?: string }>({});
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem("fit-lead");
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (raw) setLead(JSON.parse(raw));
-    } catch {}
+    const l = readFitLocal();
+    saveFitLocal({ sawVideo: true });
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLead({ name: l.firstName, gym: l.gym });
   }, []);
   return lead;
 }
@@ -98,6 +99,13 @@ export function FitVslBook() {
       <p className="max-w-md text-center text-[0.875rem] text-white/60">
         Preferisci aspettare? Ti chiamiamo noi entro 24 ore al numero che ci hai lasciato.
       </p>
+      <div className="mt-4 w-full max-w-xl rounded-2xl border border-fit-300/25 bg-black/30 p-4 text-center sm:p-5">
+        <p className="text-[0.9375rem] font-semibold text-white">Vuoi arrivare alla call già preparati?</p>
+        <p className="mt-1 text-[0.8125rem] text-white/60">Rispondi a 12 domande veloci su palestra, budget e obiettivi: ci bastano 2 minuti.</p>
+        <Link href={FIT_QUIZ_PATH} className="fit-btn fit-btn--ghost fit-btn--sm mt-3">
+          <Icon name="check" className="h-4 w-4" strokeWidth={2.8} /> Compila il questionario
+        </Link>
+      </div>
     </div>
   );
 }

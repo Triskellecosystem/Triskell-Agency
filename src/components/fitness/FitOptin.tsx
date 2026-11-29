@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { getLenis } from "@/lib/lenis";
 import { sendFitLead } from "@/lib/fitSubmit";
-import { FIT_LIMITS, FIT_MEMBERS, FIT_VSL_PATH, validateFitLead, type FitLead, type FitLeadErrors, type FitLeadField } from "@/lib/fitLead";
+import { FIT_LIMITS, FIT_MEMBERS, FIT_VSL_PATH, saveFitLocal, validateFitLead, type FitLead, type FitLeadErrors, type FitLeadField } from "@/lib/fitLead";
 
 const EMPTY: FitLead = { name: "", gym: "", city: "", email: "", phone: "", members: "", consent: false, website: "" };
 const ORDER: FitLeadField[] = ["name", "gym", "city", "email", "phone", "members", "consent"];
@@ -44,9 +44,8 @@ export function FitOptinForm({ idPrefix = "fo", onDone }: { idPrefix?: string; o
     setStatus("sending");
     try {
       await sendFitLead(v);
-      try {
-        sessionStorage.setItem("fit-lead", JSON.stringify({ name: v.name.trim().split(/\s+/)[0], gym: v.gym.trim() }));
-      } catch {}
+      const [firstName, ...rest] = v.name.trim().split(/\s+/);
+      saveFitLocal({ firstName, lastName: rest.join(" "), gym: v.gym.trim(), city: v.city.trim(), email: v.email.trim(), phone: v.phone.trim() });
       onDone?.();
       router.push(FIT_VSL_PATH);
     } catch {

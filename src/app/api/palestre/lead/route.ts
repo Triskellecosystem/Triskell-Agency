@@ -49,6 +49,21 @@ export async function POST(req: Request) {
       attributes: { PALESTRA: lead.gym, CITTA: lead.city, TELEFONO: lead.phone, ISCRITTI: lead.members },
       table: "fit_leads",
       row: lead,
+      notify: {
+        subject: `Nuovo contatto palestre: ${lead.name} (${lead.gym}, ${lead.city})`,
+        lines: [
+          "Nuova richiesta di call dalla landing palestre (popup opt-in).",
+          "",
+          `Nome: ${lead.name}`,
+          `Palestra: ${lead.gym}`,
+          `Città: ${lead.city}`,
+          `Telefono: ${lead.phone}`,
+          `Email: ${lead.email}`,
+          `Iscritti attivi: ${lead.members}`,
+          "",
+          "Rispondi a questa email per scrivergli direttamente.",
+        ],
+      },
     },
     "palestre-lead",
   );

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { site } from "@/content/site";
-import { FIT_VSL_PATH } from "@/lib/fitLead";
+import { FIT_VSL_PATH, readFitLocal, saveFitLocal } from "@/lib/fitLead";
 import { sendFitQuiz } from "@/lib/fitSubmit";
 import {
   OTHER_ID,
@@ -21,6 +21,13 @@ const N = QUIZ.length;
 const EMPTY_CONTACT: QuizContact = { firstName: "", lastName: "", phone: "", email: "", business: "", consent: false, website: "" };
 const KEYS = "123456789";
 
+/** WhatsApp con il messaggio già scritto dopo il questionario. */
+function waAfterQuiz(c: QuizContact) {
+  const who = [c.firstName.trim(), c.business.trim() ? `di ${c.business.trim()}` : ""].filter(Boolean).join(" ");
+  const text = `Ciao Triskell! Sono ${who || "…"}. Ho compilato il questionario e vorrei fissare la call gratuita di 30 minuti. Sono libero:`;
+  return `${site.brand.whatsapp}?text=${encodeURIComponent(text)}`;
+}
+
 /**
  * Questionario a schermate per titolari di palestre e personal trainer.
  * step -1 = introduzione · 0..N-1 = domande · N = contatti · N+1 = grazie.
@@ -35,6 +42,23 @@ export function FitQuiz() {
   const otherRef = useRef<HTMLTextAreaElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
+  const [sawVideo, setSawVideo] = useState(false);
+
+  // Se arriva dal popup o dalla VSL, nome e contatti sono già compilati.
+  useEffect(() => {
+    const l = readFitLocal();
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setSawVideo(!!l.sawVideo);
+    setContact((c) => ({
+      ...c,
+      firstName: c.firstName || l.firstName || "",
+      lastName: c.lastName || l.lastName || "",
+      phone: c.phone || l.phone || "",
+      email: c.email || l.email || "",
+      business: c.business || [l.gym, l.city].filter(Boolean).join(", "),
+    }));
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
 
   const q = step >= 0 && step < N ? QUIZ[step] : null;
   const opts = useMemo(() => (q ? optionsOf(q, answers) : []), [q, answers]);
@@ -114,9 +138,7 @@ export function FitQuiz() {
     setStatus("sending");
     try {
       await sendFitQuiz(answers, contact);
-      try {
-        sessionStorage.setItem("fit-lead", JSON.stringify({ name: contact.firstName.trim(), gym: contact.business.trim() }));
-      } catch {}
+      saveFitLocal({ firstName: contact.firstName.trim(), lastName: contact.lastName.trim(), email: contact.email.trim(), phone: contact.phone.trim(), gym: contact.business.trim() || undefined });
       setStatus("idle");
       go(N + 1);
     } catch {
@@ -294,15 +316,29 @@ export function FitQuiz() {
               Grazie{contact.firstName.trim() ? `, ${contact.firstName.trim()}` : ""}! <span className="fit-glow">Ci sentiamo presto.</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[1rem] leading-relaxed text-white/70">
-              Abbiamo ricevuto le tue risposte: le guardiamo e ti contattiamo entro 24 ore per fissare la call gratuita. Nel frattempo guarda il video di 4 minuti su come portiamo nuovi iscritti alle palestre.
+              Abbiamo ricevuto le tue risposte: le guardiamo e ti contattiamo entro 24 ore per fissare la call gratuita.{" "}
+              {sawVideo ? "Se preferisci, scegli subito l'orario su WhatsApp." : "Nel frattempo guarda il video di 4 minuti su come portiamo nuovi iscritti alle palestre."}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href={FIT_VSL_PATH} className="fit-btn fit-btn--pulse">
-                <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Guarda il video
-              </Link>
-              <a href={site.brand.whatsapp} target="_blank" rel="noopener noreferrer" className="fit-btn fit-btn--ghost">
-                <SocialIcon id="whatsapp" className="h-5 w-5 text-[#25d366]" /> Scrivici su WhatsApp
-              </a>
+              {sawVideo ? (
+                <>
+                  <a href={waAfterQuiz(contact)} target="_blank" rel="noopener noreferrer" className="fit-btn fit-btn--pulse">
+                    <SocialIcon id="whatsapp" className="h-5 w-5" /> Scegli l&apos;orario su WhatsApp
+                  </a>
+                  <Link href={FIT_VSL_PATH} className="fit-btn fit-btn--ghost">
+                    <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Rivedi il video
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link href={FIT_VSL_PATH} className="fit-btn fit-btn--pulse">
+                    <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Guarda il video
+                  </Link>
+                  <a href={waAfterQuiz(contact)} target="_blank" rel="noopener noreferrer" className="fit-btn fit-btn--ghost">
+                    <SocialIcon id="whatsapp" className="h-5 w-5 text-[#25d366]" /> Scegli l&apos;orario su WhatsApp
+                  </a>
+                </>
+              )}
             </div>
           </div>
         )}

@@ -48,6 +48,21 @@ export async function POST(req: Request) {
       },
       table: "fit_quiz",
       row: { ...contact, answers: a, summary: quizSummary(a), source: "questionario-palestre" },
+      notify: {
+        subject: `Nuovo questionario palestre: ${contact.firstName} ${contact.lastName}${contact.business ? ` (${contact.business})` : ""}`,
+        lines: [
+          "Nuovo questionario compilato su /palestre/questionario.",
+          "",
+          `Nome: ${contact.firstName} ${contact.lastName}`,
+          `Attività: ${contact.business || "—"}`,
+          `Telefono: ${contact.phone}`,
+          `Email: ${contact.email}`,
+          "",
+          ...QUIZ.map((q) => `${q.title} ${answers[q.id] ?? "—"}`),
+          "",
+          "Rispondi a questa email per scrivergli direttamente.",
+        ],
+      },
     },
     "palestre-quiz",
   );

@@ -41,3 +41,35 @@ export function validateFitLead(v: Partial<FitLead>): FitLeadErrors {
 export const FIT_VSL_PATH = "/palestre/video";
 /** Video YouTube (non in elenco) della VSL. */
 export const FIT_VSL_YOUTUBE_ID = "3Zy9UmT1oPw";
+
+/** Dati del contatto ricordati nella sessione del browser, per collegare le pagine del flusso (popup → video → questionario). */
+export interface FitLocalLead {
+  firstName?: string;
+  lastName?: string;
+  gym?: string;
+  city?: string;
+  email?: string;
+  phone?: string;
+  /** Ha già aperto la pagina della VSL */
+  sawVideo?: boolean;
+}
+const LOCAL_KEY = "fit-lead";
+
+export function readFitLocal(): FitLocalLead {
+  try {
+    const raw = sessionStorage.getItem(LOCAL_KEY);
+    if (!raw) return {};
+    const v = JSON.parse(raw) as FitLocalLead & { name?: string };
+    // compatibilità con la versione precedente ({ name, gym })
+    if (v.name && !v.firstName) v.firstName = v.name;
+    return v;
+  } catch {
+    return {};
+  }
+}
+
+export function saveFitLocal(patch: FitLocalLead) {
+  try {
+    sessionStorage.setItem(LOCAL_KEY, JSON.stringify({ ...readFitLocal(), ...patch }));
+  } catch {}
+}
