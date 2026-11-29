@@ -19,7 +19,7 @@ export async function deliver(d: FitDelivery, tag: string): Promise<string[]> {
   const delivered: string[] = [];
   if (process.env.BREVO_API_KEY) {
     try {
-      const listId = Number(process.env.BREVO_LIST_ID);
+      const listId = Number(process.env.BREVO_LIST_ID || 8); // 8 = Lista Contatti Optin Palestre (fa partire la sequenza di benvenuto)
       const create = (attributes: Record<string, string>) =>
         fetch("https://api.brevo.com/v3/contacts", {
           method: "POST",
