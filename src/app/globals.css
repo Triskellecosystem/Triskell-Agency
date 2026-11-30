@@ -3057,3 +3057,9 @@ body:has(.fit-page) .triski-root { --color-gold-300: #a6ff00; --color-gold-200: 
 @keyframes fit-quiz-in { from { opacity: 0; transform: translateX(40px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes fit-quiz-back { from { opacity: 0; transform: translateX(-40px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .fit-quiz-in, .fit-quiz-back { animation: none; } .fit-opt:hover { transform: none; } }
+/* riprese: prima → dopo */
+.fit-ba-arrow { color: #000; background: #a6ff00; box-shadow: 0 0 22px -2px rgb(166 255 0 / 0.8); animation: fit-ba 1.6s ease-in-out infinite; }
+@keyframes fit-ba { 50% { transform: translateX(4px); } }
+.fit-shoots-sec .fit-phone.aspect-\[9\/16\] { height: auto !important; width: 100% !important; }
+@media (max-width: 639px) { .fit-ba-arrow { width: 1.75rem; height: 1.75rem; } .fit-ba p { font-size: 0.5625rem; letter-spacing: 0.1em; } }
+@media (prefers-reduced-motion: reduce) { .fit-ba-arrow { animation: none; } }

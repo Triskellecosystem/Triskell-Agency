@@ -10,7 +10,6 @@ import { CaseCard } from "@/components/sections/CaseCard";
 import { Reviews } from "@/components/sections/Reviews";
 import { FitGrid } from "@/components/fitness/FitGrid";
 import { FitFunnel } from "@/components/fitness/FitFunnel";
-import { FitPackages } from "@/components/fitness/FitPackages";
 import { FitShoots } from "@/components/fitness/FitShoots";
 import { FitFaq } from "@/components/fitness/FitFaq";
 import { FitCompare } from "@/components/fitness/FitCompare";
@@ -29,7 +28,7 @@ import { FitOptin, FitOptinForm } from "@/components/fitness/FitOptin";
  */
 export const metadata: Metadata = {
   title: "Più iscritti per la tua palestra",
-  description: "Social, campagne e automazioni pensati per palestre e centri fitness: casi studio reali, pacchetti da 6 mesi e riprese in palestra.",
+  description: "Social, campagne e automazioni pensati per palestre e centri fitness: casi studio reali, segretaria AI, CRM e riprese in palestra.",
   robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
 };
 
@@ -290,23 +289,6 @@ export default function PalestrePage() {
 
       <Sep />
 
-      {/* PACCHETTI */}
-      <section id="pacchetti" aria-labelledby="fit-pack" className="fit-bg-stage relative isolate overflow-hidden py-20 lg:py-28">
-        <div className="fit-squares" aria-hidden="true" />
-        <div className="container-x relative">
-          <Reveal y={12} blur={0} className="text-center">
-            <Kicker>I pacchetti</Kicker>
-            <Title id="fit-pack" className="mx-auto max-w-3xl">Social + Campagne, <G>in base ai contenuti</G> che ti servono.</Title>
-            <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] text-white/70 fit-sub">Scegli quanti contenuti al mese vuoi pubblicare: le campagne e la gestione crescono insieme. Con il pacchetto da 6 mesi hai la scontistica maggiore.</p>
-          </Reveal>
-          <Reveal y={12} blur={0} className="mt-10">
-            <FitPackages />
-          </Reveal>
-        </div>
-      </section>
-
-      <Sep />
-
       {/* SEGRETARIA AI */}
       <section aria-labelledby="fit-ai" className="fit-bg-aurora fit-ai relative isolate overflow-hidden py-14 lg:py-16">
         <div className="fit-squares" aria-hidden="true" />
@@ -356,7 +338,7 @@ export default function PalestrePage() {
             </Reveal>
           </div>
           <Reveal from="right" blur={0} className="mx-auto w-full max-w-[21rem]">
-            <AiChat chat={fit.chat} bot="Segretaria AI" />
+            <AiChat chat={fit.chat} bot="Clara · Segretaria AI" />
           </Reveal>
         </div>
       </section>

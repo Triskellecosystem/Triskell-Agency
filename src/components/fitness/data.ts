@@ -36,11 +36,11 @@ export const fit = {
 
   /** Chat dimostrativa della segretaria AI per una palestra (stessa grafica dell'agency). */
   chat: {
-    name: "La Tua Palestra",
-    status: "Segretaria AI · risponde H24",
+    name: "Clara · Segretaria AI",
+    status: "risponde H24 per la tua palestra",
     lead: "Nuovo contatto da Meta Ads",
     messages: [
-      { from: "ai", text: "Ciao! Sono l'assistente de La Tua Palestra 💪 Ho visto che ti interessa la prova gratuita.", time: "21:14" },
+      { from: "ai", text: "Ciao! Sono Clara, l'assistente della palestra 💪 Ho visto che ti interessa la prova gratuita.", time: "21:14" },
       { from: "ai", text: "In che fascia oraria preferisci essere richiamato?", time: "21:14" },
       { from: "user", text: "Domani dopo le 18, grazie!", time: "21:16" },
       { from: "ai", text: "Perfetto! Ti chiamiamo domani tra le 18 e le 19. A presto!", time: "21:16" },
@@ -54,7 +54,6 @@ export const fit = {
     { q: "Quanto devo investire in pubblicità?", a: "Dipende dalla zona e dagli obiettivi. Nei nostri casi fitness il budget va da circa 200–250€ a circa 700€ al mese, a parte il nostro lavoro. Lo definiamo insieme in call." },
     { q: "Devo registrare io i video?", a: "Scegli tu: veniamo noi in palestra a girare, oppure registri tu con script pronti e indicazioni passo passo. L'editing lo facciamo sempre noi." },
     { q: "In quanto tempo arrivano i primi contatti?", a: "Le campagne iniziano a portare contatti già dalle prime settimane. Per avere un sistema stabile e numeri affidabili servono alcuni mesi di rodaggio: per questo consigliamo almeno 6 mesi." },
-    { q: "Perché il pacchetto da 6 mesi conviene?", a: "Perché ti diamo una scontistica maggiore e perché in 6 mesi c'è il tempo di costruire il profilo, ottimizzare le campagne e vedere i risultati crescere davvero." },
     { q: "Chi risponde ai contatti che arrivano?", a: "Con la segretaria AI ogni contatto riceve subito un messaggio su WhatsApp, anche di sera e nel weekend. Tu trovi nome, richiesta e orario in cui richiamarlo." },
   ],
 };

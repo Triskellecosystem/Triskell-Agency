@@ -39,45 +39,65 @@ function Clip({ c, sound, onSound }: { c: Clip; sound: boolean; onSound: () => v
   );
 }
 
-/** Riprese: veniamo noi in palestra oppure registri tu. Interruttore con i video veri, nel loro formato e con audio. */
+/** Riprese: le due modalità una sotto l'altra, già visibili senza cliccare. In "Registri tu" il prima → dopo affiancato. */
 export function FitShoots({ heading }: { heading?: React.ReactNode }) {
-  const [m, setM] = useState(0);
-  const [sound, setSound] = useState<number | null>(null);
-  const mode = MODES[m]!;
+  const [sound, setSound] = useState<string | null>(null);
+  const toggle = (src: string) => setSound((s) => (s === src ? null : src));
+  const [noi, tu] = [MODES[0]!, MODES[1]!];
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
-      <div>
-        {heading && <div className="mb-6">{heading}</div>}
-        <div className="grid gap-2 sm:grid-cols-2">
-          {MODES.map((x, i) => (
-            <button key={x.id} type="button" onClick={() => { setM(i); setSound(null); }} aria-pressed={m === i} className={cn("fit-tab flex items-center gap-3 rounded-xl px-4 py-3 text-left", m === i && "fit-tab--on")}>
-              <Icon name={x.icon} className="h-5 w-5 shrink-0" strokeWidth={2} />
-              <span className="text-[0.9375rem] font-bold">{x.label}</span>
-            </button>
-          ))}
-        </div>
-        <div key={mode.id} className="fit-fade mt-5">
-          <h3 className="fit-h text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{mode.title}</h3>
-          <ul className="mt-4 space-y-2.5">
-            {mode.points.map((p) => (
-              <li key={p} className="flex items-center gap-3 text-[1rem] text-white/80">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-4 w-4" strokeWidth={3} /></span>
-                {p}
+    <div>
+      {heading && <div className="mb-8 text-center [&_h2]:mx-auto">{heading}</div>}
+
+      {/* 1 · VENIAMO NOI */}
+      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <div>
+          <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={noi.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 1 · {noi.label}</p>
+          <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{noi.title}</h3>
+          <ul className="mt-4 space-y-2">
+            {noi.points.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-[0.9375rem] text-white/80">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>{p}
               </li>
             ))}
           </ul>
-          <p className="mt-5 text-[0.875rem] text-white/50">In entrambi i casi la qualità resta la stessa: cambia solo quanto tempo ci metti tu.</p>
+        </div>
+        <div className="mx-auto grid w-full max-w-[min(32rem,100%)] grid-cols-2 gap-3">
+          {noi.clips.map((c) => <Clip key={c.src} c={c} sound={sound === c.src} onSound={() => toggle(c.src)} />)}
+        </div>
+      </div>
+
+      <div className="my-10 flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-white/45">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-fit-300/40" />oppure<span className="h-px flex-1 bg-gradient-to-l from-transparent to-fit-300/40" />
+      </div>
+
+      {/* 2 · REGISTRI TU: prima → dopo */}
+      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+        <div>
+          <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={tu.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 2 · {tu.label}</p>
+          <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{tu.title}</h3>
+          <ul className="mt-4 space-y-2">
+            {tu.points.map((p) => (
+              <li key={p} className="flex items-center gap-3 text-[0.9375rem] text-white/80">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>{p}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[0.875rem] text-white/50">Guarda la differenza: a sinistra il video girato col telefono, a destra lo stesso video dopo il nostro montaggio.</p>
           <Link href="#contatti" className="fit-btn fit-btn--pulse mt-6">
             <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Prenota la call gratuita
           </Link>
         </div>
-      </div>
-      <div key={mode.id + "v"} className={cn("fit-fade mx-auto grid w-full gap-4 lg:mt-12", mode.clips[0]!.wide ? "max-w-[min(30rem,100%)]" : "w-fit grid-cols-2 justify-center gap-5")}>
-        {mode.clips.map((c, i) => (
-          <div key={c.src} className={cn(mode.clips[0]!.wide ? (i ? "ml-[12%]" : "mr-[12%]") : i ? "translate-y-6" : "")}>
-            <Clip c={c} sound={sound === i} onSound={() => setSound((s) => (s === i ? null : i))} />
+        <div className="fit-ba mx-auto grid w-full max-w-[26rem] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+          <div>
+            <p className="mb-2 text-center text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-white/55">Prima</p>
+            <Clip c={tu.clips[0]!} sound={sound === tu.clips[0]!.src} onSound={() => toggle(tu.clips[0]!.src)} />
           </div>
-        ))}
+          <span className="fit-ba-arrow grid h-10 w-10 place-items-center rounded-full"><Icon name="arrow-right" className="h-5 w-5" strokeWidth={2.6} /></span>
+          <div>
+            <p className="mb-2 text-center text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-fit-300">Dopo · editato da noi</p>
+            <Clip c={tu.clips[1]!} sound={sound === tu.clips[1]!.src} onSound={() => toggle(tu.clips[1]!.src)} />
+          </div>
+        </div>
       </div>
     </div>
   );

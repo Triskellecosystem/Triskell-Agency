@@ -65,7 +65,7 @@ export function AiChat({ chat, bot = "Irelia" }: { chat?: typeof site.ai.chat; b
     <div className="w-full overflow-hidden rounded-[1.1rem] border border-white/10 bg-[#0b141a]">
       <div className="flex items-center gap-2.5 bg-[#1f2c34] px-4 py-3">
         <span className="grid h-9 w-9 place-items-center rounded-full font-display text-[0.875rem] font-bold text-white" style={{ background: "linear-gradient(135deg,#f9d7c5,#c98a6b)" }}>
-          A
+          {c.name.charAt(0)}
         </span>
         <div className="leading-tight">
           <p className="text-[0.875rem] font-semibold text-white">{c.name}</p>
