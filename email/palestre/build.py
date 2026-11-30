@@ -6,7 +6,7 @@ Genera 4 file HTML (stile nero/verde della landing) da incollare in Brevo, edito
   3-casi-reali.html dopo 4 giorni
   4-la-call.html    dopo 7 giorni
 Uso: python3 email/palestre/build.py  (scrive gli HTML accanto a questo file)
-Dati dei casi: copione della VSL (portfolio verificato). Variabili Brevo: {{ contact.FIRSTNAME }}, {{ contact.PALESTRA }}, {{ unsubscribe }}.
+Dati dei casi: copione della VSL (portfolio verificato). Variabili Brevo: {{ contact.FIRSTNAME }} e {{ unsubscribe }}.
 """
 from pathlib import Path
 from urllib.parse import quote
@@ -19,8 +19,8 @@ CARD = "#0b130a"
 TEXT = "#e9f0e4"
 MUTED = "#9aa894"
 FONT = "Arial, Helvetica, sans-serif"
-NAME = '{{ contact.FIRSTNAME | default : "" }}'
-GYM = "{{ contact.PALESTRA | default : 'il tuo centro' }}"
+NAME = "{{ contact.FIRSTNAME }}"
+GYM = "il tuo centro"
 WA_TEXT = "Ciao Triskell! Ho ricevuto la vostra email e vorrei fissare la call gratuita di 30 minuti. Sono libero:"
 WA = f"https://wa.me/393484301500?text={quote(WA_TEXT)}"
 

@@ -31,8 +31,10 @@ function waAfterQuiz(c: QuizContact) {
 /**
  * Questionario a schermate per titolari di palestre e personal trainer.
  * step -1 = introduzione · 0..N-1 = domande · N = contatti · N+1 = grazie.
+ * `embedded`: dentro la pagina della VSL (sotto la prenotazione della call). I tasti 1–9/Invio funzionano solo
+ * quando il questionario è sullo schermo, la pagina non scorre da sola al caricamento e "Rivedi il video" torna su.
  */
-export function FitQuiz() {
+export function FitQuiz({ embedded = false }: { embedded?: boolean }) {
   const [step, setStep] = useState(-1);
   const [dir, setDir] = useState<1 | -1>(1);
   const [answers, setAnswers] = useState<QuizAnswers>({});
@@ -42,13 +44,14 @@ export function FitQuiz() {
   const otherRef = useRef<HTMLTextAreaElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
-  const [sawVideo, setSawVideo] = useState(false);
+  const [sawVideo, setSawVideo] = useState(embedded);
+  const moved = useRef(false);
 
   // Se arriva dal popup o dalla VSL, nome e contatti sono già compilati.
   useEffect(() => {
     const l = readFitLocal();
     /* eslint-disable react-hooks/set-state-in-effect */
-    setSawVideo(!!l.sawVideo);
+    setSawVideo(embedded || !!l.sawVideo);
     setContact((c) => ({
       ...c,
       firstName: c.firstName || l.firstName || "",
@@ -58,7 +61,7 @@ export function FitQuiz() {
       business: c.business || [l.gym, l.city].filter(Boolean).join(", "),
     }));
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [embedded]);
 
   const q = step >= 0 && step < N ? QUIZ[step] : null;
   const opts = useMemo(() => (q ? optionsOf(q, answers) : []), [q, answers]);
@@ -73,8 +76,10 @@ export function FitQuiz() {
   }, [step]);
 
   useEffect(() => {
+    // nella pagina della VSL non spostare la pagina al caricamento, solo quando si cambia domanda
+    if (embedded && !moved.current) { moved.current = true; return; }
     topRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, [step]);
+  }, [step, embedded]);
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -107,6 +112,10 @@ export function FitQuiz() {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (embedded) {
+        const r = topRef.current?.getBoundingClientRect();
+        if (!r || r.top > window.innerHeight * 0.6 || r.bottom < window.innerHeight * 0.4) return;
+      }
       if (step === -1 && e.key === "Enter") { e.preventDefault(); go(0); return; }
       if (!q) return;
       const all = [...opts.map((o) => o.id), ...(q.other ? [OTHER_ID] : [])];
@@ -184,13 +193,21 @@ export function FitQuiz() {
         {step === -1 && (
           <div className="text-center">
             <p className="fit-kicker inline-flex items-center gap-2 rounded-md px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.2em]">
-              <span className="h-1.5 w-1.5 rounded-sm bg-fit-300 shadow-[0_0_8px_#a6ff00]" />Questionario · 2 minuti
+              <span className="h-1.5 w-1.5 rounded-sm bg-fit-300 shadow-[0_0_8px_#a6ff00]" />{embedded ? "Prima della call · 2 minuti" : "Questionario · 2 minuti"}
             </p>
-            <h1 className="fit-h mx-auto mt-5 max-w-2xl text-[clamp(2rem,1.3rem+3vw,3.75rem)] leading-[0.95] text-white">
-              Scopri cosa serve alla tua attività per avere <span className="fit-glow">più clienti</span>
-            </h1>
+            {embedded ? (
+              <h2 id="vsl-quiz" className="fit-h mx-auto mt-5 max-w-2xl text-[clamp(1.75rem,1.2rem+2.2vw,3rem)] leading-[1] text-white">
+                Arriva alla call <span className="fit-glow">già preparato</span>
+              </h2>
+            ) : (
+              <h1 className="fit-h mx-auto mt-5 max-w-2xl text-[clamp(2rem,1.3rem+3vw,3.75rem)] leading-[0.95] text-white">
+                Scopri cosa serve alla tua attività per avere <span className="fit-glow">più clienti</span>
+              </h1>
+            )}
             <p className="mx-auto mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-white/70">
-              {N} domande veloci su palestra, studio o attività da personal trainer. Poi ti diciamo con sincerità se e come possiamo aiutarti.
+              {embedded
+                ? `Rispondi a ${N} domande veloci su palestra, budget e obiettivi: così nella call andiamo dritti al punto e ti diciamo con sincerità se e come possiamo aiutarti.`
+                : `${N} domande veloci su palestra, studio o attività da personal trainer. Poi ti diciamo con sincerità se e come possiamo aiutarti.`}
             </p>
             <button type="button" onClick={() => go(0)} className="fit-btn fit-btn--pulse mt-8">
               Inizia il questionario <Icon name="arrow-right" className="h-5 w-5" strokeWidth={2.4} />
@@ -325,9 +342,15 @@ export function FitQuiz() {
                   <a href={waAfterQuiz(contact)} target="_blank" rel="noopener noreferrer" className="fit-btn fit-btn--pulse">
                     <SocialIcon id="whatsapp" className="h-5 w-5" /> Scegli l&apos;orario su WhatsApp
                   </a>
-                  <Link href={FIT_VSL_PATH} className="fit-btn fit-btn--ghost">
-                    <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Rivedi il video
-                  </Link>
+                  {embedded ? (
+                    <a href="#video" className="fit-btn fit-btn--ghost">
+                      <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Rivedi il video
+                    </a>
+                  ) : (
+                    <Link href={FIT_VSL_PATH} className="fit-btn fit-btn--ghost">
+                      <Icon name="play" className="h-5 w-5" strokeWidth={2.4} /> Rivedi il video
+                    </Link>
+                  )}
                 </>
               ) : (
                 <>

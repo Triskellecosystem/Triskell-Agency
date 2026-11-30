@@ -10,6 +10,7 @@ import { FitGrid } from "@/components/fitness/FitGrid";
 import { FitScrollLit } from "@/components/fitness/FitScrollLit";
 import { fit } from "@/components/fitness/data";
 import { FitVslBook, FitVslPlayer, FitVslTitle } from "@/components/fitness/FitVsl";
+import { FitQuiz } from "@/components/fitness/FitQuiz";
 
 /**
  * Pagina della VSL per palestre: ci si arriva dopo aver compilato il modulo della landing /palestre.
@@ -54,7 +55,7 @@ export default function PalestreVideoPage() {
       </div>
 
       {/* VIDEO */}
-      <section aria-labelledby="vsl-title" className="fit-hero relative isolate overflow-hidden pb-16 pt-24 lg:pb-20 lg:pt-28">
+      <section id="video" aria-labelledby="vsl-title" className="fit-hero relative isolate overflow-hidden pb-16 pt-24 lg:pb-20 lg:pt-28">
         <FitGrid />
         <span aria-hidden="true" className="fit-hero-glow" />
         <div className="container-x relative">
@@ -108,6 +109,14 @@ export default function PalestreVideoPage() {
               <FitVslBook />
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* QUESTIONARIO: dopo la prenotazione, per arrivare alla call già preparati */}
+      <section id="questionario" aria-label="Questionario prima della call" className="fit-hero relative isolate scroll-mt-16 overflow-hidden py-16 lg:py-20">
+        <FitGrid />
+        <div className="container-x relative">
+          <FitQuiz embedded />
         </div>
       </section>
 
