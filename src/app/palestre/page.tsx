@@ -9,11 +9,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { CaseCard } from "@/components/sections/CaseCard";
 import { Reviews } from "@/components/sections/Reviews";
 import { FitGrid } from "@/components/fitness/FitGrid";
-import { FitFunnel } from "@/components/fitness/FitFunnel";
 import { FitShoots } from "@/components/fitness/FitShoots";
 import { FitFaq } from "@/components/fitness/FitFaq";
 import { FitCompare } from "@/components/fitness/FitCompare";
-import { FitProfilePhone } from "@/components/fitness/FitProfilePhone";
 import { FitTilt } from "@/components/fitness/FitTilt";
 import { fit } from "@/components/fitness/data";
 import { AiChat } from "@/components/sections/AiChat";
@@ -189,12 +187,66 @@ export default function PalestrePage() {
 
       <Sep />
 
+      {/* CASI STUDIO */}
+      <section id="risultati" aria-labelledby="fit-cases" className="fit-bg-glow relative isolate scroll-mt-16 overflow-hidden py-20 lg:py-28">
+        <div className="fit-squares" aria-hidden="true" />
+        <div className="container-x relative">
+          <Reveal y={12} blur={0} className="max-w-3xl">
+            <Kicker>Casi studio fitness</Kicker>
+            <Title id="fit-cases">Palestre vere, <G>numeri veri</G>.</Title>
+            <p className="mt-4 max-w-2xl text-[1.0625rem] text-white/70 fit-sub">Solo progetti nel mondo fitness e wellness. Apri ogni caso per vedere la sfida, cosa abbiamo fatto e i risultati.</p>
+          </Reveal>
+          <Reveal y={0} blur={0} className="mt-10">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {cases.map((c, i) => (
+                <li key={c.id} className="fit-pop" style={{ "--i": i } as React.CSSProperties}><CaseCard item={c} /></li>
+              ))}
+              <li className="fit-pop" style={{ "--i": cases.length } as React.CSSProperties}>
+                <Link href="#contatti" className="fit-answer fit-next group relative flex h-full min-h-[16rem] flex-col justify-between overflow-hidden rounded-[1.25rem] p-6">
+                  <span className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-fit-300">Il prossimo caso studio</span>
+                  <span className="fit-h text-[2rem] leading-[1] text-white">Potrebbe essere <G>la tua palestra</G>.</span>
+                  <span className="fit-btn fit-btn--sm fit-btn--pulse w-fit">Prenota la call <Icon name="arrow-right" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2.6} /></span>
+                </Link>
+              </li>
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <Sep />
+
+      {/* RECENSIONI */}
+      <div className="fit-bg-glow fit-reviews">
+        <Reviews />
+      </div>
+
+      <Sep />
+
+      {/* RIPRESE */}
+      <section aria-labelledby="fit-shoot" className="fit-bg-aurora2 fit-shoots-sec relative isolate overflow-hidden">
+        <div className="container-x">
+          <Reveal y={12} blur={0}>
+            <FitShoots
+              heading={
+                <>
+                  <Kicker>Le riprese</Kicker>
+                  <Title id="fit-shoot" className="!text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Veniamo noi in palestra <G>o registri tu</G>: decidi tu.</Title>
+                </>
+              }
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      <Sep />
+
       {/* NUMERI */}
       <section aria-labelledby="fit-numbers" className="fit-bg-dots relative isolate overflow-hidden py-16 lg:py-20">
         <div className="container-x">
           <Reveal y={12} blur={0} className="text-center">
             <Kicker>I numeri delle palestre che seguiamo</Kicker>
             <Title id="fit-numbers" className="mx-auto max-w-3xl">Ecco cosa possiamo <G>portarti</G>.</Title>
+            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Grazie al nostro metodo: social, campagne e segretaria AI che lavorano insieme, gestiti da un solo team.</p>
           </Reveal>
           <Reveal y={0} blur={0} className="mt-12">
             <ul className="fit-helix mx-auto grid max-w-4xl grid-cols-2 gap-3 lg:grid-cols-4">
@@ -214,76 +266,6 @@ export default function PalestrePage() {
             </ul>
           </Reveal>
           <CtaRow text="Vuoi numeri così anche per la tua palestra?" />
-        </div>
-      </section>
-
-      <Sep />
-
-      {/* METODO */}
-      <section aria-labelledby="fit-metodo" className="fit-bg-glow relative isolate overflow-hidden py-20 lg:py-28">
-        <div className="fit-squares" aria-hidden="true" />
-        <div className="container-x relative">
-          <Reveal y={12} blur={0} className="text-center">
-            <Kicker>Metodo Triskell Fitness</Kicker>
-            <Title id="fit-metodo" className="mx-auto max-w-4xl">Social + Campagne = <G>più iscritti</G></Title>
-            <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] text-white/70 fit-sub">Il profilo dà fiducia, le campagne portano persone, la segretaria AI non ne perde nessuna. Un solo team per tutto.</p>
-          </Reveal>
-          <Reveal y={0} blur={0} className="mt-12">
-            <div className="fit-eq grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1.15fr]">
-              {[
-                { icon: "smartphone", t: "Social", p: "Reel e post che mostrano la tua palestra" },
-                { icon: "target", t: "Campagne", p: "Meta e Google Ads sulla tua zona" },
-                { icon: "bot", t: "Segretaria AI", p: "Risponde a ogni contatto in pochi secondi" },
-              ].map((x, i) => (
-                <div key={x.t} className="contents">
-                  <div className="fit-pop fit-card flex items-center gap-4 rounded-2xl p-5 lg:flex-col lg:items-start" style={{ "--i": i * 2 } as React.CSSProperties}>
-                    <span className="fit-ico grid h-12 w-12 shrink-0 place-items-center rounded-lg"><Icon name={x.icon as "smartphone"} className="h-6 w-6" strokeWidth={2} /></span>
-                    <span><span className="fit-h block text-[1.5rem] text-white">{x.t}</span><span className="mt-1 block text-[0.875rem] text-white/65">{x.p}</span></span>
-                  </div>
-                  <span aria-hidden="true" className="fit-pop fit-op grid place-items-center" style={{ "--i": i * 2 + 1 } as React.CSSProperties}>
-                    <span className="fit-h grid h-11 w-11 place-items-center rounded-lg text-[1.5rem]">{i < 2 ? "+" : "="}</span>
-                  </span>
-                </div>
-              ))}
-              <div className="fit-pop fit-res flex flex-col justify-center rounded-2xl p-6" style={{ "--i": 6 } as React.CSSProperties}>
-                <span className="fit-h text-[2rem] leading-none text-black">Più iscritti</span>
-                <span className="mt-2 text-[0.9375rem] font-semibold text-black/75">Contatti ogni mese, prove prenotate, abbonamenti nuovi.</span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <Sep />
-
-      {/* PERCORSO A SPIRALE, guidato dallo scroll */}
-      <section aria-labelledby="fit-path" className="fit-bg-aurora2 relative isolate overflow-x-clip">
-        <FitFunnel />
-      </section>
-
-      <Sep />
-
-      {/* PROFILO */}
-      <section aria-labelledby="fit-feed" className="fit-bg-hex relative isolate overflow-hidden py-20 lg:py-28">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal y={12} blur={0}>
-            <Kicker>Il profilo che costruiamo</Kicker>
-            <Title id="fit-feed">Un profilo che fa venire <G>voglia di allenarsi</G> da te.</Title>
-            <p className="mt-5 max-w-lg text-[1.0625rem] text-white/70 fit-sub">Stile riconoscibile, contenuti che spiegano e motivano, storie in evidenza ordinate. Chi arriva dalla campagna trova una palestra seria e prenota la prova.</p>
-            <ul className="mt-6 grid max-w-lg grid-cols-2 gap-2">
-              {[["video", "Reel dinamici"], ["image", "Post informativi"], ["repeat", "Storie e dietro le quinte"], ["users", "Risultati dei clienti"]].map(([ic, t]) => (
-                <li key={t} className="fit-card flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[0.875rem] font-semibold text-white">
-                  <Icon name={ic as "video"} className="h-4 w-4 text-fit-300" strokeWidth={2.2} />{t}
-                </li>
-              ))}
-            </ul>
-            <Link href="#contatti" className="fit-btn fit-btn--pulse mt-8">
-              <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Voglio un profilo così
-            </Link>
-          </Reveal>
-          <Reveal y={0} blur={0}>
-            <FitProfilePhone />
-          </Reveal>
         </div>
       </section>
 
@@ -381,59 +363,6 @@ export default function PalestrePage() {
           </div>
         </div>
       </section>
-
-      <Sep />
-
-      {/* RIPRESE */}
-      <section aria-labelledby="fit-shoot" className="fit-bg-aurora2 fit-shoots-sec relative isolate overflow-hidden">
-        <div className="container-x">
-          <Reveal y={12} blur={0}>
-            <FitShoots
-              heading={
-                <>
-                  <Kicker>Le riprese</Kicker>
-                  <Title id="fit-shoot" className="!text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Veniamo noi in palestra <G>o registri tu</G>: decidi tu.</Title>
-                </>
-              }
-            />
-          </Reveal>
-        </div>
-      </section>
-
-      <Sep />
-
-      {/* CASI STUDIO */}
-      <section id="risultati" aria-labelledby="fit-cases" className="fit-bg-glow relative isolate scroll-mt-16 overflow-hidden py-20 lg:py-28">
-        <div className="fit-squares" aria-hidden="true" />
-        <div className="container-x relative">
-          <Reveal y={12} blur={0} className="max-w-3xl">
-            <Kicker>Casi studio fitness</Kicker>
-            <Title id="fit-cases">Palestre vere, <G>numeri veri</G>.</Title>
-            <p className="mt-4 max-w-2xl text-[1.0625rem] text-white/70 fit-sub">Solo progetti nel mondo fitness e wellness. Apri ogni caso per vedere la sfida, cosa abbiamo fatto e i risultati.</p>
-          </Reveal>
-          <Reveal y={0} blur={0} className="mt-10">
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {cases.map((c, i) => (
-                <li key={c.id} className="fit-pop" style={{ "--i": i } as React.CSSProperties}><CaseCard item={c} /></li>
-              ))}
-              <li className="fit-pop" style={{ "--i": cases.length } as React.CSSProperties}>
-                <Link href="#contatti" className="fit-answer fit-next group relative flex h-full min-h-[16rem] flex-col justify-between overflow-hidden rounded-[1.25rem] p-6">
-                  <span className="text-[0.75rem] font-bold uppercase tracking-[0.2em] text-fit-300">Il prossimo caso studio</span>
-                  <span className="fit-h text-[2rem] leading-[1] text-white">Potrebbe essere <G>la tua palestra</G>.</span>
-                  <span className="fit-btn fit-btn--sm fit-btn--pulse w-fit">Prenota la call <Icon name="arrow-right" className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2.6} /></span>
-                </Link>
-              </li>
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      <Sep />
-
-      {/* RECENSIONI */}
-      <div className="fit-bg-glow fit-reviews">
-        <Reviews />
-      </div>
 
       <Sep />
 

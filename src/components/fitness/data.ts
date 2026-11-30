@@ -6,7 +6,7 @@ export const fit = {
   compare: [
     { icon: "calendar", now: "Pieno a settembre, vuoto a luglio", next: "Contatti nuovi ogni mese, anche d'estate, con campagne sempre attive" },
     { icon: "smartphone", now: "Social fatti quando c'è tempo", next: "Contenuti pianificati ogni settimana, con script pronti e riprese" },
-    { icon: "megaphone", now: "Promo e volantini che non portano nessuno", next: "Campagne Meta e Google mirate sulla tua zona, misurate al centesimo" },
+    { icon: "megaphone", now: "Pubblicità che non porta abbastanza risultati", next: "Campagne Meta e Google mirate sulla tua zona, ottimizzate ogni settimana e misurate al centesimo" },
     { icon: "phone", now: "Contatti che nessuno richiama", next: "La segretaria AI scrive a ogni contatto in pochi secondi, anche la sera" },
     { icon: "chart", now: "Non sai quanto ti costa un iscritto", next: "Report mensile: costo per contatto, prove prenotate e iscrizioni" },
     { icon: "users", now: "Concorrenza a ogni angolo", next: "Un profilo che ti fa scegliere, non solo trovare" },
