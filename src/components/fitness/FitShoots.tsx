@@ -49,7 +49,7 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
       {heading && <div className="mb-8 text-center [&_h2]:mx-auto">{heading}</div>}
 
       {/* 1 · VENIAMO NOI */}
-      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10">
         <div>
           <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={noi.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 1 · {noi.label}</p>
           <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{noi.title}</h3>
@@ -61,7 +61,7 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
             ))}
           </ul>
         </div>
-        <div className="mx-auto grid w-full max-w-[min(32rem,100%)] grid-cols-2 gap-3">
+        <div className="mx-auto grid w-full max-w-[min(48rem,100%)] grid-cols-2 gap-4">
           {noi.clips.map((c) => <Clip key={c.src} c={c} sound={sound === c.src} onSound={() => toggle(c.src)} />)}
         </div>
       </div>
@@ -71,7 +71,7 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
       </div>
 
       {/* 2 · REGISTRI TU: prima → dopo */}
-      <div className="grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10">
         <div>
           <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={tu.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 2 · {tu.label}</p>
           <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{tu.title}</h3>
@@ -87,7 +87,7 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
             <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Prenota la call gratuita
           </Link>
         </div>
-        <div className="fit-ba mx-auto grid w-full max-w-[26rem] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+        <div className="fit-ba mx-auto grid w-full max-w-[30rem] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
           <div>
             <p className="mb-2 text-center text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-white/55">Prima</p>
             <Clip c={tu.clips[0]!} sound={sound === tu.clips[0]!.src} onSound={() => toggle(tu.clips[0]!.src)} />
