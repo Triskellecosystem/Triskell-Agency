@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/risultati", 0.9],
     ["/siti-web", 0.8],
     ["/chi-siamo", 0.7],
+    ["/tomaso-forno", 0.7],
     ["/contatti", 0.9],
     ["/privacy", 0.2],
     ["/cookie", 0.2],

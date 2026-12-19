@@ -6,6 +6,7 @@ import { StepRail } from "@/components/sections/StepRail";
 import { TeamIntro } from "@/components/sections/TeamIntro";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
+import Link from "next/link";
 import { site } from "@/content/site";
 import { SectionBg } from "@/components/ui/SectionBg";
 
@@ -24,6 +25,11 @@ export default function AboutPage() {
       {about.people.map((p, i) => (
         <PersonScroll key={p.id} person={p} index={i} />
       ))}
+      <div className="container-x py-6 text-center">
+        <Link href="/tomaso-forno" className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-300/[0.06] px-5 py-2.5 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/[0.12]">
+          Leggi la storia completa di Tomaso →
+        </Link>
+      </div>
       <Section id="come-lavoriamo" labelledBy="metodo-title">
         <SectionBg kind="c-chip" />
         <SectionHeading id="metodo-title" overline={m.overline} title={m.title} line={m.line} align="center" />
