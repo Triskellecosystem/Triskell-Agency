@@ -112,6 +112,12 @@ const projects = [
   { name: "AI Lab", text: "Il laboratorio dove sviluppiamo e lanciamo progetti AI interni.", icon: "cpu" as IconName },
 ];
 
+/** Creator con cui collaboriamo stabilmente. */
+const creators = [
+  { handle: "leonardo316p", href: "https://www.instagram.com/leonardo316p/" },
+  { handle: "scalaconmatte", href: "https://www.instagram.com/scalaconmatte/" },
+];
+
 const socials = [
   { name: "YouTube · Triskell Ecosystem", href: "https://youtube.com/@triskellecosystem", id: "youtube" as const },
   { name: "Instagram · Triskell Ecosystem", href: "https://www.instagram.com/triskell_ecosystem", id: "instagram" as const },
@@ -425,6 +431,27 @@ export default function TomasoPage() {
                   {p.link} <Icon name="arrow-up-right" className="h-4 w-4" />
                 </a>
               )}
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </Section>
+
+      {/* Creator */}
+      <Section id="creator" labelledBy="creator-title">
+        <SectionHeading id="creator-title" overline="Partnership" title="Creator [di spessore]" line="Collaboriamo stabilmente con creator che sono parte del nostro lavoro: contenuti, idee e crescita fatti insieme." align="center" />
+        <RevealGroup className="mx-auto mt-10 grid max-w-3xl gap-4 sm:grid-cols-2" stagger={0.08}>
+          {creators.map((c) => (
+            <RevealItem key={c.handle} y={20}>
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 rounded-3xl border border-line bg-surface/70 p-5 transition-colors hover:border-gold-400/50">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[image:var(--gradient-gold-btn)] text-night">
+                  <SocialIcon id="instagram" className="h-6 w-6" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate font-display text-[1.125rem] font-bold text-fg">@{c.handle}</span>
+                  <span className="text-small text-gold-300">Creator partner · Instagram</span>
+                </span>
+                <Icon name="arrow-up-right" className="ml-auto h-5 w-5 shrink-0 text-fg-3" />
+              </a>
             </RevealItem>
           ))}
         </RevealGroup>
