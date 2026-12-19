@@ -52,8 +52,8 @@ const steps: Step[] = [
   {
     when: "2019",
     where: "MCP · Genova",
-    title: "La prima agenzia, con Chan Pacifico",
-    text: "Avvia da freelance, con Chan Pacifico (oggi il suo partner storico), MCP: un'agenzia di digital marketing per le attività del territorio di Genova, poi cresciuta oltre. I clienti si cercavano di persona, porta a porta.",
+    title: "La prima agenzia, con Cian Pacifico",
+    text: "Avvia da freelance, con Cian Pacifico (oggi il suo partner storico), MCP: un'agenzia di digital marketing per le attività del territorio di Genova, poi cresciuta oltre. I clienti si cercavano di persona, porta a porta.",
     icon: "handshake",
     points: ["Clienti trovati di persona", "Prime campagne pubblicitarie", "Primi siti web per clienti reali"],
   },
@@ -107,7 +107,7 @@ const steps: Step[] = [
 /** I progetti dell'ecosistema, con i loro siti. */
 const projects = [
   { name: "Triskell Ecosystem", text: "Il progetto madre: marketing, AI, automazioni e formazione.", href: "https://www.triskellecosystem.com", label: "triskellecosystem.com", icon: "globe" as IconName },
-  { name: "Triskell Agency", text: "Campagne, social, siti e AI fatti per te. Oggi soprattutto fitness e wellness.", href: "https://triskellagency.com", label: "triskellagency.com", icon: "target" as IconName },
+  { name: "Triskell Agency", text: "Campagne, social, siti e AI fatti per te. Oggi soprattutto fitness e wellness.", href: "https://www.triskellagency.com", label: "triskellagency.com", icon: "target" as IconName },
   { name: "Triskell Academy", text: "10 imprenditori già seguiti one-to-one. Dal 2027 anche online, per tutti.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
   { name: "AI Lab", text: "Il laboratorio dove sviluppiamo e lanciamo progetti AI interni.", icon: "cpu" as IconName },
 ];
@@ -116,6 +116,7 @@ const socials = [
   { name: "YouTube · Triskell Ecosystem", href: "https://youtube.com/@triskellecosystem", id: "youtube" as const },
   { name: "Instagram · Triskell Ecosystem", href: "https://www.instagram.com/triskell_ecosystem", id: "instagram" as const },
   { name: "TikTok · Triskell Ecosystem", href: "https://www.tiktok.com/@triskell.ecosystem", id: "tiktok" as const },
+  { name: "Instagram · Triskell Agency", href: "https://www.instagram.com/triskell_agency/", id: "instagram" as const },
 ];
 
 const clients = [
@@ -146,23 +147,33 @@ const team = [
     role: "Web Designer & Creative Developer",
     text: "Fondatore di LyamFlow: progetta e sviluppa siti ed esperienze digitali su misura.",
     photo: "/team/william-close.webp",
+    href: "https://lyamflow.com",
+    link: "lyamflow.com",
   },
   {
-    name: "Chan Pacifico",
-    role: "Partner storico",
-    text: "Con Tomaso ha fondato MCP nel 2019. Ha costruito la sua piattaforma e collabora con la fondazione di MrBeast.",
+    name: "Cian Pacifico",
+    role: "Partner storico · Marketer e visual storyteller",
+    text: "Con Tomaso ha fondato MCP nel 2019. Da Genova ha seguito oltre 400 progetti in 11 paesi dal 2013, tra strategia, Google e Meta Ads, siti, CRM e automazioni, anche per Beast Philanthropy, la fondazione di MrBeast.",
+    photo: "/team/cian-pacifico.webp",
+    href: "https://cianpacifico.com",
+    link: "cianpacifico.com",
   },
   {
     name: "Greg Ragusa",
     role: "Esperto YouTube",
-    text: "A 22 anni ha generato oltre 100.000 € in 2 anni con la YouTube Automation. Ha fatto crescere un canale di 1.000+ iscritti e 200.000+ visualizzazioni in 28 giorni.",
+    text: "Ha creato e gestito 60 canali YouTube. A 22 anni ha generato oltre 100.000 € in 2 anni con la YouTube Automation e ha fatto crescere un canale di 1.000+ iscritti e 200.000+ visualizzazioni in 28 giorni.",
+    photo: "/team/greg-ragusa.webp",
+    href: "https://www.youtube.com/@GregRagusaYoutube",
+    link: "YouTube · @GregRagusaYoutube",
   },
   {
-    name: "Edoardo",
+    name: "Edoardo Giani",
     role: "Partner",
     text: "Collabora con il team sui progetti dei clienti.",
+    href: "https://www.instagram.com/edoardo.giani/",
+    link: "Instagram · @edoardo.giani",
   },
-] as { name: string; role: string; text: string; photo?: string }[];
+] as { name: string; role: string; text: string; photo?: string; href?: string; link?: string }[];
 
 function initials(name: string) {
   return name
@@ -408,7 +419,12 @@ export default function TomasoPage() {
               )}
               <h3 className="mt-4 font-display text-[1.25rem] font-bold text-fg">{p.name}</h3>
               <p className="text-small font-semibold text-gold-300">{p.role}</p>
-              <p className="mt-2 text-small text-fg-2">{p.text}</p>
+              <p className="mt-2 flex-1 text-small text-fg-2">{p.text}</p>
+              {p.href && (
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-small font-semibold text-gold-300 hover:underline">
+                  {p.link} <Icon name="arrow-up-right" className="h-4 w-4" />
+                </a>
+              )}
             </RevealItem>
           ))}
         </RevealGroup>
