@@ -11,6 +11,7 @@ import { LightRays } from "@/components/ui/LightRays";
 import { LoopVideo } from "@/components/ui/LoopVideo";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { GoldText } from "@/components/ui/GoldText";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { site } from "@/content/site";
@@ -18,15 +19,15 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Tomaso Forno · Founder",
   description:
-    "Chi è Tomaso Forno, founder di Triskell: da FutureVox a Social Fit e Digital Coach, fino a Triskell Ecosystem e Triskell Academy. Campagne, social e AI per più di 100 attività.",
+    "Chi è Tomaso Forno, founder di Triskell Ecosystem: laureato in chimica, da MCP a Digital Coach (oltre 10 milioni di vendite in un anno), FutureVox e Social Fit, fino a Triskell Agency, Triskell Academy e AI Lab.",
   alternates: { canonical: "/tomaso-forno" },
 };
 
 const stats = [
-  { value: 10, suffix: "+", label: "anni tra agenzie, campagne e social" },
-  { value: 100, suffix: "+", label: "attività seguite in Italia" },
-  { value: 500, suffix: "K", label: "firme raccolte con le campagne" },
-  { value: 4, prefix: "+", suffix: "M€", label: "di vendite in un semestre" },
+  { value: 10, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach" },
+  { value: 500, suffix: "K", label: "firme online raccolte in poco più di un mese" },
+  { value: 50, suffix: "", label: "account pubblicitari gestiti in parallelo" },
+  { value: 10, suffix: "", label: "imprenditori seguiti one-to-one in Academy" },
 ];
 
 interface Step {
@@ -42,54 +43,79 @@ interface Step {
 const steps: Step[] = [
   {
     when: "Gli inizi",
-    where: "FutureVox",
-    title: "Campagne che hanno cambiato le leggi europee",
-    text: "In agenzia ha gestito campagne politiche e di sensibilizzazione su scala europea, con budget pubblicitari fino a 10.000 € al giorno.",
-    icon: "megaphone",
-    points: ["Campagne politiche e petizioni", "Budget fino a 10.000 € al giorno", "Strategie su più paesi europei"],
-    highlight: [
-      { value: "500K", label: "firme raccolte" },
-      { value: "10K€", label: "di ADV al giorno" },
-    ],
+    where: "Laurea in chimica",
+    title: "Dalla chimica al digitale",
+    text: "Laureato in chimica, durante gli studi si appassiona al digitale. Inizia da zero: stage e piccole esperienze in diverse agenzie, imparando il mestiere sul campo.",
+    icon: "brain",
+    points: ["Metodo scientifico applicato al marketing", "Stage in diverse agenzie", "Prime competenze digitali"],
   },
   {
-    when: "Il fitness",
-    where: "Social Fit",
-    title: "50+ attività fitness e wellness in tutta Italia",
-    text: "Ha seguito campagne e social di oltre 50 palestre, studi e centri wellness di alto livello, insieme a piattaforme di coaching e allenamento online.",
-    icon: "dumbbell",
-    points: ["Campagne Meta per palestre e studi", "Social e contenuti per il fitness", "Academy e piattaforme di formazione"],
-    highlight: [{ value: "50+", label: "attività fitness e wellness" }],
+    when: "2019",
+    where: "MCP · Genova",
+    title: "La prima agenzia, con Chan Pacifico",
+    text: "Avvia da freelance, con Chan Pacifico (oggi il suo partner storico), MCP: un'agenzia di digital marketing per le attività del territorio di Genova, poi cresciuta oltre. I clienti si cercavano di persona, porta a porta.",
+    icon: "handshake",
+    points: ["Clienti trovati di persona", "Prime campagne pubblicitarie", "Primi siti web per clienti reali"],
   },
   {
     when: "2020 – 2021",
     where: "Digital Coach",
-    title: "Milioni di vendite per la formazione online",
-    text: "Ha contribuito a costruire la piattaforma di formazione di Digital Coach, curando campagne e strategia social.",
+    title: "Da Sales Manager a oltre 10 milioni di vendite",
+    text: "In circa un anno e mezzo passa dalle vendite in prima persona alla guida operativa: come Sales Manager vende, poi cura business intelligence e operatività, rinnovando gli strumenti che trasformano i venditori in digital sales. Infine crea contenuti e campagne per Digital Coach, in Italia e per la sede in Spagna.",
     icon: "graduation",
-    points: ["Piattaforma di formazione", "Campagne di acquisizione", "Strategia social"],
+    points: ["Sales Manager con ottimi risultati di vendita diretta", "Business intelligence e strumenti per i sales", "Campagne e contenuti per percorsi di formazione high ticket"],
     highlight: [
-      { value: "2M€+", label: "di vendite" },
-      { value: "4M€+", label: "in un semestre" },
+      { value: "10M€+", label: "di vendite in un anno" },
+      { value: "IT + ES", label: "Italia e sede in Spagna" },
     ],
+  },
+  {
+    when: "Circa un anno",
+    where: "FutureVox · Genova",
+    title: "Campagne che hanno cambiato le leggi",
+    text: "In un'agenzia giovane e innovativa va ancora più a fondo nelle competenze digitali: gestisce campagne tra le più difficili, spesso politiche, con budget fino a 10.000 € al giorno. Con le firme online raccolte, alcune leggi sono state cambiate.",
+    icon: "megaphone",
+    points: ["Campagne politiche e petizioni online", "Budget fino a 10.000 € al giorno", "Fino a 500.000 firme in poco più di un mese"],
+    highlight: [
+      { value: "500K", label: "firme online" },
+      { value: "10K€", label: "di ADV al giorno" },
+    ],
+  },
+  {
+    when: "Circa un anno e mezzo",
+    where: "Social Fit",
+    title: "Fino a 50 account fitness in parallelo",
+    text: "In un'agenzia di performance marketing e social per palestre, associazioni sportive e coaching online gestisce le campagne di tutti i clienti. Costruisce anche academy e piattaforme di formazione online quando servivano ancora WordPress e molta tecnica: è lì che nascono le competenze di web design, poi diventate vibe coding con l'AI.",
+    icon: "dumbbell",
+    points: ["Campagne per palestre, wellness e coaching online", "Fino a 50 account pubblicitari in parallelo", "Academy e piattaforme di allenamento online"],
+    highlight: [{ value: "50", label: "account in parallelo" }],
   },
   {
     when: "Dal 2023",
     where: "Triskell Ecosystem",
-    title: "Il suo progetto: marketing, AI e automazioni",
-    text: "Fonda Triskell Ecosystem e segue più di 50 attività di ogni tipo, soprattutto palestre, studi e coach online, con un sistema che unisce campagne, social, CRM e AI.",
+    title: "Competenze digitali, AI e persone",
+    text: "Lascia Social Fit perché vuole un servizio di qualità vera e fonda Triskell Ecosystem: le competenze digitali e la passione per l'AI unite alle competenze umane, in un ecosistema di progetti. Prima nasce Triskell Agency, un anno dopo Triskell Academy, oggi c'è anche l'AI Lab.",
     icon: "rocket",
-    points: ["Forme Fitness · 30–60 lead al mese da tre anni", "KinèLab Studio · ~10K€ in 2 mesi", "Urban Fitness Piranesi · 300+ contatti in 8 mesi", "Mela Med Montoro · 10K€ nei primi 4 mesi"],
-    highlight: [{ value: "50+", label: "attività seguite" }],
+    points: ["Triskell Agency: si sta allargando nel fitness, nel wellness e in altre nicchie scelte", "Triskell Academy: 10 imprenditori in percorsi one-to-one high ticket", "AI Lab: progetti sviluppati e lanciati internamente"],
+    highlight: [
+      { value: "3", label: "progetti nell'ecosistema" },
+      { value: "2027", label: "Academy online per tutti" },
+    ],
   },
-  {
-    when: "Oggi",
-    where: "Triskell Academy",
-    title: "Insegnare quello che funziona",
-    text: "Lancia Triskell Academy: corsi pratici su vendite, marketing e AI, per chi vuole diventare autonomo o formare il proprio team.",
-    icon: "book",
-    points: ["Lezioni pratiche e corsi gratuiti", "Video AI e avatar su YouTube", "Percorsi per i dipendenti"],
-  },
+];
+
+/** I progetti dell'ecosistema, con i loro siti. */
+const projects = [
+  { name: "Triskell Ecosystem", text: "Il progetto madre: marketing, AI, automazioni e formazione.", href: "https://www.triskellecosystem.com", label: "triskellecosystem.com", icon: "globe" as IconName },
+  { name: "Triskell Agency", text: "Campagne, social, siti e AI fatti per te. Oggi soprattutto fitness e wellness.", href: "https://triskellagency.com", label: "triskellagency.com", icon: "target" as IconName },
+  { name: "Triskell Academy", text: "10 imprenditori già seguiti one-to-one. Dal 2027 anche online, per tutti.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
+  { name: "AI Lab", text: "Il laboratorio dove sviluppiamo e lanciamo progetti AI interni.", icon: "cpu" as IconName },
+];
+
+const socials = [
+  { name: "YouTube · Triskell Ecosystem", href: "https://youtube.com/@triskellecosystem", id: "youtube" as const },
+  { name: "Instagram · Triskell Ecosystem", href: "https://www.instagram.com/triskell_ecosystem", id: "instagram" as const },
+  { name: "TikTok · Triskell Ecosystem", href: "https://www.tiktok.com/@triskell.ecosystem", id: "tiktok" as const },
 ];
 
 const clients = [
@@ -106,7 +132,7 @@ const clients = [
   { name: "Emme Diffusion Academy", place: "Genova", tag: "Google Ads", img: "emme-diffusion", stat: "20–30", label: "contatti a campagna" },
 ];
 
-const brands = ["FutureVox", "Social Fit", "Digital Coach", "Triskell Ecosystem", "Triskell Academy"];
+const brands = ["MCP", "Digital Coach", "FutureVox", "Social Fit", "Triskell Ecosystem", "Triskell Agency", "Triskell Academy"];
 
 const team = [
   {
@@ -123,8 +149,8 @@ const team = [
   },
   {
     name: "Chan Pacifico",
-    role: "Partner",
-    text: "Ha costruito la sua piattaforma e collabora con la fondazione di MrBeast.",
+    role: "Partner storico",
+    text: "Con Tomaso ha fondato MCP nel 2019. Ha costruito la sua piattaforma e collabora con la fondazione di MrBeast.",
   },
   {
     name: "Greg Ragusa",
@@ -176,7 +202,7 @@ export default function TomasoPage() {
       <PageHero
         overline="Founder · Triskell"
         title="Tomaso [Forno]"
-        line="Da più di 10 anni porta aziende e professionisti a crescere con campagne, social e intelligenza artificiale. Questa è la sua storia, numeri compresi."
+        line="Laureato in chimica, founder di Triskell Ecosystem. Dalle prime campagne porta a porta a Genova agli oltre 10 milioni di vendite con Digital Coach, fino al suo ecosistema di progetti tra marketing e AI."
         crumbs={[{ label: "Chi siamo", href: "/chi-siamo" }, { label: "Tomaso Forno" }]}
         aside={<HeroPhoto />}
         backdrop={
@@ -219,7 +245,7 @@ export default function TomasoPage() {
       {/* Percorso */}
       <Section id="percorso" labelledBy="percorso-title">
         <SectionGlow />
-        <SectionHeading id="percorso-title" overline="Il percorso" title="Dieci anni [sul campo]" line="Dalle campagne politiche europee al fitness, dalla formazione online al suo ecosistema." />
+        <SectionHeading id="percorso-title" overline="Il percorso" title="Il percorso, [passo dopo passo]" line="Dalla chimica al digitale: ogni esperienza ha aggiunto una competenza a quello che oggi è Triskell." />
         <ol className="relative mt-12 grid gap-6 before:absolute before:bottom-4 before:left-[1.375rem] before:top-4 before:w-px before:bg-gradient-to-b before:from-gold-300/60 before:via-azure-300/40 before:to-transparent md:before:left-1/2">
           {steps.map((s, i) => (
             <li key={s.where} className={`relative grid gap-4 pl-14 md:w-1/2 md:pl-0 ${i > 0 ? "md:-mt-28" : ""} ${i % 2 ? "md:ml-auto md:pl-12" : "md:pr-12"}`}>
@@ -256,9 +282,44 @@ export default function TomasoPage() {
         </ol>
       </Section>
 
+      {/* Progetti */}
+      <Section id="progetti" labelledBy="progetti-title">
+        <SectionGlow />
+        <SectionHeading id="progetti-title" overline="Triskell Ecosystem" title="Un ecosistema [di progetti]" line="Prima l'agenzia, un anno dopo l'Academy, oggi anche l'AI Lab. L'esperienza di Digital Coach, applicata ora ai nostri progetti." />
+        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+          {projects.map((p) => {
+            const body = (
+              <>
+                <span className="grid h-12 w-12 place-items-center rounded-2xl border border-gold-400/40 bg-gold-300/[0.06] text-gold-300">
+                  <Icon name={p.icon} className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 font-display text-[1.25rem] font-bold text-fg">{p.name}</h3>
+                <p className="mt-2 flex-1 text-small text-fg-2">{p.text}</p>
+                {p.href && (
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-small font-semibold text-gold-300">
+                    {p.label} <Icon name="arrow-up-right" className="h-4 w-4" />
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <RevealItem key={p.name} y={24} className="h-full">
+                {p.href ? (
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col rounded-3xl border border-line bg-surface/70 p-6 transition-colors hover:border-gold-400/50">
+                    {body}
+                  </a>
+                ) : (
+                  <div className="flex h-full flex-col rounded-3xl border border-line bg-surface/70 p-6">{body}</div>
+                )}
+              </RevealItem>
+            );
+          })}
+        </RevealGroup>
+      </Section>
+
       {/* Clienti */}
       <Section id="clienti" labelledBy="clienti-title">
-        <SectionHeading id="clienti-title" overline="Campagne e clienti" title="Risultati portati [ai clienti]" line="Alcune delle attività seguite con Triskell: palestre, studi, coach online e professionisti, con i numeri reali delle campagne." />
+        <SectionHeading id="clienti-title" overline="Campagne e clienti" title="Risultati portati [ai clienti]" line="Con le campagne abbiamo sempre portato grandi risultati ai clienti. Ecco alcune delle attività seguite con Triskell, con i numeri reali." />
         <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" stagger={0.06}>
           {clients.map((c) => (
             <RevealItem key={c.name} y={24} className="h-full">
@@ -293,7 +354,7 @@ export default function TomasoPage() {
 
       {/* Contenuti e social */}
       <Section id="contenuti" labelledBy="contenuti-title">
-        <SectionHeading id="contenuti-title" overline="Contenuti" title="Risultati che si [vedono]" line="Gli stessi metodi che usa per i clienti, applicati ai suoi canali: video AI con avatar su YouTube e contenuti Instagram che arrivano a centinaia di migliaia di persone." />
+        <SectionHeading id="contenuti-title" overline="Crescita organica" title="Centinaia di migliaia [di views]" line="Negli ultimi mesi singoli contenuti hanno superato le centinaia di migliaia di visualizzazioni, e dal profilo arrivano clienti in organico, senza pubblicità. Lo stesso approccio lo stiamo portando ai clienti, insieme alle campagne." />
         <div className="mt-12 grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
           <Reveal y={24} className="overflow-hidden rounded-3xl border border-line-strong bg-white">
             <div className="relative aspect-[1400/788]">
@@ -306,9 +367,9 @@ export default function TomasoPage() {
         </div>
         <RevealGroup className="mt-8 grid gap-4 sm:grid-cols-3" stagger={0.08}>
           {[
-            { v: "100K+", l: "persone raggiunte con un solo video Instagram" },
+            { v: "100K+", l: "visualizzazioni con un singolo contenuto" },
             { v: "1.000+", l: "commenti sotto un singolo contenuto" },
-            { v: "15,6K", l: "follower su Instagram" },
+            { v: "Organico", l: "clienti arrivati dal profilo, senza pubblicità" },
           ].map((x) => (
             <RevealItem key={x.l} y={16} className="rounded-3xl border border-line bg-surface/60 p-5">
               <p className="font-display text-[2rem] font-bold leading-none text-gold-300">{x.v}</p>
@@ -317,9 +378,15 @@ export default function TomasoPage() {
           ))}
         </RevealGroup>
         <Reveal y={12} blur={0} className="mt-6">
-          <p className="text-center text-body text-fg-2">
-            E non solo per sé: <span className="font-semibold text-fg">risultati simili li porta ai profili e alle campagne dei clienti.</span>
-          </p>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {socials.map((x) => (
+              <li key={x.href}>
+                <a href={x.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/60 px-4 py-2.5 text-small font-semibold text-fg transition-colors hover:border-gold-400/60">
+                  <SocialIcon id={x.id} className="h-4 w-4" /> {x.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </Section>
 
