@@ -79,7 +79,7 @@ const steps: Step[] = [
     title: "Il suo progetto: marketing, AI e automazioni",
     text: "Fonda Triskell Ecosystem e segue più di 50 attività di ogni tipo, soprattutto palestre, studi e coach online, con un sistema che unisce campagne, social, CRM e AI.",
     icon: "rocket",
-    points: ["Forme Fitness · 30–60 lead al mese da tre anni", "KinèLab Studio · ~10K€ in 2 mesi", "Urban Fitness · 300+ contatti in 8 mesi"],
+    points: ["Forme Fitness · 30–60 lead al mese da tre anni", "KinèLab Studio · ~10K€ in 2 mesi", "Urban Fitness Piranesi · 300+ contatti in 8 mesi", "Mela Med Montoro · 10K€ nei primi 4 mesi"],
     highlight: [{ value: "50+", label: "attività seguite" }],
   },
   {
@@ -91,6 +91,22 @@ const steps: Step[] = [
     points: ["Lezioni pratiche e corsi gratuiti", "Video AI e avatar su YouTube", "Percorsi per i dipendenti"],
   },
 ];
+
+const clients = [
+  { name: "Forme Fitness", place: "Varese", tag: "Meta Ads", img: "forme-fitness", stat: "30–60", label: "lead al mese, da tre anni" },
+  { name: "KinèLab Studio", place: "Milano", tag: "Meta Ads · Lead Ads", img: "kinelab-studio", stat: "~10K€", label: "in 2 mesi con meno di 1.500 € di ADV" },
+  { name: "Urban Fitness Lecco", place: "Lecco", tag: "Meta Ads · CRM", img: "urban-fitness", stat: "~1 su 3", label: "contatti che prenotano la prova" },
+  { name: "Urban Fitness Piranesi", place: "Milano", tag: "Meta Ads · Social", img: "urban-fitness-piranesi", stat: "300+", label: "contatti e 30 nuovi clienti in 8 mesi" },
+  { name: "Mela Med & Fitness", place: "Avellino", tag: "ADV · Social · AI", img: "mela-med", stat: "3 anni", label: "di collaborazione, con l'AI che segue i contatti" },
+  { name: "Mela Med & Fitness Montoro", place: "Montoro", tag: "Meta Ads", img: "mela-montoro", stat: "10K€", label: "nei primi 4 mesi con 1.200 € di ADV" },
+  { name: "Vip Fit Monza", place: "Monza", tag: "Meta Ads locali", img: "vip-fit", stat: "500+", label: "contatti in un anno" },
+  { name: "Unni Rugby Valcuvia", place: "Cassano Valcuvia", tag: "Meta Ads · Social", img: "unni-rugby", stat: "15+", label: "nuove iscrizioni a settembre" },
+  { name: "ForMe Fitness at Home", place: "Coaching online", tag: "Piattaforma", img: "forme-at-home", stat: "Da 0", label: "a piattaforma con percorsi in vendita" },
+  { name: "Gabriele Gatti", place: "Meda", tag: "Sito · Meta Ads", img: "gabriele-gatti", stat: "10–30", label: "richieste di appuntamento al mese" },
+  { name: "Emme Diffusion Academy", place: "Genova", tag: "Google Ads", img: "emme-diffusion", stat: "20–30", label: "contatti a campagna" },
+];
+
+const brands = ["FutureVox", "Social Fit", "Digital Coach", "Triskell Ecosystem", "Triskell Academy"];
 
 const team = [
   {
@@ -188,6 +204,18 @@ export default function TomasoPage() {
         </RevealGroup>
       </Section>
 
+      {/* Aziende del percorso */}
+      <div className="container-x pb-4">
+        <p className="mb-4 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-fg-3">Ha lavorato con e per</p>
+        <ul className="flex flex-wrap justify-center gap-3">
+          {brands.map((b) => (
+            <li key={b} className="rounded-full border border-line-strong bg-surface/60 px-5 py-2.5 font-display text-[1rem] font-bold tracking-[-0.01em] text-fg">
+              {b}
+            </li>
+          ))}
+        </ul>
+      </div>
+
       {/* Percorso */}
       <Section id="percorso" labelledBy="percorso-title">
         <SectionGlow />
@@ -228,6 +256,41 @@ export default function TomasoPage() {
         </ol>
       </Section>
 
+      {/* Clienti */}
+      <Section id="clienti" labelledBy="clienti-title">
+        <SectionHeading id="clienti-title" overline="Campagne e clienti" title="Risultati portati [ai clienti]" line="Alcune delle attività seguite con Triskell: palestre, studi, coach online e professionisti, con i numeri reali delle campagne." />
+        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" stagger={0.06}>
+          {clients.map((c) => (
+            <RevealItem key={c.name} y={24} className="h-full">
+              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface/70">
+                <div className="relative aspect-[16/10]">
+                  <Image src={`/cases/${c.img}.webp`} alt={`${c.name}, ${c.place}`} fill sizes="(min-width: 1280px) 18rem, (min-width: 640px) 45vw, 94vw" className="object-cover" />
+                  <span className="absolute left-3 top-3 rounded-full bg-night/80 px-3 py-1 text-[0.6875rem] font-semibold text-gold-300 backdrop-blur">{c.tag}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-[1.0625rem] font-bold text-fg">{c.name}</h3>
+                  <p className="text-[0.8125rem] text-fg-3">{c.place}</p>
+                  <p className="mt-3 font-display text-[1.625rem] font-bold leading-none text-gold-300">{c.stat}</p>
+                  <p className="mt-1 text-small text-fg-2">{c.label}</p>
+                </div>
+              </article>
+            </RevealItem>
+          ))}
+          <RevealItem y={24} className="h-full">
+            <Link href="/contatti" className="flex h-full min-h-56 flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-gold-400/50 bg-gold-300/[0.04] p-6 text-center transition-colors hover:bg-gold-300/[0.09]">
+              <Icon name="plus" className="h-8 w-8 text-gold-300" />
+              <span className="font-display text-[1.125rem] font-bold text-fg">Il prossimo potrebbe essere il tuo</span>
+              <span className="text-small text-gold-300">Prenota una call gratuita →</span>
+            </Link>
+          </RevealItem>
+        </RevealGroup>
+        <Reveal y={12} blur={0} className="mt-8 text-center">
+          <Link href="/risultati" className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-gold-300/[0.06] px-5 py-2.5 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/[0.12]">
+            Leggi tutti i casi studio →
+          </Link>
+        </Reveal>
+      </Section>
+
       {/* Contenuti e social */}
       <Section id="contenuti" labelledBy="contenuti-title">
         <SectionHeading id="contenuti-title" overline="Contenuti" title="Risultati che si [vedono]" line="Gli stessi metodi che usa per i clienti, applicati ai suoi canali: video AI con avatar su YouTube e contenuti Instagram che arrivano a centinaia di migliaia di persone." />
@@ -255,10 +318,7 @@ export default function TomasoPage() {
         </RevealGroup>
         <Reveal y={12} blur={0} className="mt-6">
           <p className="text-center text-body text-fg-2">
-            E non solo per sé: <span className="font-semibold text-fg">risultati simili li porta ai profili e alle campagne dei clienti.</span>{" "}
-            <Link href="/risultati" className="font-semibold text-gold-300 underline-offset-4 hover:underline">
-              Guarda i casi studio
-            </Link>
+            E non solo per sé: <span className="font-semibold text-fg">risultati simili li porta ai profili e alle campagne dei clienti.</span>
           </p>
         </Reveal>
       </Section>
