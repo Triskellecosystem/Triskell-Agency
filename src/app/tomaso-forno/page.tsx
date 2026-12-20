@@ -92,7 +92,7 @@ const eduExp: { name: string; role: string; text: string; logo?: string; wide?: 
   { name: "Digital Coach", role: "1 anno e mezzo · formazione digitale", text: "Sales Manager, poi la parte operativa: campagne e contenuti social per i corsi.", logo: "/logos/companies/digitalcoach.webp", wide: true, stat: "+8M€ in un anno", chips: ["Vendita corsi", "Campagne", "Social"], icon: "graduation" },
   { name: "FutureVox", role: "Genova", text: "Abbiamo costruito l'Academy di FutureVox.", chips: ["Academy"], icon: "megaphone" },
   { name: "Social Fit", role: "Fitness marketing", text: "Academy online realizzata su WordPress con MemberPress.", logo: "/logos/companies/socialfit.webp", chips: ["WordPress", "MemberPress"], icon: "dumbbell" },
-  { name: "Forme Fitness", role: "Cliente · Varese", text: "Coaching online e app: prima su WordPress con MemberPress, poi ricreata in vibe coding con l'AI.", chips: ["App", "Coaching online", "Vibe coding"], icon: "smartphone" },
+  { name: "Forme Fitness at Home", role: "Cliente · Varese", text: "Coaching online e app: prima su WordPress con MemberPress, poi ricreata in vibe coding con l'AI.", chips: ["App", "Coaching online", "Vibe coding"], icon: "smartphone" },
 ];
 
 const academyPoints: { icon: IconName; title: string; text: string; badge: string }[] = [
