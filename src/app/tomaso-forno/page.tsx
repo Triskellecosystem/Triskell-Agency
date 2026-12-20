@@ -22,12 +22,12 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Tomaso Forno · Founder",
   description:
-    "Chi è Tomaso Forno, founder di Triskell Ecosystem: laureato in chimica, da MCP a Digital Coach (oltre 10 milioni di vendite in un anno), FutureVox e Social Fit, fino a Triskell Agency, Triskell Academy e AI Lab.",
+    "Chi è Tomaso Forno, founder di Triskell Ecosystem: laureato in chimica, da MCP a Digital Coach (oltre 8 milioni di vendite in un anno), FutureVox e Social Fit, fino a Triskell Agency, Triskell Academy e AI Lab.",
   alternates: { canonical: "/tomaso-forno" },
 };
 
 const stats = [
-  { value: 10, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach", wide: true },
+  { value: 8, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach", wide: true },
   { value: 2, prefix: "+", suffix: "M€", label: "di budget ADV gestito in 3-4 anni" },
   { value: 100, prefix: "+", suffix: "", label: "attività gestite in 4 anni con Triskell Agency" },
   { value: 1, prefix: "+", suffix: "M", label: "di views in un mese con i canali social Triskell" },
@@ -74,17 +74,31 @@ interface Step {
 const steps: Step[] = [
   { year: "Inizi", where: "Laurea in chimica", title: "Dalla chimica al digitale", text: "Il metodo scientifico applicato al marketing, imparato sul campo tra stage e agenzie.", icon: "brain", chips: ["Metodo scientifico", "Stage in agenzia"] },
   { year: "2019", where: "MCP · Genova", title: "La prima agenzia, con Cian Pacifico", text: "Clienti trovati di persona, porta a porta: le prime campagne e i primi siti per attività reali.", icon: "handshake", chips: ["Prime campagne", "Primi siti web"] },
-  { year: "2020–21", where: "Digital Coach", title: "Oltre 10 milioni di vendite in un anno", text: "Da Sales Manager a business intelligence e operatività, poi campagne e contenuti per l'Italia e la sede in Spagna.", icon: "graduation", chips: ["10M€+ in un anno", "IT + ES"] },
+  { year: "2020–21", where: "Digital Coach", title: "Oltre 8 milioni di vendite in un anno", text: "Da Sales Manager a business intelligence e operatività, poi campagne e contenuti per l'Italia e la sede in Spagna.", icon: "graduation", chips: ["8M€+ in un anno", "IT + ES"] },
   { year: "~1 anno", where: "FutureVox · Genova", title: "Campagne che hanno cambiato le leggi", text: "Campagne politiche e petizioni con budget fino a 10.000 € al giorno.", icon: "megaphone", chips: ["500K firme", "10K€ / giorno"] },
   { year: "~1,5 anni", where: "Social Fit", title: "Fino a 50 account fitness in parallelo", text: "Campagne per palestre e coaching online, più academy e piattaforme: da WordPress al vibe coding con l'AI.", icon: "dumbbell", chips: ["50 account", "Academy online"] },
-  { year: "Dal 2023", where: "Triskell Ecosystem", title: "Competenze digitali, AI e persone", text: "Nasce Triskell Agency, un anno dopo Triskell Academy, oggi anche l'AI Lab.", icon: "rocket", chips: ["3 progetti", "Academy online dal 2027"] },
+  { year: "Dal 2023", where: "Triskell Ecosystem", title: "Competenze digitali, AI e persone", text: "Nasce Triskell Agency, un anno dopo Triskell Academy, oggi anche l'AI Lab.", icon: "rocket", chips: ["3 progetti", "Academy premium dal 2027"] },
 ];
 
 const projects = [
   { name: "Triskell Agency", text: "Campagne, social, siti e AI fatti per te. Oggi soprattutto fitness e wellness.", href: "https://www.triskellagency.com", label: "triskellagency.com", icon: "target" as IconName },
-  { name: "Triskell Academy", text: "Più di 10 imprenditori già seguiti one-to-one. Dal 2027 anche online, per tutti.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
+  { name: "Triskell Academy", text: "Più di 10 imprenditori già seguiti one-to-one, corsi registrati già accessibili. Nel 2027 la parte premium con le live.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
   { name: "Triskell Ecosystem", text: "Il progetto madre: marketing, AI, automazioni e formazione.", href: "https://www.triskellecosystem.com", label: "triskellecosystem.com", icon: "globe" as IconName },
   { name: "AI Lab", text: "Il laboratorio dove sviluppiamo e lanciamo progetti AI interni.", icon: "cpu" as IconName },
+];
+
+/** Formazione digitale: esperienze in cui ha costruito academy, corsi e coaching online. */
+const eduExp: { name: string; role: string; text: string; logo?: string; wide?: boolean; stat?: string; chips: string[]; icon: IconName }[] = [
+  { name: "Digital Coach", role: "1 anno e mezzo · formazione digitale", text: "Sales Manager, poi la parte operativa: campagne e contenuti social per i corsi.", logo: "/logos/companies/digitalcoach.webp", wide: true, stat: "+8M€ in un anno", chips: ["Vendita corsi", "Campagne", "Social"], icon: "graduation" },
+  { name: "FutureVox", role: "Genova", text: "Abbiamo costruito l'Academy di FutureVox.", chips: ["Academy"], icon: "megaphone" },
+  { name: "Social Fit", role: "Fitness marketing", text: "Academy online realizzata su WordPress con MemberPress.", logo: "/logos/companies/socialfit.webp", chips: ["WordPress", "MemberPress"], icon: "dumbbell" },
+  { name: "Forme Fitness", role: "Cliente · Varese", text: "Coaching online e app: prima su WordPress con MemberPress, poi ricreata in vibe coding con l'AI.", chips: ["App", "Coaching online", "Vibe coding"], icon: "smartphone" },
+];
+
+const academyPoints: { icon: IconName; title: string; text: string; badge: string }[] = [
+  { icon: "users", title: "Percorsi one-to-one", text: "Più di 10 imprenditori già seguiti nel loro progetto digitale.", badge: "Attivo" },
+  { icon: "play", title: "Corsi registrati", text: "Lezioni on demand, da seguire quando vuoi.", badge: "Già accessibili" },
+  { icon: "video", title: "Premium con le live", text: "La parte premium: lezioni live insieme ai corsi registrati.", badge: "Lancio 2027" },
 ];
 
 const clients = [
@@ -147,7 +161,7 @@ function HeroPhoto() {
         </div>
       </div>
       <div className="absolute -left-2 top-6 rounded-2xl border border-line-strong bg-night-raised/90 px-4 py-3 shadow-xl backdrop-blur max-sm:left-0">
-        <p className="font-display text-[1.375rem] font-bold leading-none text-gold-300">+10M€</p>
+        <p className="font-display text-[1.375rem] font-bold leading-none text-gold-300">+8M€</p>
         <p className="mt-1 text-[0.6875rem] text-fg-2">di vendite in un anno</p>
       </div>
       <div className="absolute -right-2 top-[42%] rounded-2xl border border-line-strong bg-night-raised/90 px-4 py-3 shadow-xl backdrop-blur max-sm:right-0">
@@ -172,7 +186,7 @@ export default function TomasoPage() {
       <PageHero
         overline="Founder · Triskell"
         title="Tomaso [Forno]"
-        line="Laureato in chimica, oggi guida un ecosistema di progetti tra marketing e AI. Dalle campagne porta a porta a Genova agli oltre 10 milioni di vendite con Digital Coach."
+        line="Laureato in chimica, oggi guida un ecosistema di progetti tra marketing e AI. Dalle campagne porta a porta a Genova agli oltre 8 milioni di vendite con Digital Coach."
         crumbs={[{ label: "Chi siamo", href: "/chi-siamo" }, { label: "Tomaso Forno" }]}
         aside={<HeroPhoto />}
         backdrop={
@@ -271,6 +285,66 @@ export default function TomasoPage() {
             ))}
           </ol>
         </div>
+      </Section>
+
+      {/* 2b · Formazione digitale — blu medio, blocchi compatti */}
+      <Section id="formazione" labelledBy="formazione-title" className="tf-mid overflow-x-clip">
+        <SectionGlow />
+        <SectionHeading id="formazione-title" overline="Formazione digitale" title="Esperienza [nella formazione]" line="Academy, corsi e coaching online costruiti sul campo, per altri e per i clienti. Oggi tutto confluisce in Triskell Academy." align="center" />
+        <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+          {eduExp.map((e) => (
+            <RevealItem key={e.name} y={16} className="tf-card-dark flex h-full flex-col rounded-[1.5rem] p-5">
+              <div className="flex h-12 items-center gap-3">
+                {e.logo && e.wide ? (
+                  <span className="rounded-xl bg-white px-2.5 py-1.5"><Image src={e.logo} alt={e.name} width={300} height={85} className="h-8 w-auto" /></span>
+                ) : e.logo ? (
+                  <Image src={e.logo} alt={e.name} width={48} height={48} className="h-12 w-12 rounded-xl" />
+                ) : (
+                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-gold-400/40 bg-gold-300/[0.08] text-gold-300"><Icon name={e.icon} className="h-5 w-5" /></span>
+                )}
+                {!(e.logo && e.wide) && <span className="font-display text-[1.125rem] font-bold leading-tight text-fg">{e.name}</span>}
+              </div>
+              <p className="mt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-azure-300">{e.role}</p>
+              {e.stat && <p className="mt-2 font-display text-[1.75rem] font-bold leading-none text-gold-300">{e.stat}</p>}
+              <p className="mt-2 flex-1 text-small text-fg-2">{e.text}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {e.chips.map((c) => (
+                  <span key={c} className="rounded-full border border-line-strong px-2.5 py-1 text-[0.6875rem] font-medium text-fg-2">{c}</span>
+                ))}
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+
+        <Reveal className="mt-6">
+          <div className="relative overflow-hidden rounded-[1.75rem] border border-gold-400/40 bg-[radial-gradient(120%_140%_at_0%_0%,rgb(247_200_92/0.16),transparent_55%),linear-gradient(180deg,rgb(13_39_61/0.92),rgb(6_23_37/0.95))] p-6 sm:p-8">
+            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-gold-400/40">
+                    <Image src="/brand/triskell-medallion-128.webp" alt="" fill sizes="3rem" />
+                  </span>
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold-300">Il progetto su cui spingiamo</p>
+                </div>
+                <h3 className="mt-4 font-display text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] font-bold leading-[1.05] text-fg">Triskell <GoldText text="Academy" /></h3>
+                <p className="mt-3 text-body text-fg-2">Tutta l&apos;esperienza nella formazione digitale in un unico percorso per imprenditori: marketing digitale e AI, con un metodo già testato sul campo.</p>
+                <a href="https://triskellacademy.com" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-300/[0.08] px-4 py-2 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/[0.16]">
+                  triskellacademy.com <Icon name="arrow-up-right" className="h-4 w-4" />
+                </a>
+              </div>
+              <ul className="grid gap-3 sm:grid-cols-3">
+                {academyPoints.map((a) => (
+                  <li key={a.title} className="flex flex-col rounded-2xl border border-line-strong bg-night/50 p-4">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-300/[0.12] text-gold-300"><Icon name={a.icon} className="h-5 w-5" /></span>
+                    <p className="mt-3 font-display text-[1.0625rem] font-bold leading-tight text-fg">{a.title}</p>
+                    <p className="mt-1.5 flex-1 text-small text-fg-2">{a.text}</p>
+                    <span className="mt-3 self-start rounded-full bg-azure-300/[0.12] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-300">{a.badge}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Reveal>
       </Section>
 
       {/* 3 · Ecosistema — scuro, schede che entrano da destra e da sinistra */}
