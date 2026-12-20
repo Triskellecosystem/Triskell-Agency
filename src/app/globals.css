@@ -3070,3 +3070,50 @@ body:has(.fit-page) .triski-root { --color-gold-300: #a6ff00; --color-gold-200: 
   .fit .fit-sep { margin-block: 0.5rem; }
   .fit-fstep, .fit-card, .fit-row { line-height: 1.45; }
 }
+
+/* ==========================================================================
+   Pagina /tomaso-forno: sezioni chiare (tf-light, tf-white) e blu medio (tf-mid),
+   carosello orizzontale (hs-track) e schede che si impilano allo scroll (tf-stack)
+   ========================================================================== */
+.tf-mid { background: linear-gradient(180deg, #072440 0%, #0a2a49 55%, #072440 100%); }
+.tf-light, .tf-white {
+  --color-fg: #0a1a2c;
+  --color-fg-2: #3a4859;
+  --color-fg-3: #677384;
+  --color-line: #e2e7ee;
+  --color-line-strong: #cbd4e0;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f5f9;
+  --color-gold-300: #a96f06;
+  --color-gold-400: #c3850e;
+  --color-azure-300: #0b6d9f;
+  color: var(--color-fg);
+}
+.tf-light { background: #eef2f7; }
+.tf-white { background: #ffffff; }
+.tf-light .sec-divider, .tf-white .sec-divider { display: none; }
+.tf-light .ag-chip, .tf-white .ag-chip { border-color: rgb(169 111 6 / 0.35); background: rgb(247 200 92 / 0.14); }
+.tf-card-light { background: #fff; border: 1px solid var(--color-line); box-shadow: 0 1px 2px rgb(10 26 44 / 0.05), 0 18px 40px -24px rgb(10 26 44 / 0.25); }
+.tf-card-dark { background: linear-gradient(180deg, rgb(13 39 61 / 0.85), rgb(6 23 37 / 0.9)); border: 1px solid var(--color-line-strong); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 60px -30px rgb(0 0 0 / 0.8); }
+
+.hs-track { scrollbar-width: none; overscroll-behavior-x: contain; }
+.hs-track::-webkit-scrollbar { display: none; }
+
+.tf-stack-item { position: sticky; top: calc(var(--header-h) + 1rem + var(--k, 0) * 0.9rem); padding-bottom: 1.25rem; }
+.tf-stack-item:last-child { padding-bottom: 0; }
+.tf-stack-card { transform-origin: 50% 0; transition: border-color 0.3s; }
+.tf-stack-card:hover { border-color: rgb(195 133 14 / 0.6); }
+@media (max-width: 639px) {
+  .tf-stack-item { top: calc(var(--header-h) + 0.5rem + var(--k, 0) * 0.5rem); }
+}
+
+.tf-ring { background: conic-gradient(from 210deg, #f7c85c, #3aa4d4, #0b81b1, #f7c85c); }
+@media (prefers-reduced-motion: no-preference) {
+  .tf-ring-spin { animation: tf-spin 14s linear infinite; }
+}
+@keyframes tf-spin { to { transform: rotate(360deg); } }
+
+.tf-logo { transition: transform 0.3s; }
+.tf-logo-tile { transition: border-color 0.3s, background-color 0.3s; }
+.tf-logo-tile:hover { border-color: var(--color-line-strong); background-color: #fff; }
+.tf-logo-tile:hover .tf-logo { transform: scale(1.1); }
