@@ -37,9 +37,9 @@ const stats = [
 ];
 
 /** Le aziende del percorso: logo ufficiale dove c'è il file, altrimenti il nome in forma tipografica. */
-const companies: { name: string; note: string; font: string; logo?: string }[] = [
+const companies: { name: string; note: string; font: string; logo?: string; wide?: boolean }[] = [
   { name: "MCP", note: "Genova · 2019", font: "font-display font-black tracking-[0.18em]" },
-  { name: "Digital Coach", note: "Italia · Spagna", font: "font-display font-bold tracking-[-0.02em]" },
+  { name: "Digital Coach", note: "Italia · Spagna", font: "font-display font-bold tracking-[-0.02em]", logo: "/logos/companies/digitalcoach.webp", wide: true },
   { name: "FutureVox", note: "Genova", font: "font-display font-semibold italic tracking-[-0.01em]" },
   { name: "Social Fit", note: "Fitness marketing", font: "font-display font-extrabold uppercase tracking-[0.06em]", logo: "/logos/companies/socialfit.webp" },
 ];
@@ -202,7 +202,12 @@ export default function TomasoPage() {
         <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-4" stagger={0.06}>
           {companies.map((c) => (
             <RevealItem key={c.name} y={14} className="tf-logo-tile grid h-24 place-items-center overflow-hidden rounded-2xl border border-line-strong bg-night/40 px-4 text-center">
-              {c.logo ? (
+              {c.logo && c.wide ? (
+                <span className="flex flex-col items-center gap-1.5">
+                  <span className="rounded-xl bg-white px-3 py-2"><Image src={c.logo} alt={c.name} width={300} height={85} className="h-9 w-auto object-contain" /></span>
+                  <span className="text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
+                </span>
+              ) : c.logo ? (
                 <span className="flex items-center gap-3">
                   <Image src={c.logo} alt={c.name} width={64} height={64} className="h-16 w-16 rounded-xl object-contain" />
                   <span className="text-left text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
@@ -341,14 +346,14 @@ export default function TomasoPage() {
               <p className="mt-2 font-display text-[1.25rem] font-bold leading-tight text-fg">Molte altre attività che stiamo aggiornando</p>
               <div aria-hidden="true" className="relative mt-5 flex-1">
                 {[
-                  { t: "Digital Coach", c: "left-0 top-0 -rotate-6 font-bold" },
-                  { t: "FutureVox", c: "right-0 top-6 rotate-3 font-semibold italic" },
+                  { t: "FutureVox", c: "right-0 top-16 rotate-3 font-semibold italic" },
                   { t: "MCP", c: "left-6 top-[42%] rotate-2 font-black tracking-[0.18em]" },
                   { t: "Urban Fitness", c: "right-2 top-[52%] -rotate-3 font-bold" },
                   { t: "Forme", c: "left-1 bottom-2 rotate-6 font-extrabold uppercase" },
                 ].map((l) => (
                   <span key={l.t} className={`absolute rounded-xl border border-line bg-[#f7f9fc] px-3 py-1.5 font-display text-[0.9375rem] text-fg shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)] ${l.c}`}>{l.t}</span>
                 ))}
+                <span className="absolute left-0 top-0 -rotate-6 rounded-xl border border-line bg-white px-3 py-2 shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]"><Image src="/logos/companies/digitalcoach.webp" alt="" width={300} height={85} className="h-8 w-auto" /></span>
                 <Image src="/logos/companies/socialfit.webp" alt="" width={56} height={56} className="absolute bottom-0 right-3 h-14 w-14 -rotate-3 rounded-xl shadow-[0_8px_20px_-12px_rgb(10_26_44/0.5)]" />
               </div>
               <span className="sr-only">Tra le altre: Digital Coach, FutureVox, MCP, Social Fit, Urban Fitness, Forme.</span>
