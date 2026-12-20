@@ -27,18 +27,39 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: 10, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach" },
+  { value: 10, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach", wide: true },
+  { value: 2, prefix: "+", suffix: "M€", label: "di budget ADV gestito in 3-4 anni" },
+  { value: 100, prefix: "+", suffix: "", label: "attività gestite in 4 anni con Triskell Agency" },
+  { value: 1, prefix: "+", suffix: "M", label: "di views in un mese con i canali social Triskell" },
   { value: 500, suffix: "K", label: "firme online in poco più di un mese" },
   { value: 50, suffix: "", label: "account pubblicitari gestiti in parallelo" },
-  { value: 10, suffix: "", label: "imprenditori seguiti one-to-one in Academy" },
+  { value: 10, prefix: "+", suffix: "", label: "imprenditori seguiti one-to-one in Academy" },
 ];
 
-/** Le aziende del percorso, mostrate come "loghi" tipografici (nessun file di logo ufficiale disponibile). */
-const companies = [
+/** Le aziende del percorso: logo ufficiale dove c'è il file, altrimenti il nome in forma tipografica. */
+const companies: { name: string; note: string; font: string; logo?: string }[] = [
   { name: "MCP", note: "Genova · 2019", font: "font-display font-black tracking-[0.18em]" },
   { name: "Digital Coach", note: "Italia · Spagna", font: "font-display font-bold tracking-[-0.02em]" },
   { name: "FutureVox", note: "Genova", font: "font-display font-semibold italic tracking-[-0.01em]" },
-  { name: "Social Fit", note: "Fitness & wellness", font: "font-display font-extrabold uppercase tracking-[0.06em]" },
+  { name: "Social Fit", note: "Fitness marketing", font: "font-display font-extrabold uppercase tracking-[0.06em]", logo: "/logos/companies/socialfit.webp" },
+];
+
+/** I video più visti del canale YouTube (dati pubblici del canale, dicembre 2026). */
+const ytTop = [
+  { id: "fNTLt4TPPK4", title: "Meta MUSE: tutto quello che puoi fare con l'AI di Meta", views: "22K" },
+  { id: "ID8Zu3LF0rc", title: "Le persone usano Claude per cose assurde adesso", views: "8,8K" },
+  { id: "QHWrkRwzEDw", title: "9 nuove mod per Claude che cambiano il modo di lavorare", views: "7,8K" },
+  { id: "u9gPNDzD498", title: "Le persone usano Claude per cose ancora più assurde", views: "7,3K" },
+];
+
+/** Reel Instagram e Shorts più visti (dati pubblici, dicembre 2026). */
+const shortsTop = [
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DgcTMnstPSW/", title: "Chi usa Claude sul serio ha installato questi 5 connettori", views: "37,7K", extra: "948 commenti" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhILUlgAwXK/", title: "Un batterio dalla pancia di una raganella contro il tumore", views: "31,5K", extra: "488 like" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhGS8C2zco1/", title: "Ho chiesto a ChatGPT di vendere la roba che avevo in casa", views: "27,8K", extra: "131 commenti" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/jiIA2eXGs94", img: "/social/yt/s-jiIA2eXGs94.webp", title: "Claude ha appena ucciso gli architetti", views: "10K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/JdV7PWI6scI", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Dalla pancia di una rana, un batterio contro il tumore", views: "3,4K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/HDfqacDx5Dk", img: "/social/yt/s-HDfqacDx5Dk.webp", title: "Due AI lasciate sole: cosa si dicono?", views: "3K", extra: "YouTube Shorts" },
 ];
 
 interface Step {
@@ -61,7 +82,7 @@ const steps: Step[] = [
 
 const projects = [
   { name: "Triskell Agency", text: "Campagne, social, siti e AI fatti per te. Oggi soprattutto fitness e wellness.", href: "https://www.triskellagency.com", label: "triskellagency.com", icon: "target" as IconName },
-  { name: "Triskell Academy", text: "10 imprenditori già seguiti one-to-one. Dal 2027 anche online, per tutti.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
+  { name: "Triskell Academy", text: "Più di 10 imprenditori già seguiti one-to-one. Dal 2027 anche online, per tutti.", href: "https://triskellacademy.com", label: "triskellacademy.com", icon: "graduation" as IconName },
   { name: "Triskell Ecosystem", text: "Il progetto madre: marketing, AI, automazioni e formazione.", href: "https://www.triskellecosystem.com", label: "triskellecosystem.com", icon: "globe" as IconName },
   { name: "AI Lab", text: "Il laboratorio dove sviluppiamo e lanciamo progetti AI interni.", icon: "cpu" as IconName },
 ];
@@ -167,10 +188,10 @@ export default function TomasoPage() {
         <h2 id="numeri-title" className="sr-only">
           I numeri e le aziende del percorso
         </h2>
-        <RevealGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4" stagger={0.08}>
+        <RevealGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4" stagger={0.06}>
           {stats.map((s) => (
-            <RevealItem key={s.label} y={20} className="tf-card-dark rounded-[1.5rem] p-5 sm:p-6">
-              <p className="font-display text-[clamp(2rem,1.5rem+2vw,3rem)] font-bold leading-none text-gold-300">
+            <RevealItem key={s.label} y={20} className={`tf-card-dark rounded-[1.5rem] p-5 sm:p-6 ${s.wide ? "col-span-2 bg-[radial-gradient(90%_120%_at_0%_0%,rgb(247_200_92/0.14),transparent_60%)]" : ""}`}>
+              <p className={`font-display font-bold leading-none text-gold-300 ${s.wide ? "text-[clamp(2.5rem,1.8rem+3vw,4rem)]" : "text-[clamp(2rem,1.5rem+2vw,3rem)]"}`}>
                 <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </p>
               <p className="mt-2 text-small text-fg-2">{s.label}</p>
@@ -180,11 +201,18 @@ export default function TomasoPage() {
         <p className="mb-5 mt-12 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-fg-3">Ha lavorato con e per</p>
         <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-4" stagger={0.06}>
           {companies.map((c) => (
-            <RevealItem key={c.name} y={14} className="grid h-24 place-items-center rounded-2xl border border-line-strong bg-night/40 px-4 text-center">
+            <RevealItem key={c.name} y={14} className="tf-logo-tile grid h-24 place-items-center overflow-hidden rounded-2xl border border-line-strong bg-night/40 px-4 text-center">
+              {c.logo ? (
+                <span className="flex items-center gap-3">
+                  <Image src={c.logo} alt={c.name} width={64} height={64} className="h-16 w-16 rounded-xl object-contain" />
+                  <span className="text-left text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
+                </span>
+              ) : (
               <span>
                 <span className={`block text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] leading-none text-fg ${c.font}`}>{c.name}</span>
                 <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
               </span>
+              )}
             </RevealItem>
           ))}
         </RevealGroup>
@@ -308,6 +336,23 @@ export default function TomasoPage() {
                 </div>
               </article>
             )),
+            <div key="altri" className="relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.5rem] border border-line-strong bg-white p-6">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-fg-3">E non solo</p>
+              <p className="mt-2 font-display text-[1.25rem] font-bold leading-tight text-fg">Molte altre attività che stiamo aggiornando</p>
+              <div aria-hidden="true" className="relative mt-5 flex-1">
+                {[
+                  { t: "Digital Coach", c: "left-0 top-0 -rotate-6 font-bold" },
+                  { t: "FutureVox", c: "right-0 top-6 rotate-3 font-semibold italic" },
+                  { t: "MCP", c: "left-6 top-[42%] rotate-2 font-black tracking-[0.18em]" },
+                  { t: "Urban Fitness", c: "right-2 top-[52%] -rotate-3 font-bold" },
+                  { t: "Forme", c: "left-1 bottom-2 rotate-6 font-extrabold uppercase" },
+                ].map((l) => (
+                  <span key={l.t} className={`absolute rounded-xl border border-line bg-[#f7f9fc] px-3 py-1.5 font-display text-[0.9375rem] text-fg shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)] ${l.c}`}>{l.t}</span>
+                ))}
+                <Image src="/logos/companies/socialfit.webp" alt="" width={56} height={56} className="absolute bottom-0 right-3 h-14 w-14 -rotate-3 rounded-xl shadow-[0_8px_20px_-12px_rgb(10_26_44/0.5)]" />
+              </div>
+              <span className="sr-only">Tra le altre: Digital Coach, FutureVox, MCP, Social Fit, Urban Fitness, Forme.</span>
+            </div>,
             <Link key="next" href="/contatti" className="flex h-full min-h-[22rem] flex-col items-center justify-center gap-3 rounded-[1.5rem] bg-[#0a1a2c] p-6 text-center">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-[image:var(--gradient-gold-btn)] text-[#0a1a2c]">
                 <Icon name="plus" className="h-7 w-7" />
@@ -321,14 +366,14 @@ export default function TomasoPage() {
 
       {/* 5 · Crescita organica — scuro */}
       <Section id="contenuti" labelledBy="contenuti-title" className="overflow-x-clip">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <div className="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
-            <SectionHeading id="contenuti-title" overline="Crescita organica" title="Centinaia di migliaia [di views]" line="Singoli contenuti oltre le centinaia di migliaia di visualizzazioni e clienti arrivati dal profilo, senza pubblicità. Lo stesso approccio lo portiamo ai clienti." />
+            <SectionHeading id="contenuti-title" overline="Crescita organica" title="Oltre 1 milione [di views]" line="Contenuti che superano le decine di migliaia di visualizzazioni e clienti arrivati dal profilo, senza pubblicità. Lo stesso approccio lo portiamo ai clienti." />
             <RevealGroup className="mt-8 grid grid-cols-3 gap-3" stagger={0.08}>
               {[
-                { v: "100K+", l: "views con un contenuto" },
+                { v: "1M+", l: "views negli ultimi 28 giorni" },
                 { v: "1.000+", l: "commenti su un post" },
-                { v: "0 €", l: "di ADV per i clienti organici" },
+                { v: "2M€+", l: "di budget ADV gestito" },
               ].map((x) => (
                 <RevealItem key={x.l} y={16} className="tf-card-dark rounded-2xl p-4">
                   <p className="font-display text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold leading-none text-gold-300">{x.v}</p>
@@ -352,21 +397,71 @@ export default function TomasoPage() {
               ))}
             </ul>
           </div>
-          <div className="relative grid grid-cols-[1fr_auto] items-end gap-5">
-            <ScrollSlide from="left">
-              <Tilt max={4} className="overflow-hidden rounded-[1.5rem] border border-line-strong bg-white shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)]">
-                <div className="relative aspect-[1400/788]">
-                  <Image src="/social/youtube-channel.webp" alt="Canale YouTube Triskell Ecosystem: video sulle novità AI con avatar" fill sizes="(min-width: 1024px) 26rem, 60vw" className="object-cover object-left-top" />
-                </div>
-              </Tilt>
-            </ScrollSlide>
-            <ScrollSlide from="right" className="w-[clamp(8.5rem,20vw,12rem)]">
-              <div className="overflow-hidden rounded-[2rem] border-[5px] border-surface-3 bg-black shadow-[0_30px_70px_-30px_rgb(0_0_0/0.8)]">
-                <LoopVideo className="block aspect-[400/766] w-full object-cover" src="/social/instagram-feed.mp4" poster="/social/instagram-profile.webp" />
-              </div>
-            </ScrollSlide>
-          </div>
+
+          {/* Canale YouTube: i video più visti */}
+          <ScrollSlide from="right">
+            <div className="overflow-hidden rounded-[1.75rem] border border-line-strong bg-[#0f0f0f] shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)]">
+              <a href="https://www.youtube.com/@triskellecosystem/videos" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
+                <Image src="/brand/triskell-medallion-128.webp" alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block font-display text-[1rem] font-bold text-white">Triskell Ecosystem | Tommy</span>
+                  <span className="block text-[0.75rem] text-white/55">@TriskellEcosystem · i video più visti</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[0.75rem] font-bold text-black">
+                  <Image src="/logos/tools/youtube.svg" alt="" width={16} height={16} /> Iscriviti
+                </span>
+              </a>
+              <ul className="grid grid-cols-2 gap-3 p-4">
+                {ytTop.map((v) => (
+                  <li key={v.id}>
+                    <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block">
+                      <span className="relative block aspect-video overflow-hidden rounded-xl">
+                        <Image src={`/social/yt/${v.id}.webp`} alt={v.title} fill sizes="(min-width: 1024px) 15rem, 45vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                        <span className="absolute bottom-1.5 right-1.5 rounded-md bg-black/80 px-1.5 py-0.5 text-[0.6875rem] font-bold text-white">{v.views} views</span>
+                      </span>
+                      <span className="mt-2 line-clamp-2 block text-[0.8125rem] font-semibold leading-snug text-white/90 group-hover:text-white">{v.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollSlide>
         </div>
+
+        {/* Reel e Shorts più visti */}
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <p className="font-display text-[clamp(1.25rem,1rem+1vw,1.75rem)] font-bold text-fg">Reel e Shorts <span className="text-gold-300">più visti</span></p>
+          <a href="https://www.instagram.com/triskell_ecosystem" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-small font-semibold text-gold-300 hover:text-gold-200">
+            <SocialIcon id="instagram" className="h-4 w-4" /> @triskell_ecosystem <Icon name="arrow-up-right" className="h-4 w-4" />
+          </a>
+        </div>
+        <HScroller label="Reel e Shorts più visti" className="mt-6" itemClassName="w-[min(13.5rem,62vw)]">
+          {[
+            <div key="feed" className="h-full overflow-hidden rounded-[1.5rem] border-[5px] border-surface-3 bg-black">
+              <LoopVideo className="block aspect-[9/16] h-full w-full object-cover" src="/social/instagram-feed.mp4" poster="/social/instagram-profile.webp" />
+            </div>,
+            ...shortsTop.map((r) => (
+              <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[1.5rem] border border-line-strong">
+                {r.kind === "yt" ? (
+                  <Image src={r.img!} alt="" fill sizes="13.5rem" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                ) : (
+                  <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(160deg,#feda75_0%,#fa7e1e_22%,#d62976_50%,#962fbf_75%,#4f5bd5_100%)] opacity-90" />
+                )}
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+                <span className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-lg bg-white">
+                  <Image src={`/logos/tools/${r.kind === "yt" ? "youtube" : "instagram"}.svg`} alt={r.kind === "yt" ? "YouTube" : "Instagram"} width={18} height={18} />
+                </span>
+                <span className="absolute inset-x-0 bottom-0 p-4">
+                  <span className="flex items-center gap-1.5 font-display text-[1.75rem] font-bold leading-none text-white">
+                    <Icon name="play" className="h-5 w-5" /> {r.views}
+                  </span>
+                  <span className="mt-1 block text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-[#f7c85c]">{r.extra}</span>
+                  <span className="mt-2 line-clamp-3 block text-[0.8125rem] font-medium leading-snug text-white/90">{r.title}</span>
+                </span>
+              </a>
+            )),
+          ]}
+        </HScroller>
       </Section>
 
       {/* 6 · Strumenti — bianco, loghi ufficiali */}
