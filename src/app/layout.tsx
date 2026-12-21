@@ -10,6 +10,7 @@ import { RevealRoot } from "@/components/motion/RevealRoot";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
 import { MobileMotion } from "@/components/motion/MobileMotion";
+import { PremiumFx } from "@/components/motion/PremiumFx";
 import { Loader } from "@/components/brand/Loader";
 import "./globals.css";
 
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <SmoothScroll />
           <MobileMotion />
+          <PremiumFx />
           <RevealRoot />
           <ScrollProgress />
           <Header />

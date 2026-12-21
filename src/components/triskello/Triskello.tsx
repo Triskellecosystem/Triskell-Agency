@@ -60,7 +60,14 @@ export function Triskello() {
   useEffect(() => {
     if (!hello || window.innerWidth >= 640) return;
     const t = window.setTimeout(() => setHello(false), 8000);
-    return () => window.clearTimeout(t);
+    // e appena si scorre la pagina, così non resta sopra ai contenuti
+    const y0 = window.scrollY;
+    const onScroll = () => Math.abs(window.scrollY - y0) > 120 && setHello(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [hello]);
 
   useEffect(() => {

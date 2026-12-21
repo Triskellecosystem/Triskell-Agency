@@ -3159,3 +3159,31 @@ body:has(.fit-page) .triski-root { --color-gold-300: #a6ff00; --color-gold-200: 
 @keyframes tf-grow-dot { 0%, 100% { translate: 0 0; box-shadow: 0 0 0 0 rgb(247 200 92 / 0); } 50% { translate: 0 -4px; box-shadow: 0 0 18px 2px rgb(247 200 92 / 0.35); } }
 .tf-grow-dot { animation: tf-grow-dot 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.4s); }
 @media (prefers-reduced-motion: reduce) { .tf-grow-dot { animation: none; } }
+
+/* Dettagli premium: animazioni in pausa fuori schermo, luce che segue il mouse, bordi oro al passaggio, tocco su mobile */
+[data-anim-off] *, [data-anim-off] *::before, [data-anim-off] *::after { animation-play-state: paused !important; }
+@property --spot { syntax: "<number>"; inherits: true; initial-value: 0; }
+.tf-card-dark {
+  background:
+    radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), rgb(247 200 92 / calc(0.11 * var(--spot))), transparent 62%),
+    linear-gradient(180deg, rgb(13 39 61 / 0.85), rgb(6 23 37 / 0.9));
+  transition: --spot 0.45s ease, border-color 0.35s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tf-card-light { transition: border-color 0.35s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tf-stat-shine { background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 230 160 / calc(0.13 * var(--spot))), transparent 60%); transition: --spot 0.45s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .tf-card-dark:hover { --spot: 1; border-color: rgb(247 200 92 / 0.45); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 0 0 1px rgb(247 200 92 / 0.12), 0 28px 60px -28px rgb(247 200 92 / 0.35); }
+  .tf-stat:hover .tf-stat-shine { --spot: 1; }
+  .tf-card-light:hover { border-color: rgb(195 133 14 / 0.45); box-shadow: 0 0 0 1px rgb(247 200 92 / 0.18), 0 26px 50px -26px rgb(10 26 44 / 0.35); }
+}
+@media (hover: none) {
+  .tf-card-dark, .tf-stat, .tf-card-light { -webkit-tap-highlight-color: transparent; }
+  .tf-card-dark:active, .tf-stat:active, a.tf-card-light:active, .tf-card-light:active { transform: scale(0.985); }
+  .tf-stat:active::before { animation-duration: 1.6s; }
+}
+@media (max-width: 639px) {
+  .tf-fade-x { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - 2rem), transparent); }
+}
+/* percorso: barra oro che "scorre" sulla scheda e numero che si accende */
+.tf-stack-card { transition: border-color 0.35s ease, box-shadow 0.45s ease; }
+.tf-stack-card > span[aria-hidden="true"]:last-child { box-shadow: 0 0 12px rgb(247 200 92 / 0.55); }

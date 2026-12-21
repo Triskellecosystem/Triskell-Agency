@@ -319,7 +319,7 @@ export default function TomasoPage() {
       <Section id="formazione" labelledBy="formazione-title" className="tf-mid overflow-x-clip">
         <SectionGlow />
         <SectionHeading id="formazione-title" overline="Formazione digitale" title="Esperienza [nella formazione]" line="Academy, corsi e coaching online costruiti sul campo, per altri e per i clienti. Oggi tutto confluisce in Triskell Academy." align="center" />
-        <RevealGroup className="mt-12 grid gap-4 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:scroll-px-[var(--gutter)] max-sm:pb-3 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+        <RevealGroup className="mt-12 tf-fade-x grid gap-4 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:scroll-px-[var(--gutter)] max-sm:pb-3 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
           {eduExp.map((e) => (
             <RevealItem key={e.name} y={16} className="tf-card-dark flex h-full flex-col rounded-[1.5rem] p-5 max-sm:w-[78vw] max-sm:shrink-0 max-sm:snap-start">
               <div className="flex h-14 items-center">
@@ -643,7 +643,7 @@ export default function TomasoPage() {
       {/* 7 · Team — blu medio, schede con foto grande */}
       <Section id="team" labelledBy="team-title" className="tf-mid overflow-x-clip">
         <SectionHeading id="team-title" overline="Il team" title="Non è [da solo]" line="Collaboratori interni e partner esterni, sempre più dentro il team." align="center" />
-        <RevealGroup className="mt-12 grid gap-5 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-3 max-sm:scroll-px-[var(--gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+        <RevealGroup className="mt-12 tf-fade-x grid gap-5 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-3 max-sm:scroll-px-[var(--gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
           {team.map((p) => (
             <RevealItem key={p.name} y={24} className="h-full max-sm:w-[80vw] max-sm:shrink-0 max-sm:snap-start">
               <Tilt max={5} className="h-full">
