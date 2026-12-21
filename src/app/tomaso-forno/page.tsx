@@ -5,6 +5,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ContactLinks } from "@/components/sections/ContactLinks";
 import { HScroller } from "@/components/sections/HScroller";
+import { EcosystemPreview } from "@/components/sections/EcosystemPreview";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { SectionGlow } from "@/components/ui/SectionGlow";
 import { HeroFx } from "@/components/ui/HeroFx";
@@ -269,19 +270,20 @@ export default function TomasoPage() {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
             <SectionHeading id="percorso-title" overline="Il percorso" title="Passo dopo [passo]" line="Otto tappe, una competenza in più ogni volta. Scorri: ogni scheda si appoggia sulla precedente." />
-            <div className="mt-8 hidden gap-3 lg:grid">
+            <div className="mt-7 hidden grid-cols-2 gap-x-6 gap-y-3 lg:grid">
               {[
                 { v: String(steps.length), l: "tappe del percorso" },
                 { v: "4", l: "agenzie e aziende" },
                 { v: "3", l: "progetti Triskell" },
                 { v: "2024", l: "nasce Triskell Agency" },
               ].map((x) => (
-                <div key={x.l} className="flex items-baseline gap-3 border-b border-line pb-3">
-                  <span className="font-display text-[2rem] font-bold leading-none text-gold-300">{x.v}</span>
+                <div key={x.l} className="flex items-baseline gap-2.5 border-b border-line pb-2.5">
+                  <span className="font-display text-[1.75rem] font-bold leading-none text-gold-300">{x.v}</span>
                   <span className="text-small text-fg-2">{x.l}</span>
                 </div>
               ))}
             </div>
+            <EcosystemPreview className="mt-7 hidden lg:block" />
           </div>
           <ol className="relative">
             {steps.map((s, i) => (
@@ -312,6 +314,7 @@ export default function TomasoPage() {
               </li>
             ))}
           </ol>
+          <EcosystemPreview className="lg:hidden" />
         </div>
       </Section>
 

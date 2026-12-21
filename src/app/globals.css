@@ -3187,3 +3187,20 @@ body:has(.fit-page) .triski-root { --color-gold-300: #a6ff00; --color-gold-200: 
 /* percorso: barra oro che "scorre" sulla scheda e numero che si accende */
 .tf-stack-card { transition: border-color 0.35s ease, box-shadow 0.45s ease; }
 .tf-stack-card > span[aria-hidden="true"]:last-child { box-shadow: 0 0 12px rgb(247 200 92 / 0.55); }
+
+/* Anteprima Triskell Ecosystem: finestra con bordo oro animato, sito che scorre da solo finché non si tocca "Esplora" */
+@keyframes eco-scroll { 0%, 8% { translate: 0 0; } 46%, 54% { translate: 0 -26.6%; } 92%, 100% { translate: 0 0; } }
+@keyframes eco-cta { 0%, 100% { box-shadow: 0 0 0 0 rgb(247 200 92 / 0.45); } 50% { box-shadow: 0 0 0 8px rgb(247 200 92 / 0); } }
+.eco-prev-frame { box-shadow: 0 30px 60px -30px rgb(10 26 44 / 0.55), 0 0 0 1px rgb(10 26 44 / 0.12); isolation: isolate; }
+.eco-prev-frame::before {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 1.5px; border-radius: inherit;
+  background: conic-gradient(from var(--tf-ang), rgb(247 200 92 / 0.15) 0deg, rgb(247 200 92 / 0.95) 60deg, rgb(58 164 212 / 0.8) 120deg, rgb(247 200 92 / 0.15) 180deg, rgb(247 200 92 / 0.15) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: tf-ang 8s linear infinite;
+}
+.eco-prev-iframe { width: 250%; height: 750%; transform: scale(0.4); pointer-events: none; animation: eco-scroll 36s ease-in-out infinite; }
+.eco-prev-iframe.is-live { height: 250%; pointer-events: auto; animation: none; translate: 0 0; }
+.eco-prev-cta { animation: eco-cta 2.6s ease-out infinite; }
+.eco-prev { transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) { .eco-prev:hover { transform: translate3d(0, -4px, 0); } }
+@media (prefers-reduced-motion: reduce) { .eco-prev-iframe, .eco-prev-cta, .eco-prev-frame::before { animation: none; } }
