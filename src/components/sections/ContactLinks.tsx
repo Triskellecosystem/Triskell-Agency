@@ -7,12 +7,14 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { SectionBg } from "@/components/ui/SectionBg";
+import { tomasoT, type Lang } from "@/content/tomaso-en";
 
 /**
  * "Seguici", in versione compatta e sottile: una fascia con quante persone ci seguono già, tre schede piccole con
  * anteprima (Instagram con profilo e feed in un telefono, TikTok, canale YouTube) e due righe sottili per WhatsApp ed email.
  */
-export function ContactLinks() {
+export function ContactLinks({ lang }: { lang?: Lang } = {}) {
+  const t = tomasoT(lang);
   const { footer, brand } = site;
   const f = footer.follow;
   const yt = footer.social.find((s) => s.id === "youtube")!;
@@ -27,20 +29,20 @@ export function ContactLinks() {
   return (
     <Section id="seguici" labelledBy="seguici-title" className="pt-[clamp(2rem,4vw,3.5rem)]">
       <SectionBg kind="c-rings" />
-      <SectionHeading id="seguici-title" overline={f.overline} title={f.title} line={f.line} align="center" />
+      <SectionHeading id="seguici-title" overline={t(f.overline)} title={t(f.title)} line={t(f.line)} align="center" />
 
       {/* In evidenza: quante persone ci seguono già (sottile, su una riga) */}
       <Reveal y={18} blur={0} className="mx-auto mt-6 max-w-6xl">
         <div className="proof-card relative overflow-hidden rounded-2xl border border-gold-300/50 bg-[linear-gradient(135deg,#2b2410,#0a1626_55%,#0b2a46)] px-5 py-4 text-center">
           <p className="relative flex flex-wrap items-baseline justify-center gap-x-3 gap-y-0.5 font-display font-bold leading-none tracking-[-0.03em]">
-            <span className="text-[1rem] text-fg-2">{f.proof.lead}</span>
+            <span className="text-[1rem] text-fg-2">{t(f.proof.lead)}</span>
             <CountUp value={f.proof.value} suffix={f.proof.suffix} className="text-gold gold-breathe text-[clamp(1.625rem,1.4rem+1.2vw,2.25rem)]" />
-            <span className="text-[1rem] text-fg">{f.proof.text}</span>
+            <span className="text-[1rem] text-fg">{t(f.proof.text)}</span>
           </p>
           <ul className="relative mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[0.8125rem] text-fg-2">
             {f.proof.chips.map((c) => (
-              <li key={c.label}>
-                <strong className="font-display font-bold text-gold-200">{c.value}</strong> {c.label}
+              <li key={t(c.label)}>
+                <strong className="font-display font-bold text-gold-200">{c.value}</strong> {t(c.label)}
               </li>
             ))}
           </ul>
@@ -56,21 +58,21 @@ export function ContactLinks() {
                 <SocialIcon id="instagram" className="h-[1.125rem] w-[1.125rem]" />
               </span>
               <div className="leading-tight">
-                <p className="font-display text-[1rem] font-bold text-white max-md:text-[0.875rem]">{f.instagram.title}</p>
+                <p className="font-display text-[1rem] font-bold text-white max-md:text-[0.875rem]">{t(f.instagram.title)}</p>
                 <p className="text-[0.75rem] text-white/80 max-md:hidden">{f.instagram.handle}</p>
               </div>
             </div>
             <div className="relative mt-4 flex h-48 max-md:hidden items-end justify-center overflow-hidden" aria-hidden="true">
               <div className="relative h-[13.5rem] w-[72%] translate-y-6 -rotate-2 overflow-hidden rounded-[1.25rem] border-4 border-[#14101c] shadow-[0_14px_30px_-10px_rgb(0_0_0/0.8)] transition-transform duration-[900ms] ease-out-expo group-hover/c:translate-y-3">
-                <InstagramProfileMock className="h-full" />
+                <InstagramProfileMock lang={lang} className="h-full" />
               </div>
             </div>
             <p className="mt-3 text-[0.8125rem] text-white/85 max-md:hidden">
-              <strong className="font-display text-[0.9375rem] text-white">{f.instagram.stats[0]?.v}</strong> {f.instagram.stats[0]?.l} · {f.instagram.stats[1]?.v} {f.instagram.stats[1]?.l}
+              <strong className="font-display text-[0.9375rem] text-white">{f.instagram.stats[0]?.v}</strong> {t(f.instagram.stats[0]?.l ?? "")} · {f.instagram.stats[1]?.v} {t(f.instagram.stats[1]?.l ?? "")}
             </p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-white md:hidden">{f.numbers.instagram.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-white/80">follower</span></p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-white md:hidden">{f.numbers.instagram.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-white/80">{t("follower")}</span></p>
             <span className={`${cta} text-white max-md:hidden`}>
-              {f.instagram.cta}
+              {t(f.instagram.cta)}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -84,23 +86,23 @@ export function ContactLinks() {
                 <SocialIcon id="tiktok" className="h-[1.125rem] w-[1.125rem]" />
               </span>
               <div className="leading-tight">
-                <p className="font-display text-[1rem] font-bold text-fg max-md:text-[0.875rem]">{f.tiktok.title}</p>
+                <p className="font-display text-[1rem] font-bold text-fg max-md:text-[0.875rem]">{t(f.tiktok.title)}</p>
                 <p className="text-[0.75rem] text-fg-2 max-md:hidden">{f.tiktok.handle}</p>
               </div>
             </div>
             <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/10">
-              <TikTokProfileMock className="h-full" />
+              <TikTokProfileMock lang={lang} className="h-full" />
             </div>
             <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">
-              <strong className="font-display text-[0.9375rem] text-fg">{f.tiktok.stats[0]?.v}</strong> {f.tiktok.stats[0]?.l} · <strong className="font-display text-fg">{f.tiktok.stats[1]?.v}</strong> {f.tiktok.stats[1]?.l}
+              <strong className="font-display text-[0.9375rem] text-fg">{f.tiktok.stats[0]?.v}</strong> {t(f.tiktok.stats[0]?.l ?? "")} · <strong className="font-display text-fg">{f.tiktok.stats[1]?.v}</strong> {t(f.tiktok.stats[1]?.l ?? "")}
             </p>
             <p className="mt-0.5 inline-flex items-center gap-1.5 text-[0.75rem] text-fg-3 max-md:hidden">
               <Icon name="play" className="h-3 w-3 text-[#fe2c55]" fill="currentColor" />
-              {f.tiktok.top}
+              {t(f.tiktok.top)}
             </p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{f.numbers.tiktok.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">follower</span></p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{f.numbers.tiktok.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">{t("follower")}</span></p>
             <span className={`${cta} text-[#ff6b87] max-md:hidden`}>
-              {f.tiktok.cta}
+              {t(f.tiktok.cta)}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -115,16 +117,16 @@ export function ContactLinks() {
               </span>
               <div className="leading-tight">
                 <p className="font-display text-[1rem] font-bold text-fg max-md:text-[0.875rem]">YouTube</p>
-                <p className="text-[0.75rem] text-fg-2 max-md:hidden">{f.youtube.subs}</p>
+                <p className="text-[0.75rem] text-fg-2 max-md:hidden">{t(f.youtube.subs)}</p>
               </div>
             </div>
             <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/15">
-              <YouTubeChannelMock className="h-full" />
+              <YouTubeChannelMock lang={lang} className="h-full" />
             </div>
-            <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{f.youtube.text}</p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{f.numbers.youtube.subs}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">iscritti</span></p>
+            <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{t(f.youtube.text)}</p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{t(f.numbers.youtube.subs)}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">{t("iscritti")}</span></p>
             <span className={`${cta} text-gold-200 max-md:hidden`}>
-              {f.youtube.cta}
+              {t(f.youtube.cta)}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -142,12 +144,12 @@ export function ContactLinks() {
               </div>
             </div>
             <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/15 bg-[#0b0f17]">
-              <Image src="/academy/home.webp" alt="Anteprima di Triskell Academy: corsi pratici su AI e marketing" fill sizes="(min-width: 1024px) 18rem, 45vw" className="object-cover object-left-top transition-transform duration-[900ms] ease-out-expo group-hover/c:scale-[1.04]" />
+              <Image src="/academy/home.webp" alt={t("Anteprima di Triskell Academy: corsi pratici su AI e marketing")} fill sizes="(min-width: 1024px) 18rem, 45vw" className="object-cover object-left-top transition-transform duration-[900ms] ease-out-expo group-hover/c:scale-[1.04]" />
             </div>
-            <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{f.academy.text}</p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">12<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">corsi</span></p>
+            <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{t(f.academy.text)}</p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">12<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">{t("corsi")}</span></p>
             <span className={`${cta} text-gold-200 max-md:hidden`}>
-              {f.academy.cta}
+              {t(f.academy.cta)}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
             </span>
           </a>
@@ -162,8 +164,8 @@ export function ContactLinks() {
               <SocialIcon id="whatsapp" className="h-[1.125rem] w-[1.125rem]" />
             </span>
             <p className="min-w-0 leading-tight">
-              <span className="block font-display text-[0.9375rem] font-bold text-fg">Contattaci direttamente su WhatsApp</span>
-              <span className="text-[0.75rem] text-fg-2">{f.whatsapp.text}</span>
+              <span className="block font-display text-[0.9375rem] font-bold text-fg">{t("Contattaci direttamente su WhatsApp")}</span>
+              <span className="text-[0.75rem] text-fg-2">{t(f.whatsapp.text)}</span>
             </p>
             <Icon name="arrow-up-right" className="ml-auto h-4 w-4 shrink-0 text-[#7dffb0]" />
           </a>
@@ -174,7 +176,7 @@ export function ContactLinks() {
               <Icon name="send" className="h-4 w-4" strokeWidth={1.7} />
             </span>
             <p className="min-w-0 leading-tight">
-              <span className="block font-display text-[0.9375rem] font-bold text-fg">{f.email.title}</span>
+              <span className="block font-display text-[0.9375rem] font-bold text-fg">{t(f.email.title)}</span>
               <span className="break-all text-[0.75rem] text-gold-200">{brand.email}</span>
             </p>
             <Icon name="arrow-up-right" className="ml-auto h-4 w-4 shrink-0 text-gold-300" />

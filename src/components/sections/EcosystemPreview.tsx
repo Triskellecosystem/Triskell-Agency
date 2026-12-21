@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
+import { tomasoT, type Lang } from "@/content/tomaso-en";
 
 /**
  * Anteprima "viva" del sito Triskell Ecosystem in una finestra del browser.
  * Il sito vero viene caricato solo quando la finestra arriva vicino allo schermo; prima del tocco scorre da solo,
  * piano, e non cattura lo scroll della pagina. Con "Esplora" diventa navigabile dentro la finestra.
  */
-export function EcosystemPreview({ className = "" }: { className?: string }) {
+export function EcosystemPreview({ className = "", lang }: { className?: string; lang?: Lang }) {
+  const t = tomasoT(lang);
   const url = site.brand.ecosystemUrl;
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const box = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export function EcosystemPreview({ className = "" }: { className?: string }) {
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#28c840] shadow-[0_0_6px_#28c840]" aria-hidden="true" />
             <span className="truncate">{host}</span>
           </span>
-          <a href={url} target="_blank" rel="noopener noreferrer" aria-label="Apri Triskell Ecosystem in una nuova scheda" className="grid h-6 w-6 place-items-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+          <a href={url} target="_blank" rel="noopener noreferrer" aria-label={t("Apri Triskell Ecosystem in una nuova scheda")} className="grid h-6 w-6 place-items-center rounded-md text-white/60 transition-colors hover:bg-white/10 hover:text-white">
             <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -57,7 +59,7 @@ export function EcosystemPreview({ className = "" }: { className?: string }) {
           {near && (
             <iframe
               src={url}
-              title="Anteprima del sito Triskell Ecosystem"
+              title={t("Anteprima del sito Triskell Ecosystem")}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
@@ -71,10 +73,10 @@ export function EcosystemPreview({ className = "" }: { className?: string }) {
               type="button"
               onClick={() => setLive(true)}
               className="absolute inset-0 z-[1] flex items-end justify-center bg-gradient-to-t from-[#06121f] via-[#06121f]/10 to-transparent pb-4"
-              aria-label="Esplora il sito Triskell Ecosystem qui dentro"
+              aria-label={t("Esplora il sito Triskell Ecosystem qui dentro")}
             >
               <span className="eco-prev-cta inline-flex items-center gap-2 rounded-full border border-gold-300/60 bg-[#0a1626]/85 px-4 py-2 text-[0.8125rem] font-semibold text-gold-200 backdrop-blur transition-transform duration-300 group-hover/eco:scale-[1.04]">
-                <Icon name="compass" className="h-4 w-4" /> Esplora l&apos;ecosistema
+                <Icon name="compass" className="h-4 w-4" /> {t("Esplora l'ecosistema")}
               </span>
             </button>
           )}
@@ -82,10 +84,10 @@ export function EcosystemPreview({ className = "" }: { className?: string }) {
       </div>
       <p className="mt-3 flex items-center justify-between gap-3 text-[0.8125rem] text-fg-3">
         <span>
-          <strong className="font-semibold text-fg">Triskell Ecosystem</strong><span className="max-sm:hidden"> · Agency, Academy e AI Lab</span>
+          <strong className="font-semibold text-fg">Triskell Ecosystem</strong><span className="max-sm:hidden">{t(" · Agency, Academy e AI Lab")}</span>
         </span>
         <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-1 font-semibold text-gold-300 hover:underline">
-          Apri il sito <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+          {t("Apri il sito")} <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
         </a>
       </p>
     </div>
