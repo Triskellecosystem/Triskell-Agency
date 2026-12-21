@@ -256,7 +256,7 @@ export const site = {
       { value: 70, suffix: "+", label: "Progetti realizzati", icon: "rocket" },
       { value: 50, suffix: "+", label: "Attività seguite", icon: "briefcase" },
       { value: 10, suffix: "+", label: "Anni di esperienza", icon: "award" },
-      { value: 15, suffix: "K+", label: "Persone ci seguono sui social", icon: "share" },
+      { value: 100, suffix: "K+", label: "Persone ci seguono sui social", icon: "share" },
     ] satisfies Array<Metric & { icon: IconName }>,
     /** Riga di casi veri sotto il muro. */
     proof: [
@@ -689,7 +689,7 @@ export const site = {
     branches: [
       { icon: "rocket", name: "Agency", text: "Deleghi a noi marketing, ADV, siti, CRM e AI.", here: true, href: "/" },
       { icon: "graduation", name: "Academy", text: "Corsi pratici su AI e marketing, per te e il tuo team.", href: ACADEMY_URL },
-      { icon: "film", name: "Contenuti e community", text: "Tutorial e novità sull'AI per oltre 15.000 persone.", href: "https://youtube.com/@triskellecosystem" },
+      { icon: "film", name: "Contenuti e community", text: "Tutorial e novità sull'AI per oltre 100.000 persone.", href: "https://youtube.com/@triskellecosystem" },
     ] satisfies Array<{ icon: IconName; name: string; text: string; href: string; here?: true }>,
     here: "Sei qui",
     cta: { label: "Scopri tutto Triskell Ecosystem", href: ECOSYSTEM_URL },
@@ -1053,18 +1053,20 @@ export const site = {
       /** Riquadro in evidenza sopra le schede (numeri dai profili reali). */
       proof: {
         lead: "Oltre",
-        value: 15000,
+        value: 100000,
         suffix: "+",
-        text: "persone già ci seguono",
+        text: "persone ci seguono su tutti i nostri profili",
         chips: [
           { label: "follower su Instagram", value: "15,6 mila" },
           { label: "follower su TikTok", value: "2.460" },
-          { label: "visualizzazioni sul video più visto", value: "98.517" },
+          { label: "iscritti su YouTube", value: "1K" },
+          { label: "views negli ultimi 28 giorni", value: "1M+" },
         ],
       },
       youtube: { title: "Il nostro canale YouTube", text: "Tutorial e novità sull'AI, spiegati semplici.", cta: "Iscriviti al canale", subs: "1K iscritti · 212 video" },
       instagram: { title: "Instagram", handle: "@triskell_ecosystem", text: "Idee, risultati e dietro le quinte.", cta: "Seguici su Instagram", stats: [{ v: "15,6 mila", l: "follower" }, { v: "36", l: "post" }] },
       tiktok: { title: "TikTok", handle: "@triskell.ecosystem", text: "Video brevi sull'AI e sul business.", cta: "Seguici su TikTok", stats: [{ v: "2.460", l: "follower" }, { v: "9.916", l: "mi piace" }], top: "98.517 visualizzazioni sul video più visto" },
+      academy: { title: "Triskell Academy", handle: "triskellacademy.com", text: "Corsi pratici su AI e marketing: 12 corsi e 141 lezioni.", cta: "Scopri l'Academy" },
       whatsapp: { title: "WhatsApp", text: "Scrivici: ti rispondiamo noi.", cta: "Scrivici ora" },
       email: { title: "Email", cta: "Scrivici una mail" },
     },

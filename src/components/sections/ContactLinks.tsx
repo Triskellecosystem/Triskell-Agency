@@ -30,7 +30,7 @@ export function ContactLinks() {
       <SectionHeading id="seguici-title" overline={f.overline} title={f.title} line={f.line} align="center" />
 
       {/* In evidenza: quante persone ci seguono già (sottile, su una riga) */}
-      <Reveal y={18} blur={0} className="mx-auto mt-6 max-w-4xl">
+      <Reveal y={18} blur={0} className="mx-auto mt-6 max-w-6xl">
         <div className="proof-card relative overflow-hidden rounded-2xl border border-gold-300/50 bg-[linear-gradient(135deg,#2b2410,#0a1626_55%,#0b2a46)] px-5 py-4 text-center">
           <p className="relative flex flex-wrap items-baseline justify-center gap-x-3 gap-y-0.5 font-display font-bold leading-none tracking-[-0.03em]">
             <span className="text-[1rem] text-fg-2">{f.proof.lead}</span>
@@ -47,7 +47,7 @@ export function ContactLinks() {
         </div>
       </Reveal>
 
-      <RevealGroup className="mx-auto mt-3 grid max-w-4xl gap-3 max-md:grid-cols-3 max-md:gap-2 md:grid-cols-3" stagger={0.1} alternate>
+      <RevealGroup className="mx-auto mt-3 grid max-w-6xl gap-3 max-md:grid-cols-2 max-md:gap-2 md:grid-cols-2 lg:grid-cols-4" stagger={0.1} alternate>
         {/* Instagram */}
         <RevealItem y={22}>
           <a href={ig.href} {...ext} className={`${card} border-white/15 bg-[linear-gradient(150deg,#3b1a5f,#6a1b5e_50%,#8f2b5b)] hover:shadow-[0_0_36px_-12px_rgb(214_62_130/0.7)]`}>
@@ -132,10 +132,33 @@ export function ContactLinks() {
             </span>
           </a>
         </RevealItem>
+        {/* Triskell Academy */}
+        <RevealItem y={22}>
+          <a href={brand.academyUrl} {...ext} className={`${card} border-gold-400/40 bg-[linear-gradient(150deg,#2b2410,#0a1626_60%,#1a1240)] hover:border-gold-300 hover:shadow-glow-gold`}>
+            <div className={head}>
+              <span className="relative h-9 w-9 overflow-hidden rounded-xl border border-gold-400/50">
+                <Image src="/brand/triskell-medallion-128.webp" alt="" fill sizes="2.25rem" />
+              </span>
+              <div className="leading-tight">
+                <p className="font-display text-[1rem] font-bold text-fg max-md:text-[0.875rem]">Academy</p>
+                <p className="text-[0.75rem] text-fg-2 max-md:hidden">{f.academy.handle}</p>
+              </div>
+            </div>
+            <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/15 bg-[#0b0f17]">
+              <Image src="/academy/home.webp" alt="Anteprima di Triskell Academy: corsi pratici su AI e marketing" fill sizes="(min-width: 1024px) 18rem, 45vw" className="object-cover object-left-top transition-transform duration-[900ms] ease-out-expo group-hover/c:scale-[1.04]" />
+            </div>
+            <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{f.academy.text}</p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">12<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">corsi</span></p>
+            <span className={`${cta} text-gold-200 max-md:hidden`}>
+              {f.academy.cta}
+              <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
+            </span>
+          </a>
+        </RevealItem>
       </RevealGroup>
 
       {/* WhatsApp ed email: due righe sottili */}
-      <RevealGroup className="mx-auto mt-3 grid max-w-4xl gap-3 sm:grid-cols-2" stagger={0.1} alternate>
+      <RevealGroup className="mx-auto mt-3 grid max-w-6xl gap-3 sm:grid-cols-2" stagger={0.1} alternate>
         <RevealItem y={18}>
           <a href={wa.href} {...ext} className="group/wa flex items-center gap-3 rounded-2xl border border-[#25d366]/35 bg-[linear-gradient(150deg,#06301f,#0a1626_70%)] px-4 py-3 transition-[border-color,box-shadow] duration-[var(--dur-base)] ease-out-expo hover:border-[#25d366] hover:shadow-[0_0_30px_-14px_rgb(37_211_102/0.6)]">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#25d366] text-[#06301f]">

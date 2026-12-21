@@ -22,7 +22,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Tomaso Forno · Founder",
   description:
-    "Chi è Tomaso Forno, founder di Triskell Ecosystem: laureato in chimica, da MCP a Digital Coach (oltre 8 milioni di vendite in un anno), FutureVox e Social Fit, fino a Triskell Agency, Triskell Academy e AI Lab.",
+    "Chi è Tomaso Forno, founder di Triskell Ecosystem: laureato in chimica, da 10x Marketing Lab a Digital Coach (oltre 8 milioni di vendite in un anno), FutureVox e Social Fit, fino a Triskell Agency, Triskell Academy e AI Lab.",
   alternates: { canonical: "/tomaso-forno" },
 };
 
@@ -37,11 +37,12 @@ const stats = [
 ];
 
 /** Le aziende del percorso: logo ufficiale dove c'è il file, altrimenti il nome in forma tipografica. */
-const companies: { name: string; note: string; font: string; logo?: string; wide?: boolean }[] = [
-  { name: "MCP", note: "Genova · 2019", font: "font-display font-black tracking-[0.18em]" },
-  { name: "Digital Coach", note: "Italia · Spagna", font: "font-display font-bold tracking-[-0.02em]", logo: "/logos/companies/digitalcoach.webp", wide: true },
-  { name: "FutureVox", note: "Genova", font: "font-display font-semibold italic tracking-[-0.01em]" },
-  { name: "Social Fit", note: "Fitness marketing", font: "font-display font-extrabold uppercase tracking-[0.06em]", logo: "/logos/companies/socialfit.webp" },
+type Logo = { src: string; w: number; h: number; cls: string; pill?: boolean };
+const companies: { name: string; note: string; logo: Logo }[] = [
+  { name: "10x Marketing Lab", note: "Genova · 2019", logo: { src: "/logos/companies/10xmarketinglab.webp", w: 353, h: 66, cls: "h-auto w-[9.5rem] rounded-lg" } },
+  { name: "Digital Coach", note: "Italia · Spagna", logo: { src: "/logos/companies/digitalcoach.webp", w: 300, h: 85, cls: "h-8 w-auto", pill: true } },
+  { name: "FutureVox", note: "Genova", logo: { src: "/logos/companies/futurevox.webp", w: 353, h: 204, cls: "h-12 w-auto" } },
+  { name: "Social Fit", note: "Fitness marketing", logo: { src: "/logos/companies/socialfit.webp", w: 200, h: 200, cls: "h-12 w-12 rounded-xl" } },
 ];
 
 /** I video più visti del canale YouTube (dati pubblici del canale, dicembre 2026). */
@@ -54,12 +55,16 @@ const ytTop = [
 
 /** Reel Instagram e Shorts più visti (dati pubblici, dicembre 2026). */
 const shortsTop = [
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DgcTMnstPSW/", title: "Chi usa Claude sul serio ha installato questi 5 connettori", views: "37,7K", extra: "948 commenti" },
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhILUlgAwXK/", title: "Un batterio dalla pancia di una raganella contro il tumore", views: "31,5K", extra: "488 like" },
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhGS8C2zco1/", title: "Ho chiesto a ChatGPT di vendere la roba che avevo in casa", views: "27,8K", extra: "131 commenti" },
-  { kind: "yt" as const, href: "https://www.youtube.com/shorts/jiIA2eXGs94", img: "/social/yt/s-jiIA2eXGs94.webp", title: "Claude ha appena ucciso gli architetti", views: "10K", extra: "YouTube Shorts" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DgcTMnstPSW/", img: "/social/yt/s-zQh5H5XNnAU.webp", title: "Chi usa Claude sul serio ha installato questi 5 connettori", views: "37,7K", extra: "948 commenti" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhILUlgAwXK/", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Un batterio dalla pancia di una raganella contro il tumore", views: "31,5K", extra: "488 like" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhGS8C2zco1/", img: "/social/yt/s-sEheZcbLfDA.webp", title: "Ho chiesto a ChatGPT di vendere la roba che avevo in casa", views: "27,8K", extra: "131 commenti" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/jiIA2eXGs94", img: "/social/yt/s-jiIA2eXGs94.webp", title: "Claude ha appena ucciso gli architetti", views: "10,9K", extra: "YouTube Shorts" },
   { kind: "yt" as const, href: "https://www.youtube.com/shorts/JdV7PWI6scI", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Dalla pancia di una rana, un batterio contro il tumore", views: "3,4K", extra: "YouTube Shorts" },
-  { kind: "yt" as const, href: "https://www.youtube.com/shorts/HDfqacDx5Dk", img: "/social/yt/s-HDfqacDx5Dk.webp", title: "Due AI lasciate sole: cosa si dicono?", views: "3K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/HDfqacDx5Dk", img: "/social/yt/s-HDfqacDx5Dk.webp", title: "Due AI lasciate sole: cosa si dicono?", views: "3,1K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/5DwUruCjs0I", img: "/social/yt/s-5DwUruCjs0I.webp", title: "Grok ha cancellato tutti gli dèi falsi. Tranne uno", views: "3,1K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/BonGFmWcrYk", img: "/social/yt/s-BonGFmWcrYk.webp", title: "Tesla Roadster: la nuova macchina volante di Elon Musk", views: "2K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/FBabno7gJlg", img: "/social/yt/s-FBabno7gJlg.webp", title: "Come far crescere il tuo business con la pubblicità online", views: "2K", extra: "YouTube Shorts" },
+  { kind: "yt" as const, href: "https://www.youtube.com/shorts/Xh9CnwCHgIs", img: "/social/yt/s-Xh9CnwCHgIs.webp", title: "UFO con i tentacoli in Alaska: vero o falso?", views: "2K", extra: "YouTube Shorts" },
 ];
 
 interface Step {
@@ -73,7 +78,7 @@ interface Step {
 
 const steps: Step[] = [
   { year: "Inizi", where: "Laurea in chimica", title: "Dalla chimica al digitale", text: "Il metodo scientifico applicato al marketing, imparato sul campo tra stage e agenzie.", icon: "brain", chips: ["Metodo scientifico", "Stage in agenzia"] },
-  { year: "2019", where: "MCP · Genova", title: "La prima agenzia, con Cian Pacifico", text: "Clienti trovati di persona, porta a porta: le prime campagne e i primi siti per attività reali.", icon: "handshake", chips: ["Prime campagne", "Primi siti web"] },
+  { year: "2019", where: "10x Marketing Lab · Genova", title: "La prima agenzia, con Cian Pacifico", text: "Clienti trovati di persona, porta a porta: le prime campagne e i primi siti per attività reali.", icon: "handshake", chips: ["Prime campagne", "Primi siti web"] },
   { year: "2020–21", where: "Digital Coach", title: "Oltre 8 milioni di vendite in un anno", text: "Da Sales Manager a business intelligence e operatività, poi campagne e contenuti per l'Italia e la sede in Spagna.", icon: "graduation", chips: ["8M€+ in un anno", "IT + ES"] },
   { year: "~1 anno", where: "FutureVox · Genova", title: "Campagne che hanno cambiato le leggi", text: "Campagne politiche e petizioni con budget fino a 10.000 € al giorno.", icon: "megaphone", chips: ["500K firme", "10K€ / giorno"] },
   { year: "~1,5 anni", where: "Social Fit", title: "Fino a 50 account fitness in parallelo", text: "Campagne per palestre e coaching online, più academy e piattaforme: da WordPress al vibe coding con l'AI.", icon: "dumbbell", chips: ["50 account", "Academy online"] },
@@ -88,17 +93,24 @@ const projects = [
 ];
 
 /** Formazione digitale: esperienze in cui ha costruito academy, corsi e coaching online. */
-const eduExp: { name: string; role: string; text: string; logo?: string; wide?: boolean; stat?: string; chips: string[]; icon: IconName }[] = [
-  { name: "Digital Coach", role: "1 anno e mezzo · formazione digitale", text: "Sales Manager, poi la parte operativa: campagne e contenuti social per i corsi.", logo: "/logos/companies/digitalcoach.webp", wide: true, stat: "+8M€ in un anno", chips: ["Vendita corsi", "Campagne", "Social"], icon: "graduation" },
-  { name: "FutureVox", role: "Genova", text: "Abbiamo costruito l'Academy di FutureVox.", chips: ["Academy"], icon: "megaphone" },
-  { name: "Social Fit", role: "Fitness marketing", text: "Academy online realizzata su WordPress con MemberPress.", logo: "/logos/companies/socialfit.webp", chips: ["WordPress", "MemberPress"], icon: "dumbbell" },
-  { name: "Forme Fitness at Home", role: "Cliente · Varese", text: "Coaching online e app: prima su WordPress con MemberPress, poi ricreata in vibe coding con l'AI.", chips: ["App", "Coaching online", "Vibe coding"], icon: "smartphone" },
+const eduExp: { name: string; role: string; head: string; text: string; logo: Logo; chips: string[]; href?: string }[] = [
+  { name: "Digital Coach", role: "1 anno e mezzo", head: "+8M€ in un anno", text: "Sales Manager, poi la parte operativa: campagne e contenuti social per vendere i corsi.", logo: { src: "/logos/companies/digitalcoach.webp", w: 300, h: 85, cls: "h-8 w-auto", pill: true }, chips: ["Vendita corsi", "Campagne", "Social"] },
+  { name: "FutureVox", role: "Genova", head: "Academy", text: "Oltre alle campagne, abbiamo costruito l'Academy di FutureVox.", logo: { src: "/logos/companies/futurevox.webp", w: 353, h: 204, cls: "h-12 w-auto" }, chips: ["Academy", "Formazione online"] },
+  { name: "Social Fit", role: "Fitness marketing", head: "Academy online", text: "Academy online realizzata su WordPress con MemberPress, con corsi e aree riservate.", logo: { src: "/logos/companies/socialfit.webp", w: 200, h: 200, cls: "h-12 w-12 rounded-xl" }, chips: ["WordPress", "MemberPress"] },
+  { name: "ForMe Fitness at Home", role: "Cliente · Varese", head: "App e coaching online", text: "Prima su WordPress con MemberPress, poi ricreata come app in vibe coding con l'AI.", logo: { src: "/logos/companies/forme.webp", w: 600, h: 254, cls: "h-8 w-auto", pill: true }, chips: ["App", "Coaching online", "Vibe coding"], href: "https://formefitness.it/forme-fitness-at-home" },
+];
+
+const academyStats = [
+  { value: "12", label: "corsi pubblicati" },
+  { value: "141", label: "lezioni disponibili" },
+  { value: "8", label: "corsi gratuiti" },
+  { value: "10+", label: "imprenditori one-to-one" },
 ];
 
 const academyPoints: { icon: IconName; title: string; text: string; badge: string }[] = [
   { icon: "users", title: "Percorsi one-to-one", text: "Più di 10 imprenditori già seguiti nel loro progetto digitale.", badge: "Attivo" },
-  { icon: "play", title: "Corsi registrati", text: "Lezioni on demand, da seguire quando vuoi.", badge: "Già accessibili" },
-  { icon: "video", title: "Premium con le live", text: "La parte premium: lezioni live insieme ai corsi registrati.", badge: "Lancio 2027" },
+  { icon: "play", title: "Corsi registrati", text: "Advertising, Claude, ChatGPT e Codex, vibe coding, YouTube, immagini e video con l'AI.", badge: "Già accessibili" },
+  { icon: "video", title: "Premium con le live", text: "La parte premium: lezioni live insieme ai corsi registrati.", badge: "Live da gennaio 2027" },
 ];
 
 const clients = [
@@ -115,12 +127,13 @@ const clients = [
   { name: "Emme Diffusion Academy", place: "Genova", tag: "Google Ads", img: "emme-diffusion", stat: "20–30", label: "contatti a campagna" },
 ];
 
-/** Strumenti usati ogni giorno: loghi ufficiali (Simple Icons) in public/logos/tools. */
-const toolGroups: { title: string; icon: IconName; tools: { name: string; logo?: string }[] }[] = [
-  { title: "Advertising", icon: "target", tools: [{ name: "Meta Ads", logo: "meta" }, { name: "Google Ads", logo: "googleads" }, { name: "Google Analytics", logo: "googleanalytics" }, { name: "Tag Manager", logo: "googletagmanager" }] },
+/** Alcuni degli strumenti usati ogni giorno: loghi ufficiali (Simple Icons e Lobe Icons) in public/logos/tools. */
+const toolGroups: { title: string; icon: IconName; tools: { name: string; logo: string }[] }[] = [
+  { title: "Advertising", icon: "target", tools: [{ name: "Meta Ads", logo: "meta" }, { name: "Google Ads", logo: "googleads" }, { name: "Google Analytics", logo: "googleanalytics" }, { name: "Tag Manager", logo: "googletagmanager" }, { name: "TikTok Ads", logo: "tiktok" }, { name: "Meta AI", logo: "metaai" }] },
+  { title: "AI e assistenti", icon: "sparkles", tools: [{ name: "ChatGPT", logo: "openai" }, { name: "Claude", logo: "claude-ai" }, { name: "Gemini", logo: "gemini" }, { name: "Grok", logo: "grok" }, { name: "NotebookLM", logo: "notebooklm" }, { name: "Kling", logo: "kling" }] },
+  { title: "Vibe coding e siti", icon: "code", tools: [{ name: "Claude Code", logo: "claudecode" }, { name: "Codex", logo: "codex" }, { name: "Antigravity", logo: "antigravity" }, { name: "Lovable", logo: "lovable" }, { name: "Next.js", logo: "nextdotjs" }, { name: "Vercel", logo: "vercel" }, { name: "Supabase", logo: "supabase" }, { name: "GitHub", logo: "github" }, { name: "WordPress", logo: "wordpress" }] },
+  { title: "Agenti AI e automazioni", icon: "bot", tools: [{ name: "Grok Bot", logo: "grokbot" }, { name: "Muse", logo: "muse" }, { name: "n8n", logo: "n8n" }, { name: "Brevo", logo: "brevo" }, { name: "WhatsApp", logo: "whatsapp" }, { name: "Calendly", logo: "calendly" }] },
   { title: "Social e contenuti", icon: "clapperboard", tools: [{ name: "Instagram", logo: "instagram" }, { name: "Facebook", logo: "facebook" }, { name: "YouTube", logo: "youtube" }, { name: "TikTok", logo: "tiktok" }] },
-  { title: "Siti e AI", icon: "sparkles", tools: [{ name: "Claude", logo: "claude" }, { name: "Next.js", logo: "nextdotjs" }, { name: "Vercel", logo: "vercel" }, { name: "WordPress", logo: "wordpress" }, { name: "Supabase", logo: "supabase" }, { name: "GitHub", logo: "github" }] },
-  { title: "CRM e automazioni", icon: "workflow", tools: [{ name: "Brevo", logo: "brevo" }, { name: "n8n", logo: "n8n" }, { name: "WhatsApp", logo: "whatsapp" }, { name: "Calendly", logo: "calendly" }] },
 ];
 
 const socials = [
@@ -132,9 +145,9 @@ const socials = [
 
 const team: { name: string; role: string; text: string; photo?: string; href?: string; link?: string; tag: string }[] = [
   { name: "William Argintieri", role: "Web Designer & Creative Developer", tag: "LyamFlow", text: "Progetta e sviluppa siti ed esperienze digitali su misura.", photo: "/team/william-close.webp", href: "https://lyamflow.com", link: "lyamflow.com" },
-  { name: "Cian Pacifico", role: "Partner storico · Marketer", tag: "Dal 2019", text: "Con Tomaso ha fondato MCP. 400+ progetti in 11 paesi, anche per Beast Philanthropy, la fondazione di MrBeast.", photo: "/team/cian-pacifico.webp", href: "https://cianpacifico.com", link: "cianpacifico.com" },
+  { name: "Cian Pacifico", role: "Partner storico · Marketer", tag: "Dal 2019", text: "Con Tomaso ha fondato 10x Marketing Lab. 400+ progetti in 11 paesi, anche per Beast Philanthropy, la fondazione di MrBeast.", photo: "/team/cian-pacifico.webp", href: "https://cianpacifico.com", link: "cianpacifico.com" },
   { name: "Greg Ragusa", role: "Esperto YouTube", tag: "60 canali", text: "Oltre 100.000 € in 2 anni con la YouTube Automation e un canale a 200.000+ visualizzazioni in 28 giorni.", photo: "/team/greg-ragusa.webp", href: "https://www.youtube.com/@GregRagusaYoutube", link: "@GregRagusaYoutube" },
-  { name: "Edoardo Giani", role: "Partner", tag: "Partner", text: "Collabora con il team sui progetti dei clienti.", href: "https://www.instagram.com/edoardo.giani/", link: "@edoardo.giani" },
+  { name: "Edoardo Giani", role: "Partner", tag: "Partner", text: "Collabora con il team sui progetti dei clienti.", photo: "/team/edoardo-giani.webp", href: "https://www.instagram.com/edoardo.giani/", link: "@edoardo.giani" },
 ];
 
 const creators: { name: string; handle: string; href: string; photo?: string }[] = [
@@ -215,23 +228,13 @@ export default function TomasoPage() {
         <p className="mb-5 mt-12 text-center text-[0.6875rem] font-semibold uppercase tracking-[0.2em] text-fg-3">Ha lavorato con e per</p>
         <RevealGroup className="grid grid-cols-2 gap-3 md:grid-cols-4" stagger={0.06}>
           {companies.map((c) => (
-            <RevealItem key={c.name} y={14} className="tf-logo-tile grid h-24 place-items-center overflow-hidden rounded-2xl border border-line-strong bg-night/40 px-4 text-center">
-              {c.logo && c.wide ? (
-                <span className="flex flex-col items-center gap-1.5">
-                  <span className="rounded-xl bg-white px-3 py-2"><Image src={c.logo} alt={c.name} width={300} height={85} className="h-9 w-auto object-contain" /></span>
-                  <span className="text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
+            <RevealItem key={c.name} y={14} className="tf-logo-tile grid h-28 place-items-center overflow-hidden rounded-2xl border border-line-strong bg-night/40 px-3 text-center">
+              <span className="flex w-full flex-col items-center gap-2">
+                <span className={c.logo.pill ? "max-w-full rounded-xl bg-white px-3 py-2" : "block max-w-full"}>
+                  <Image src={c.logo.src} alt={c.name} width={c.logo.w} height={c.logo.h} className={`${c.logo.cls} max-w-full object-contain`} />
                 </span>
-              ) : c.logo ? (
-                <span className="flex items-center gap-3">
-                  <Image src={c.logo} alt={c.name} width={64} height={64} className="h-16 w-16 rounded-xl object-contain" />
-                  <span className="text-left text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
-                </span>
-              ) : (
-              <span>
-                <span className={`block text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] leading-none text-fg ${c.font}`}>{c.name}</span>
-                <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
+                <span className="text-[0.6875rem] uppercase tracking-[0.14em] text-fg-3">{c.note}</span>
               </span>
-              )}
             </RevealItem>
           ))}
         </RevealGroup>
@@ -291,34 +294,60 @@ export default function TomasoPage() {
       <Section id="formazione" labelledBy="formazione-title" className="tf-mid overflow-x-clip">
         <SectionGlow />
         <SectionHeading id="formazione-title" overline="Formazione digitale" title="Esperienza [nella formazione]" line="Academy, corsi e coaching online costruiti sul campo, per altri e per i clienti. Oggi tutto confluisce in Triskell Academy." align="center" />
-        <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+        <RevealGroup className="mt-12 grid gap-4 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:scroll-px-[var(--gutter)] max-sm:pb-3 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
           {eduExp.map((e) => (
-            <RevealItem key={e.name} y={16} className="tf-card-dark flex h-full flex-col rounded-[1.5rem] p-5">
-              <div className="flex h-12 items-center gap-3">
-                {e.logo && e.wide ? (
-                  <span className="rounded-xl bg-white px-2.5 py-1.5"><Image src={e.logo} alt={e.name} width={300} height={85} className="h-8 w-auto" /></span>
-                ) : e.logo ? (
-                  <Image src={e.logo} alt={e.name} width={48} height={48} className="h-12 w-12 rounded-xl" />
-                ) : (
-                  <span className="grid h-12 w-12 place-items-center rounded-xl border border-gold-400/40 bg-gold-300/[0.08] text-gold-300"><Icon name={e.icon} className="h-5 w-5" /></span>
-                )}
-                {!(e.logo && e.wide) && <span className="font-display text-[1.125rem] font-bold leading-tight text-fg">{e.name}</span>}
+            <RevealItem key={e.name} y={16} className="tf-card-dark flex h-full flex-col rounded-[1.5rem] p-5 max-sm:w-[78vw] max-sm:shrink-0 max-sm:snap-start">
+              <div className="flex h-14 items-center">
+                <span className={e.logo.pill ? "rounded-xl bg-white px-2.5 py-1.5" : ""}>
+                  <Image src={e.logo.src} alt={e.name} width={e.logo.w} height={e.logo.h} className={`${e.logo.cls} object-contain`} />
+                </span>
               </div>
-              <p className="mt-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-azure-300">{e.role}</p>
-              {e.stat && <p className="mt-2 font-display text-[1.75rem] font-bold leading-none text-gold-300">{e.stat}</p>}
+              <p className="mt-4 font-display text-[1.0625rem] font-bold leading-tight text-fg">{e.name}</p>
+              <p className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-azure-300">{e.role}</p>
+              <p className="mt-3 font-display text-[1.375rem] font-bold leading-tight text-gold-300">{e.head}</p>
               <p className="mt-2 flex-1 text-small text-fg-2">{e.text}</p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {e.chips.map((c) => (
                   <span key={c} className="rounded-full border border-line-strong px-2.5 py-1 text-[0.6875rem] font-medium text-fg-2">{c}</span>
                 ))}
               </div>
+              {e.href && (
+                <a href={e.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 self-start text-small font-semibold text-gold-300 hover:underline">
+                  Guarda l&apos;app <Icon name="arrow-up-right" className="h-4 w-4" />
+                </a>
+              )}
             </RevealItem>
           ))}
         </RevealGroup>
 
         <Reveal className="mt-6">
+          <div className="tf-card-dark grid items-center gap-6 overflow-hidden rounded-[1.75rem] p-6 sm:p-8 md:grid-cols-[1fr_1.15fr]">
+            <div>
+              <span className="inline-block rounded-xl bg-white px-3 py-2"><Image src="/logos/companies/forme.webp" alt="ForMe Fitness" width={600} height={254} className="h-8 w-auto" /></span>
+              <p className="mt-4 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-azure-300">Progetto realizzato da noi</p>
+              <h3 className="mt-2 font-display text-[clamp(1.375rem,1.2rem+0.8vw,1.875rem)] font-bold leading-tight text-fg">L&apos;app ForMe Fitness at Home</h3>
+              <p className="mt-3 text-body text-fg-2">Allenamento, posturologia, nutrizione, psicologia, corsa e pre e post parto: il coaching online di ForMe in un&apos;unica app, nata su WordPress con MemberPress e poi ricreata in vibe coding.</p>
+              <a href="https://formefitness.it/forme-fitness-at-home" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-300/[0.08] px-4 py-2 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/[0.16]">
+                Guarda la pagina dell&apos;app <Icon name="arrow-up-right" className="h-4 w-4" />
+              </a>
+            </div>
+            <div aria-hidden="true" className="relative mx-auto flex h-[19rem] w-full max-w-[26rem] items-end justify-center sm:h-[23rem]">
+              {[
+                { src: "/cases/forme-app-scheda.webp", c: "absolute left-0 bottom-2 w-[30%] -rotate-6 opacity-90" },
+                { src: "/cases/forme-app-progressi.webp", c: "absolute right-0 bottom-2 w-[30%] rotate-6 opacity-90" },
+                { src: "/cases/forme-app-home.webp", c: "relative z-10 w-[38%]" },
+              ].map((ph) => (
+                <span key={ph.src} className={`${ph.c} overflow-hidden rounded-[1.25rem] border-[4px] border-[#1b1f24] bg-black shadow-[0_24px_50px_-20px_rgb(0_0_0/0.9)]`}>
+                  <Image src={ph.src} alt="" width={390} height={844} className="block h-auto w-full" />
+                </span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-6">
           <div className="relative overflow-hidden rounded-[1.75rem] border border-gold-400/40 bg-[radial-gradient(120%_140%_at_0%_0%,rgb(247_200_92/0.16),transparent_55%),linear-gradient(180deg,rgb(13_39_61/0.92),rgb(6_23_37/0.95))] p-6 sm:p-8">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
               <div>
                 <div className="flex items-center gap-3">
                   <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-gold-400/40">
@@ -327,22 +356,43 @@ export default function TomasoPage() {
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold-300">Il progetto su cui spingiamo</p>
                 </div>
                 <h3 className="mt-4 font-display text-[clamp(1.75rem,1.4rem+1.2vw,2.5rem)] font-bold leading-[1.05] text-fg">Triskell <GoldText text="Academy" /></h3>
-                <p className="mt-3 text-body text-fg-2">Tutta l&apos;esperienza nella formazione digitale in un unico percorso per imprenditori: marketing digitale e AI, con un metodo già testato sul campo.</p>
+                <p className="mt-3 text-body text-fg-2">Tutta l&apos;esperienza nella formazione digitale in un unico percorso per imprenditori, freelance e creator: marketing, AI e vibe coding, con corsi pratici da applicare subito.</p>
+                <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                  {academyStats.map((st) => (
+                    <div key={st.label} className="rounded-xl border border-line-strong bg-night/50 px-3 py-2.5">
+                      <dt className="sr-only">{st.label}</dt>
+                      <dd className="font-display text-[1.375rem] font-bold leading-none text-gold-300">{st.value}</dd>
+                      <dd className="mt-1 text-[0.6875rem] leading-tight text-fg-2">{st.label}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <a href="https://triskellacademy.com" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-gold-400/50 bg-gold-300/[0.08] px-4 py-2 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/[0.16]">
                   triskellacademy.com <Icon name="arrow-up-right" className="h-4 w-4" />
                 </a>
               </div>
-              <ul className="grid gap-3 sm:grid-cols-3">
-                {academyPoints.map((a) => (
-                  <li key={a.title} className="flex flex-col rounded-2xl border border-line-strong bg-night/50 p-4">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-300/[0.12] text-gold-300"><Icon name={a.icon} className="h-5 w-5" /></span>
-                    <p className="mt-3 font-display text-[1.0625rem] font-bold leading-tight text-fg">{a.title}</p>
-                    <p className="mt-1.5 flex-1 text-small text-fg-2">{a.text}</p>
-                    <span className="mt-3 self-start rounded-full bg-azure-300/[0.12] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-300">{a.badge}</span>
-                  </li>
-                ))}
-              </ul>
+              <a href="https://triskellacademy.com" target="_blank" rel="noopener noreferrer" aria-label="Apri Triskell Academy" className="group relative block pb-10 sm:pb-14">
+                <span className="block overflow-hidden rounded-xl border border-line-strong bg-[#0b0f17] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.9)]">
+                  <span className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                    <span className="ml-2 truncate rounded-md bg-white/10 px-2 py-0.5 text-[0.625rem] text-white/70">triskellacademy.com</span>
+                  </span>
+                  <Image src="/academy/home.webp" alt="Anteprima della home di Triskell Academy" width={1280} height={800} className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.02]" />
+                </span>
+                <span className="absolute -bottom-0 right-0 w-[55%] overflow-hidden rounded-xl border border-line-strong shadow-[0_24px_50px_-24px_rgb(0_0_0/0.9)] sm:-right-3">
+                  <Image src="/academy/corsi.webp" alt="Anteprima del catalogo corsi di Triskell Academy" width={1280} height={800} className="block h-auto w-full" />
+                </span>
+              </a>
             </div>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
+              {academyPoints.map((a) => (
+                <li key={a.title} className="flex flex-col rounded-2xl border border-line-strong bg-night/50 p-4">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold-300/[0.12] text-gold-300"><Icon name={a.icon} className="h-5 w-5" /></span>
+                  <p className="mt-3 font-display text-[1.0625rem] font-bold leading-tight text-fg">{a.title}</p>
+                  <p className="mt-1.5 flex-1 text-small text-fg-2">{a.text}</p>
+                  <span className="mt-3 self-start rounded-full bg-azure-300/[0.12] px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-azure-300">{a.badge}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Reveal>
       </Section>
@@ -418,19 +468,15 @@ export default function TomasoPage() {
             <div key="altri" className="relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-[1.5rem] border border-line-strong bg-white p-6">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-fg-3">E non solo</p>
               <p className="mt-2 font-display text-[1.25rem] font-bold leading-tight text-fg">Molte altre attività che stiamo aggiornando</p>
-              <div aria-hidden="true" className="relative mt-5 flex-1">
-                {[
-                  { t: "FutureVox", c: "right-0 top-16 rotate-3 font-semibold italic" },
-                  { t: "MCP", c: "left-6 top-[42%] rotate-2 font-black tracking-[0.18em]" },
-                  { t: "Urban Fitness", c: "right-2 top-[52%] -rotate-3 font-bold" },
-                  { t: "Forme", c: "left-1 bottom-2 rotate-6 font-extrabold uppercase" },
-                ].map((l) => (
-                  <span key={l.t} className={`absolute rounded-xl border border-line bg-[#f7f9fc] px-3 py-1.5 font-display text-[0.9375rem] text-fg shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)] ${l.c}`}>{l.t}</span>
-                ))}
-                <span className="absolute left-0 top-0 -rotate-6 rounded-xl border border-line bg-white px-3 py-2 shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]"><Image src="/logos/companies/digitalcoach.webp" alt="" width={300} height={85} className="h-8 w-auto" /></span>
-                <Image src="/logos/companies/socialfit.webp" alt="" width={56} height={56} className="absolute bottom-0 right-3 h-14 w-14 -rotate-3 rounded-xl shadow-[0_8px_20px_-12px_rgb(10_26_44/0.5)]" />
+              <div aria-hidden="true" className="relative mt-5 min-h-[13rem] flex-1">
+                <span className="absolute left-0 top-0 -rotate-6 rounded-xl border border-line bg-white px-3 py-2 shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]"><Image src="/logos/companies/digitalcoach.webp" alt="" width={300} height={85} className="h-7 w-auto" /></span>
+                <span className="absolute right-0 top-9 rotate-3 rounded-xl border border-line bg-white px-2 py-1 shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]"><Image src="/logos/companies/futurevox.webp" alt="" width={353} height={204} className="h-11 w-auto" /></span>
+                <Image src="/logos/companies/10xmarketinglab.webp" alt="" width={353} height={66} className="absolute left-1 top-[44%] h-7 w-auto rotate-2 rounded-lg shadow-[0_8px_20px_-12px_rgb(10_26_44/0.5)]" />
+                <span className="absolute right-1 top-[64%] -rotate-3 rounded-xl border border-line bg-[#f7f9fc] px-3 py-1.5 font-display text-[0.9375rem] font-bold text-fg shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]">Urban Fitness</span>
+                <span className="absolute bottom-0 left-2 rotate-6 rounded-xl border border-line bg-white px-2.5 py-1.5 shadow-[0_8px_20px_-12px_rgb(10_26_44/0.4)]"><Image src="/logos/companies/forme.webp" alt="" width={600} height={254} className="h-6 w-auto" /></span>
+                <Image src="/logos/companies/socialfit.webp" alt="" width={56} height={56} className="absolute bottom-0 right-3 h-12 w-12 -rotate-3 rounded-xl shadow-[0_8px_20px_-12px_rgb(10_26_44/0.5)]" />
               </div>
-              <span className="sr-only">Tra le altre: Digital Coach, FutureVox, MCP, Social Fit, Urban Fitness, Forme.</span>
+              <span className="sr-only">Tra le altre: Digital Coach, FutureVox, 10x Marketing Lab, Social Fit, Urban Fitness, ForMe Fitness.</span>
             </div>,
             <Link key="next" href="/contatti" className="flex h-full min-h-[22rem] flex-col items-center justify-center gap-3 rounded-[1.5rem] bg-[#0a1a2c] p-6 text-center">
               <span className="grid h-14 w-14 place-items-center rounded-full bg-[image:var(--gradient-gold-btn)] text-[#0a1a2c]">
@@ -521,11 +567,7 @@ export default function TomasoPage() {
             </div>,
             ...shortsTop.map((r) => (
               <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[1.5rem] border border-line-strong">
-                {r.kind === "yt" ? (
-                  <Image src={r.img!} alt="" fill sizes="13.5rem" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
-                ) : (
-                  <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(160deg,#feda75_0%,#fa7e1e_22%,#d62976_50%,#962fbf_75%,#4f5bd5_100%)] opacity-90" />
-                )}
+                <Image src={r.img} alt="" fill sizes="13.5rem" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
                 <span className="absolute left-3 top-3 grid h-8 w-8 place-items-center rounded-lg bg-white">
                   <Image src={`/logos/tools/${r.kind === "yt" ? "youtube" : "instagram"}.svg`} alt={r.kind === "yt" ? "YouTube" : "Instagram"} width={18} height={18} />
@@ -545,32 +587,40 @@ export default function TomasoPage() {
 
       {/* 6 · Strumenti — bianco, loghi ufficiali */}
       <Section id="strumenti" labelledBy="strumenti-title" className="tf-white">
-        <SectionHeading id="strumenti-title" overline="Gli strumenti" title="Quello che usa [ogni giorno]" line="Piattaforme pubblicitarie, social, AI e automazioni: lo stack con cui lavoriamo per i clienti." align="center" />
-        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+        <SectionHeading id="strumenti-title" overline="Gli strumenti" title="Quello che usa [ogni giorno]" line="Solo alcuni degli strumenti con cui lavoriamo: advertising, AI, vibe coding e agenti. Ne proviamo di nuovi ogni settimana." align="center" />
+        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
           {toolGroups.map((g) => (
             <RevealItem key={g.title} y={20} className="tf-card-light rounded-[1.5rem] p-5">
               <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-fg-3">
                 <Icon name={g.icon} className="h-4 w-4 text-gold-300" /> {g.title}
               </p>
-              <ul className="mt-4 grid grid-cols-2 gap-2.5">
+              <ul className="mt-4 grid grid-cols-3 gap-2">
                 {g.tools.map((t) => (
-                  <li key={t.name} className="tf-logo-tile flex flex-col items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-2 py-3 text-center">
-                    {t.logo && <Image src={`/logos/tools/${t.logo}.svg`} alt="" width={28} height={28} className="tf-logo h-7 w-7" />}
-                    <span className="text-[0.75rem] font-semibold leading-tight text-fg">{t.name}</span>
+                  <li key={t.name} className="tf-logo-tile flex flex-col items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-1.5 py-3 text-center">
+                    <Image src={`/logos/tools/${t.logo}.svg`} alt="" width={28} height={28} className="tf-logo h-7 w-7" />
+                    <span className="text-[0.6875rem] font-semibold leading-tight text-fg sm:text-[0.75rem]">{t.name}</span>
                   </li>
                 ))}
               </ul>
             </RevealItem>
           ))}
+          <RevealItem y={20} className="flex flex-col justify-center rounded-[1.5rem] bg-[#0a1a2c] p-6 text-white">
+            <Icon name="plus" className="h-8 w-8 text-[#f7c85c]" />
+            <p className="mt-3 font-display text-[1.375rem] font-bold leading-tight">E molti altri</p>
+            <p className="mt-2 text-small text-white/75">Questi sono solo alcuni. Testiamo ogni settimana nuovi strumenti e agenti AI e li raccontiamo sui canali Triskell.</p>
+            <a href="https://youtube.com/@triskellecosystem" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 self-start text-small font-semibold text-[#f7c85c] hover:underline">
+              Guardali su YouTube <Icon name="arrow-up-right" className="h-4 w-4" />
+            </a>
+          </RevealItem>
         </RevealGroup>
       </Section>
 
       {/* 7 · Team — blu medio, schede con foto grande */}
-      <Section id="team" labelledBy="team-title" className="tf-mid">
+      <Section id="team" labelledBy="team-title" className="tf-mid overflow-x-clip">
         <SectionHeading id="team-title" overline="Il team" title="Non è [da solo]" line="Collaboratori interni e partner esterni, sempre più dentro il team." align="center" />
-        <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
+        <RevealGroup className="mt-12 grid gap-5 max-sm:-mx-[var(--gutter)] max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:pb-3 max-sm:scroll-px-[var(--gutter)] sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
           {team.map((p) => (
-            <RevealItem key={p.name} y={24} className="h-full">
+            <RevealItem key={p.name} y={24} className="h-full max-sm:w-[80vw] max-sm:shrink-0 max-sm:snap-start">
               <Tilt max={5} className="h-full">
                 <article className="tf-card-dark group flex h-full flex-col overflow-hidden rounded-[1.75rem] transition-colors hover:border-gold-400/50">
                   <div className="relative aspect-[4/4.4] overflow-hidden bg-gradient-to-b from-cobalt-600 to-night">
