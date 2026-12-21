@@ -2,7 +2,7 @@ import Image from "next/image";
 import { site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { Section, SectionHeading } from "@/components/ui/Section";
-import { LoopVideo } from "@/components/ui/LoopVideo";
+import { InstagramProfileMock, TikTokProfileMock, YouTubeChannelMock } from "@/components/ui/SocialMocks";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -60,18 +60,15 @@ export function ContactLinks() {
                 <p className="text-[0.75rem] text-white/80 max-md:hidden">{f.instagram.handle}</p>
               </div>
             </div>
-            <div className="relative mt-4 flex h-48 max-md:hidden items-center justify-center overflow-hidden" aria-hidden="true">
-              <div className="relative w-[62%] -rotate-3 overflow-hidden rounded-xl border border-white/20 bg-white shadow-[0_12px_28px_-10px_rgb(0_0_0/0.7)]">
-                <Image src="/social/instagram-profile.webp" alt="" width={520} height={500} sizes="14rem" className="h-auto w-full" />
-              </div>
-              <div className="relative -ml-14 w-[38%] rotate-3 overflow-hidden rounded-[1.25rem] border-4 border-[#14101c] bg-black shadow-[0_14px_30px_-10px_rgb(0_0_0/0.8)]">
-                <LoopVideo className="block aspect-[400/766] w-full object-cover" src="/social/instagram-feed.mp4" poster="/social/instagram-profile.webp" />
+            <div className="relative mt-4 flex h-48 max-md:hidden items-end justify-center overflow-hidden" aria-hidden="true">
+              <div className="relative h-[13.5rem] w-[72%] translate-y-6 -rotate-2 overflow-hidden rounded-[1.25rem] border-4 border-[#14101c] shadow-[0_14px_30px_-10px_rgb(0_0_0/0.8)] transition-transform duration-[900ms] ease-out-expo group-hover/c:translate-y-3">
+                <InstagramProfileMock className="h-full" />
               </div>
             </div>
             <p className="mt-3 text-[0.8125rem] text-white/85 max-md:hidden">
               <strong className="font-display text-[0.9375rem] text-white">{f.instagram.stats[0]?.v}</strong> {f.instagram.stats[0]?.l} · {f.instagram.stats[1]?.v} {f.instagram.stats[1]?.l}
             </p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-white md:hidden">15,6K<span className="mt-1 block text-[0.6875rem] font-medium text-white/80">follower</span></p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-white md:hidden">{f.numbers.instagram.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-white/80">follower</span></p>
             <span className={`${cta} text-white max-md:hidden`}>
               {f.instagram.cta}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
@@ -91,8 +88,8 @@ export function ContactLinks() {
                 <p className="text-[0.75rem] text-fg-2 max-md:hidden">{f.tiktok.handle}</p>
               </div>
             </div>
-            <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/10 bg-white">
-              <Image src="/social/tiktok-profile.webp" alt="Profilo TikTok di Triskell Ecosystem: 2460 follower e 9916 mi piace" width={520} height={500} sizes="(min-width: 768px) 24rem, 90vw" className="h-auto w-full" />
+            <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/10">
+              <TikTokProfileMock className="h-full" />
             </div>
             <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">
               <strong className="font-display text-[0.9375rem] text-fg">{f.tiktok.stats[0]?.v}</strong> {f.tiktok.stats[0]?.l} · <strong className="font-display text-fg">{f.tiktok.stats[1]?.v}</strong> {f.tiktok.stats[1]?.l}
@@ -101,7 +98,7 @@ export function ContactLinks() {
               <Icon name="play" className="h-3 w-3 text-[#fe2c55]" fill="currentColor" />
               {f.tiktok.top}
             </p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">2.460<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">follower</span></p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{f.numbers.tiktok.followers}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">follower</span></p>
             <span className={`${cta} text-[#ff6b87] max-md:hidden`}>
               {f.tiktok.cta}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
@@ -121,11 +118,11 @@ export function ContactLinks() {
                 <p className="text-[0.75rem] text-fg-2 max-md:hidden">{f.youtube.subs}</p>
               </div>
             </div>
-            <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/15 bg-white">
-              <Image src="/social/youtube-channel.webp" alt="Anteprima del canale YouTube Triskell Ecosystem: 1K iscritti e 212 video" fill sizes="(min-width: 768px) 24rem, 90vw" className="object-cover object-left-top transition-transform duration-[900ms] ease-out-expo group-hover/c:scale-[1.04]" />
+            <div className="relative mt-4 h-48 max-md:hidden overflow-hidden rounded-xl border border-white/15">
+              <YouTubeChannelMock className="h-full" />
             </div>
             <p className="mt-3 text-[0.8125rem] text-fg-2 max-md:hidden">{f.youtube.text}</p>
-            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">1K<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">iscritti</span></p>
+            <p className="mt-2 font-display text-[1.375rem] font-bold leading-none text-fg md:hidden">{f.numbers.youtube.subs}<span className="mt-1 block text-[0.6875rem] font-medium text-fg-2">iscritti</span></p>
             <span className={`${cta} text-gold-200 max-md:hidden`}>
               {f.youtube.cta}
               <Icon name="arrow-up-right" className="h-3.5 w-3.5" />

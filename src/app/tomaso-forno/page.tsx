@@ -9,7 +9,7 @@ import { Section, SectionHeading } from "@/components/ui/Section";
 import { SectionGlow } from "@/components/ui/SectionGlow";
 import { HeroFx } from "@/components/ui/HeroFx";
 import { LightRays } from "@/components/ui/LightRays";
-import { LoopVideo } from "@/components/ui/LoopVideo";
+import { InstagramProfileMock } from "@/components/ui/SocialMocks";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { GoldText } from "@/components/ui/GoldText";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -26,14 +26,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/tomaso-forno" },
 };
 
-const stats = [
-  { value: 8, prefix: "+", suffix: "M€", label: "di vendite in un anno con Digital Coach", wide: true },
-  { value: 2, prefix: "+", suffix: "M€", label: "di budget ADV gestito in 3-4 anni" },
-  { value: 100, prefix: "+", suffix: "", label: "attività gestite in 4 anni con Triskell Agency" },
-  { value: 1, prefix: "+", suffix: "M", label: "di views in un mese con i canali social Triskell" },
-  { value: 500, suffix: "K", label: "firme online in poco più di un mese" },
-  { value: 50, suffix: "", label: "account pubblicitari gestiti in parallelo" },
-  { value: 10, prefix: "+", suffix: "", label: "imprenditori seguiti one-to-one in Academy" },
+/** Numeri chiave: ognuno legato all'attività da cui viene, con il logo in filigrana dietro al box. */
+type Stat = { value: number; prefix?: string; suffix: string; label: string; source: string; marks: string[]; bg: string; bgCls?: string; hot?: boolean };
+const stats: Stat[] = [
+  { value: 8, prefix: "+", suffix: "M€", label: "di vendite in un anno", source: "Digital Coach", marks: ["/logos/companies/digitalcoach-mark.webp"], bg: "/logos/companies/digitalcoach-mark.webp", bgCls: "rounded-full", hot: true },
+  { value: 500, suffix: "K", label: "firme online in poco più di un mese", source: "FutureVox", marks: ["/logos/companies/futurevox.webp"], bg: "/logos/companies/futurevox.webp" },
+  { value: 1, prefix: "+", suffix: "M", label: "di views nell'ultimo mese con i canali social Triskell", source: "Social Triskell", marks: ["/logos/tools/instagram.svg", "/logos/tools/youtube.svg", "/logos/tools/tiktok.svg"], bg: "/logos/tools/instagram.svg" },
+  { value: 50, prefix: "+", suffix: "", label: "account pubblicitari gestiti in parallelo", source: "Social Fit", marks: ["/logos/companies/socialfit.webp"], bg: "/logos/companies/socialfit.webp", bgCls: "rounded-[22%]" },
+  { value: 50, prefix: "+", suffix: "", label: "siti web, CRM e web app sviluppati", source: "Siti e web app", marks: ["/logos/tools/nextdotjs.svg", "/logos/tools/lovable.svg", "/logos/tools/wordpress.svg"], bg: "/logos/tools/lovable.svg" },
+  { value: 100, prefix: "+", suffix: "", label: "attività gestite in 4 anni", source: "Triskell Agency", marks: ["/brand/triskell-medallion-128.webp"], bg: "/brand/triskell-medallion-256.webp", bgCls: "rounded-full" },
+  { value: 10, prefix: "+", suffix: "", label: "imprenditori seguiti one-to-one", source: "Triskell Academy", marks: ["/brand/triskell-medallion-128.webp"], bg: "/brand/triskell-medallion-256.webp", bgCls: "rounded-full" },
+  { value: 2, prefix: "+", suffix: "M€", label: "di budget ADV gestito in 3-4 anni", source: "Meta e Google Ads", marks: ["/logos/tools/meta.svg", "/logos/tools/googleads.svg"], bg: "/logos/tools/meta.svg" },
 ];
 
 /** Le aziende del percorso: logo ufficiale dove c'è il file, altrimenti il nome in forma tipografica. */
@@ -55,9 +58,9 @@ const ytTop = [
 
 /** Reel Instagram e Shorts più visti (dati pubblici, dicembre 2026). */
 const shortsTop = [
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DgcTMnstPSW/", img: "/social/yt/s-zQh5H5XNnAU.webp", title: "Chi usa Claude sul serio ha installato questi 5 connettori", views: "37,7K", extra: "948 commenti" },
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhILUlgAwXK/", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Un batterio dalla pancia di una raganella contro il tumore", views: "31,5K", extra: "488 like" },
-  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhGS8C2zco1/", img: "/social/yt/s-sEheZcbLfDA.webp", title: "Ho chiesto a ChatGPT di vendere la roba che avevo in casa", views: "27,8K", extra: "131 commenti" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DgcTMnstPSW/", img: "/social/yt/s-zQh5H5XNnAU.webp", title: "Chi usa Claude sul serio ha installato questi 5 connettori", views: "100K", extra: "959 commenti" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhILUlgAwXK/", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Un batterio dalla pancia di una raganella contro il tumore", views: "32,5K", extra: "506 like" },
+  { kind: "ig" as const, href: "https://www.instagram.com/reel/DhGS8C2zco1/", img: "/social/yt/s-sEheZcbLfDA.webp", title: "Ho chiesto a ChatGPT di vendere la roba che avevo in casa", views: "30K", extra: "143 commenti" },
   { kind: "yt" as const, href: "https://www.youtube.com/shorts/jiIA2eXGs94", img: "/social/yt/s-jiIA2eXGs94.webp", title: "Claude ha appena ucciso gli architetti", views: "10,9K", extra: "YouTube Shorts" },
   { kind: "yt" as const, href: "https://www.youtube.com/shorts/JdV7PWI6scI", img: "/social/yt/s-JdV7PWI6scI.webp", title: "Dalla pancia di una rana, un batterio contro il tumore", views: "3,4K", extra: "YouTube Shorts" },
   { kind: "yt" as const, href: "https://www.youtube.com/shorts/HDfqacDx5Dk", img: "/social/yt/s-HDfqacDx5Dk.webp", title: "Due AI lasciate sole: cosa si dicono?", views: "3,1K", extra: "YouTube Shorts" },
@@ -82,7 +85,9 @@ const steps: Step[] = [
   { year: "2020–21", where: "Digital Coach", title: "Oltre 8 milioni di vendite in un anno", text: "Da Sales Manager a business intelligence e operatività, poi campagne e contenuti per l'Italia e la sede in Spagna.", icon: "graduation", chips: ["8M€+ in un anno", "IT + ES"] },
   { year: "~1 anno", where: "FutureVox · Genova", title: "Campagne che hanno cambiato le leggi", text: "Campagne politiche e petizioni con budget fino a 10.000 € al giorno.", icon: "megaphone", chips: ["500K firme", "10K€ / giorno"] },
   { year: "~1,5 anni", where: "Social Fit", title: "Fino a 50 account fitness in parallelo", text: "Campagne per palestre e coaching online, più academy e piattaforme: da WordPress al vibe coding con l'AI.", icon: "dumbbell", chips: ["50 account", "Academy online"] },
-  { year: "Dal 2023", where: "Triskell Ecosystem", title: "Competenze digitali, AI e persone", text: "Nasce Triskell Agency, un anno dopo Triskell Academy, oggi anche l'AI Lab.", icon: "rocket", chips: ["3 progetti", "Academy premium dal 2027"] },
+  { year: "2024", where: "Triskell Agency", title: "Nasce l'agenzia, con i primi 20 clienti", text: "Campagne, social, siti e AI per attività locali: i primi 20 clienti acquisiti nel primo anno, oggi soprattutto fitness e wellness.", icon: "target", chips: ["Primi 20 clienti", "Fitness e wellness"] },
+  { year: "2025", where: "Triskell Academy", title: "La formazione diventa un progetto", text: "Corsi registrati su AI e marketing e percorsi one-to-one per imprenditori. Nel 2027 la parte premium con le live.", icon: "graduation", chips: ["12 corsi", "10+ one-to-one"] },
+  { year: "Oggi", where: "Triskell Ecosystem", title: "Competenze digitali, AI e persone", text: "Agency, Academy e AI Lab insieme: agenti AI, automazioni e contenuti che ogni mese raggiungono oltre un milione di views.", icon: "rocket", chips: ["3 progetti", "1M+ views al mese"] },
 ];
 
 const projects = [
@@ -130,9 +135,9 @@ const clients = [
 /** Alcuni degli strumenti usati ogni giorno: loghi ufficiali (Simple Icons e Lobe Icons) in public/logos/tools. */
 const toolGroups: { title: string; icon: IconName; tools: { name: string; logo: string }[] }[] = [
   { title: "Advertising", icon: "target", tools: [{ name: "Meta Ads", logo: "meta" }, { name: "Google Ads", logo: "googleads" }, { name: "Google Analytics", logo: "googleanalytics" }, { name: "Tag Manager", logo: "googletagmanager" }, { name: "TikTok Ads", logo: "tiktok" }, { name: "Meta AI", logo: "metaai" }] },
-  { title: "AI e assistenti", icon: "sparkles", tools: [{ name: "ChatGPT", logo: "openai" }, { name: "Claude", logo: "claude-ai" }, { name: "Gemini", logo: "gemini" }, { name: "Grok", logo: "grok" }, { name: "NotebookLM", logo: "notebooklm" }, { name: "Kling", logo: "kling" }] },
+  { title: "AI e assistenti", icon: "sparkles", tools: [{ name: "ChatGPT", logo: "openai" }, { name: "Claude", logo: "claude-ai" }, { name: "Gemini", logo: "gemini" }, { name: "Grok", logo: "grok" }, { name: "NotebookLM", logo: "notebooklm" }, { name: "Kling", logo: "kling" }, { name: "Perplexity", logo: "perplexity" }, { name: "DeepSeek", logo: "deepseek" }, { name: "Mistral", logo: "mistral" }] },
   { title: "Vibe coding e siti", icon: "code", tools: [{ name: "Claude Code", logo: "claudecode" }, { name: "Codex", logo: "codex" }, { name: "Antigravity", logo: "antigravity" }, { name: "Lovable", logo: "lovable" }, { name: "Next.js", logo: "nextdotjs" }, { name: "Vercel", logo: "vercel" }, { name: "Supabase", logo: "supabase" }, { name: "GitHub", logo: "github" }, { name: "WordPress", logo: "wordpress" }] },
-  { title: "Agenti AI e automazioni", icon: "bot", tools: [{ name: "Grok Bot", logo: "grokbot" }, { name: "Muse", logo: "muse" }, { name: "n8n", logo: "n8n" }, { name: "Brevo", logo: "brevo" }, { name: "WhatsApp", logo: "whatsapp" }, { name: "Calendly", logo: "calendly" }] },
+  { title: "Agenti AI e automazioni", icon: "bot", tools: [{ name: "Grok Bot", logo: "grokbot" }, { name: "Muse", logo: "muse" }, { name: "Manus", logo: "manus" }, { name: "OpenClaw", logo: "openclaw" }, { name: "Make", logo: "make" }, { name: "n8n", logo: "n8n" }, { name: "Brevo", logo: "brevo" }, { name: "WhatsApp", logo: "whatsapp" }, { name: "Calendly", logo: "calendly" }] },
   { title: "Social e contenuti", icon: "clapperboard", tools: [{ name: "Instagram", logo: "instagram" }, { name: "Facebook", logo: "facebook" }, { name: "YouTube", logo: "youtube" }, { name: "TikTok", logo: "tiktok" }] },
 ];
 
@@ -151,8 +156,8 @@ const team: { name: string; role: string; text: string; photo?: string; href?: s
 ];
 
 const creators: { name: string; handle: string; href: string; photo?: string }[] = [
-  { name: "Leonardo Pippa", handle: "leonardo316p", href: "https://www.instagram.com/leonardo316p/" },
-  { name: "Matteo Miloni", handle: "scalaconmatte", href: "https://www.instagram.com/scalaconmatte/" },
+  { name: "Leonardo Pippa", handle: "leonardo316p", href: "https://www.instagram.com/leonardo316p/", photo: "/team/leonardo-pippa.webp" },
+  { name: "Matteo Milone", handle: "scalaconmatte", href: "https://www.instagram.com/scalaconmatte/", photo: "/team/matteo-milone.webp" },
 ];
 
 const initials = (name: string) =>
@@ -215,13 +220,32 @@ export default function TomasoPage() {
         <h2 id="numeri-title" className="sr-only">
           I numeri e le aziende del percorso
         </h2>
-        <RevealGroup className="grid grid-cols-2 gap-4 lg:grid-cols-4" stagger={0.06}>
-          {stats.map((s) => (
-            <RevealItem key={s.label} y={20} className={`tf-card-dark rounded-[1.5rem] p-5 sm:p-6 ${s.wide ? "col-span-2 bg-[radial-gradient(90%_120%_at_0%_0%,rgb(247_200_92/0.14),transparent_60%)]" : ""}`}>
-              <p className={`font-display font-bold leading-none text-gold-300 ${s.wide ? "text-[clamp(2.5rem,1.8rem+3vw,4rem)]" : "text-[clamp(2rem,1.5rem+2vw,3rem)]"}`}>
-                <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
-              </p>
-              <p className="mt-2 text-small text-fg-2">{s.label}</p>
+        <RevealGroup className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" stagger={0.06}>
+          {stats.map((s, i) => (
+            <RevealItem key={s.label} y={20} className="h-full">
+              <div className={`tf-stat group h-full ${s.hot ? "tf-stat-hot" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+                <span aria-hidden="true" className="tf-stat-mark">
+                  <Image src={s.bg} alt="" width={256} height={256} className={`h-full w-full object-contain ${s.bgCls ?? ""}`} />
+                </span>
+                <span aria-hidden="true" className="tf-stat-shine" />
+                <div className="relative flex h-full flex-col p-4 sm:p-6">
+                  <span className="inline-flex max-w-full items-center gap-1.5 self-start rounded-full border border-white/10 bg-white/[0.06] py-1 pl-1 pr-2.5 backdrop-blur">
+                    <span className="flex -space-x-1.5">
+                      {s.marks.map((m) => (
+                        <span key={m} className="grid h-6 w-6 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-[#0d2340]">
+                          <Image src={m} alt="" width={24} height={24} className={/socialfit|medallion|digitalcoach-mark/.test(m) ? "h-full w-full object-cover" : "h-[1.05rem] w-[1.05rem] object-contain"} />
+                        </span>
+                      ))}
+                    </span>
+                    <span className="truncate text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-white/80 max-sm:hidden">{s.source}</span>
+                  </span>
+                  <p className="mt-4 font-display text-[clamp(2.1rem,1.6rem+2.2vw,3.4rem)] font-bold leading-none tracking-[-0.03em] text-gold-300 drop-shadow-[0_0_24px_rgb(247_200_92/0.25)]">
+                    <CountUp value={s.value} prefix={s.prefix} suffix={s.suffix} />
+                  </p>
+                  <p className="mt-2 text-[0.8125rem] leading-snug text-fg-2 sm:text-small">{s.label}</p>
+                  <p className="mt-auto pt-3 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-gold-300/90 sm:hidden">{s.source}</p>
+                </div>
+              </div>
             </RevealItem>
           ))}
         </RevealGroup>
@@ -244,12 +268,13 @@ export default function TomasoPage() {
       <Section id="percorso" labelledBy="percorso-title" className="tf-white">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <SectionHeading id="percorso-title" overline="Il percorso" title="Passo dopo [passo]" line="Sei tappe, una competenza in più ogni volta. Scorri: ogni scheda si appoggia sulla precedente." />
+            <SectionHeading id="percorso-title" overline="Il percorso" title="Passo dopo [passo]" line="Otto tappe, una competenza in più ogni volta. Scorri: ogni scheda si appoggia sulla precedente." />
             <div className="mt-8 hidden gap-3 lg:grid">
               {[
-                { v: "6", l: "esperienze" },
+                { v: String(steps.length), l: "tappe del percorso" },
                 { v: "4", l: "agenzie e aziende" },
                 { v: "3", l: "progetti Triskell" },
+                { v: "2024", l: "nasce Triskell Agency" },
               ].map((x) => (
                 <div key={x.l} className="flex items-baseline gap-3 border-b border-line pb-3">
                   <span className="font-display text-[2rem] font-bold leading-none text-gold-300">{x.v}</span>
@@ -562,9 +587,9 @@ export default function TomasoPage() {
         </div>
         <HScroller label="Reel e Shorts più visti" className="mt-6" itemClassName="w-[min(13.5rem,62vw)]">
           {[
-            <div key="feed" className="h-full overflow-hidden rounded-[1.5rem] border-[5px] border-surface-3 bg-black">
-              <LoopVideo className="block aspect-[9/16] h-full w-full object-cover" src="/social/instagram-feed.mp4" poster="/social/instagram-profile.webp" />
-            </div>,
+            <a key="feed" href="https://www.instagram.com/triskell_ecosystem" target="_blank" rel="noopener noreferrer" aria-label="Profilo Instagram @triskell_ecosystem" className="block h-full overflow-hidden rounded-[1.5rem] border-[5px] border-surface-3 bg-black">
+              <InstagramProfileMock className="aspect-[9/16] h-full w-full" />
+            </a>,
             ...shortsTop.map((r) => (
               <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[9/16] overflow-hidden rounded-[1.5rem] border border-line-strong">
                 <Image src={r.img} alt="" fill sizes="13.5rem" className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
@@ -649,6 +674,24 @@ export default function TomasoPage() {
             </RevealItem>
           ))}
         </RevealGroup>
+        <Reveal y={18} className="mt-5">
+          <div className="tf-grow relative flex flex-col items-center gap-4 overflow-hidden rounded-[1.75rem] border border-dashed border-gold-400/45 bg-[linear-gradient(120deg,rgb(247_200_92/0.08),transparent_55%)] p-5 text-center sm:flex-row sm:p-6 sm:text-left">
+            <span aria-hidden="true" className="flex shrink-0 -space-x-3">
+              {["user", "users", "plus"].map((n, i) => (
+                <span key={n} className="tf-grow-dot grid h-12 w-12 place-items-center rounded-full border-2 border-[#0d2340] bg-surface-2 text-gold-300" style={{ "--i": i } as React.CSSProperties}>
+                  <Icon name={n as IconName} className="h-5 w-5" />
+                </span>
+              ))}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-[1.25rem] font-bold leading-tight text-fg">Altri collaboratori <span className="text-gold-300">in espansione</span></p>
+              <p className="mt-1 text-small text-fg-2">Il team si sta allargando: nuovi collaboratori entrano ogni mese nei progetti dei clienti, dell'Academy e dell'AI Lab.</p>
+            </div>
+            <Link href="/contatti" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold-400/60 px-4 py-2 text-small font-semibold text-gold-300 transition-colors hover:bg-gold-300/10">
+              Vuoi collaborare? <Icon name="arrow-up-right" className="h-4 w-4" />
+            </Link>
+          </div>
+        </Reveal>
       </Section>
 
       {/* 8 · Creator — scuro */}
