@@ -670,7 +670,7 @@ export const site = {
     line: "Tomaso guida strategia, advertising e AI. William costruisce siti ed esperienze digitali. Un team piccolo, che segue ogni cliente da vicino.",
     stats: [
       { value: 10, suffix: "+", label: "anni di marketing" },
-      { value: 50, suffix: "+", label: "clienti seguiti" },
+      { value: 100, suffix: "+", label: "clienti seguiti" },
       { value: 100, suffix: "K+", label: "lead generati" },
     ] satisfies Metric[],
     people: [
