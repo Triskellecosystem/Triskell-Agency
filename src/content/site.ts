@@ -917,7 +917,7 @@ export const site = {
               { title: "Formazione", text: "Academy: corsi pratici e video sul canale YouTube." },
             ],
           },
-          { id: "triskell", from: 0.69, to: 0.89, kicker: "In Triskell", title: "Strategia, clienti e metodo", text: "Segue la strategia dei clienti e coordina Agency e Academy.", stats: [{ value: "50+", label: "clienti seguiti" }, { value: "100K+", label: "lead generati" }, { value: "+5M€", label: "budget ADV gestito" }] },
+          { id: "triskell", from: 0.69, to: 0.89, kicker: "In Triskell", title: "Strategia, clienti e metodo", text: "Segue la strategia dei clienti e coordina Agency e Academy.", stats: [{ value: "100+", label: "clienti seguiti" }, { value: "100K+", label: "lead generati" }, { value: "+5M€", label: "budget ADV gestito" }] },
           { id: "chiusura", from: 0.92, to: 9, kicker: "Il suo contributo", title: "«L'AI ti permette di donare al mondo ogni idea che prima avresti messo nel cassetto.»", text: "In Triskell Ecosystem porta visione, metodo e crescita.", quote: true },
         ],
       },
