@@ -254,7 +254,7 @@ export const site = {
       { value: 100, prefix: "+", suffix: "K", label: "Lead generati per i clienti", icon: "users" },
       { value: 5, prefix: "+", suffix: "M€", label: "Budget pubblicitario gestito", icon: "target" },
       { value: 70, suffix: "+", label: "Progetti realizzati", icon: "rocket" },
-      { value: 50, suffix: "+", label: "Attività seguite", icon: "briefcase" },
+      { value: 100, suffix: "+", label: "Attività seguite", icon: "briefcase" },
       { value: 10, suffix: "+", label: "Anni di esperienza", icon: "award" },
       { value: 100, suffix: "K+", label: "Persone ci seguono sui social", icon: "share" },
     ] satisfies Array<Metric & { icon: IconName }>,

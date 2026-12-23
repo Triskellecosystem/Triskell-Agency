@@ -39,10 +39,10 @@ function getData(t: T) {
     { value: 500, suffix: "K", label: t("firme online in poco più di un mese"), source: t("FutureVox"), marks: ["/logos/companies/futurevox.webp"], bg: "/logos/companies/futurevox.webp" },
     { value: 1, prefix: "+", suffix: "M", label: t("di views nell'ultimo mese con i canali social Triskell"), source: t("Social Triskell"), marks: ["/logos/tools/instagram.svg", "/logos/tools/youtube.svg", "/logos/tools/tiktok.svg"], bg: "/logos/tools/instagram.svg" },
     { value: 50, prefix: "+", suffix: "", label: t("account pubblicitari gestiti in parallelo"), source: t("Social Fit"), marks: ["/logos/companies/socialfit.webp"], bg: "/logos/companies/socialfit.webp", bgCls: "rounded-[22%]" },
-    { value: 50, prefix: "+", suffix: "", label: t("siti web, CRM e web app sviluppati"), source: t("Siti e web app"), marks: ["/logos/tools/nextdotjs.svg", "/logos/tools/lovable.svg", "/logos/tools/wordpress.svg"], bg: "/logos/tools/lovable.svg" },
+    { value: 70, prefix: "+", suffix: "", label: t("siti web, CRM e web app sviluppati"), source: t("Siti e web app"), marks: ["/logos/tools/nextdotjs.svg", "/logos/tools/lovable.svg", "/logos/tools/wordpress.svg"], bg: "/logos/tools/lovable.svg" },
     { value: 100, prefix: "+", suffix: "", label: t("attività gestite in 4 anni"), source: t("Triskell Agency"), marks: ["/brand/triskell-medallion-128.webp"], bg: "/brand/triskell-medallion-256.webp", bgCls: "rounded-full" },
     { value: 10, prefix: "+", suffix: "", label: t("imprenditori seguiti one-to-one"), source: t("Triskell Academy"), marks: ["/brand/triskell-medallion-128.webp"], bg: "/brand/triskell-medallion-256.webp", bgCls: "rounded-full" },
-    { value: 2, prefix: "+", suffix: "M€", label: t("di budget ADV gestito in 3-4 anni"), source: t("Meta e Google Ads"), marks: ["/logos/tools/meta.svg", "/logos/tools/googleads.svg"], bg: "/logos/tools/meta.svg" },
+    { value: 5, prefix: "+", suffix: "M€", label: t("di budget ADV gestito in 3-4 anni"), source: t("Meta e Google Ads"), marks: ["/logos/tools/meta.svg", "/logos/tools/googleads.svg"], bg: "/logos/tools/meta.svg" },
   ];
 
   /** Le aziende del percorso: logo ufficiale dove c'è il file, altrimenti il nome in forma tipografica. */
@@ -541,7 +541,7 @@ export function TomasoProfile({ lang = "it" }: { lang?: Lang }) {
               {[
                 { v: "1M+", l: t("views negli ultimi 28 giorni") },
                 { v: "1.000+", l: t("commenti su un post") },
-                { v: "2M€+", l: t("di budget ADV gestito") },
+                { v: "5M€+", l: t("di budget ADV gestito") },
               ].map((x) => (
                 <RevealItem key={x.l} y={16} className="tf-card-dark rounded-2xl p-4">
                   <p className="font-display text-[clamp(1.375rem,1.1rem+1vw,1.875rem)] font-bold leading-none text-gold-300">{x.v}</p>
