@@ -892,7 +892,7 @@ export const site = {
         tone: "azure",
         layout: "left",
         cutout: "/team/tomaso-cut.webp",
-        scene: "/team/tomaso-close.webp",
+        scene: "/team/tomaso-close-2.webp",
         camera: [
           { at: 0.0, u: 0.5, v: 0.5, tz: 0, ry: -12, rx: 0, scene: 0 },
           { at: 0.17, u: 0.5, v: 0.5, tz: 60, ry: -6, rx: 0, scene: 0 },
