@@ -201,15 +201,15 @@ export default function PalestrePage() {
           <Reveal y={16} blur={0} className="fit-answer relative mt-14 overflow-hidden rounded-3xl p-8 text-center sm:p-12">
             <FitGrid cell={40} density={0.06} />
             <p className="relative text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fit-300">Come lavoriamo</p>
-            <p className="fit-h relative mx-auto mt-4 max-w-4xl text-[clamp(1.6rem,1.1rem+2.2vw,3rem)] leading-[1.04] text-white">
-              Il marketing da solo non basta.<br /> Serve <G>un sistema</G>.
+            <p className="fit-h relative mx-auto mt-4 max-w-6xl text-[clamp(1.6rem,1.1rem+2.2vw,3rem)] leading-[1.04] text-white">
+              Il marketing da solo <span className="whitespace-nowrap">non basta.</span><br /> Serve <G>un sistema</G>.
             </p>
             <ol className="relative mt-8 grid gap-3 text-left md:grid-cols-3">
               {fit.steps.map((s, i) => (
                 <li key={s.title} className={`rounded-2xl p-5 sm:p-6 ${i === 1 ? "bg-fit-300 text-black shadow-[0_0_44px_-10px_#a6ff00]" : "fit-card"}`}>
                   <span className={`fit-num block text-[2.25rem] leading-none ${i === 1 ? "!bg-none !text-black ![-webkit-text-fill-color:#000] ![text-shadow:none]" : ""}`}>0{i + 1}</span>
                   <span className={`mt-4 block text-[1.125rem] font-bold leading-tight ${i === 1 ? "text-black" : "text-white"}`}>{s.title}</span>
-                  <span className={`mt-2.5 !block text-[0.9375rem] leading-relaxed ${i === 1 ? "text-black/80" : "text-white/70"}`}>{s.text}</span>
+                  <span className={`mt-2.5 !block text-[0.9375rem] leading-relaxed ${i === 1 ? "font-medium text-black" : "text-white/70"}`}>{s.text}</span>
                 </li>
               ))}
             </ol>
@@ -292,7 +292,7 @@ export default function PalestrePage() {
         <div className="container-x relative grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
           <Reveal y={12} blur={0}>
             <Kicker>Perché solo fitness</Kicker>
-            <Title id="fit-know">La tua palestra? <G>La capiamo già</G>.</Title>
+            <Title id="fit-know">La tua palestra? <G>Sappiamo già come farla crescere</G>.</Title>
             <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">Chi segue ogni tipo di attività, con te parte da zero. Noi no: sappiamo cosa succede tra una prova gratuita e un abbonamento firmato.</p>
           </Reveal>
           <Reveal y={0} blur={0}>

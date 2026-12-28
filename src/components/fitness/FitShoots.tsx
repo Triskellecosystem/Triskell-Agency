@@ -49,11 +49,11 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
       {heading && <div className="mb-8 text-center [&_h2]:mx-auto">{heading}</div>}
 
       {/* 1 · VENIAMO NOI */}
-      <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10">
-        <div>
+      <div>
+        <div className="mx-auto flex flex-col items-center text-center">
           <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={noi.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 1 · {noi.label}</p>
           <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{noi.title}</h3>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-4 flex flex-col gap-x-7 gap-y-2 text-left sm:flex-row sm:flex-wrap sm:justify-center">
             {noi.points.map((p) => (
               <li key={p} className="flex items-center gap-3 text-[0.9375rem] text-white/80">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>{p}
@@ -61,12 +61,12 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
             ))}
           </ul>
         </div>
-        <div className="mx-auto grid w-full max-w-[min(48rem,100%)] grid-cols-2 gap-4">
+        <div className="mt-7 grid w-full gap-4 sm:grid-cols-2 lg:gap-6">
           {noi.clips.map((c) => <Clip key={c.src} c={c} sound={sound === c.src} onSound={() => toggle(c.src)} />)}
         </div>
       </div>
 
-      <div className="my-10 flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-white/45">
+      <div className="my-12 flex items-center gap-4 text-[0.75rem] font-bold uppercase tracking-[0.2em] text-white/45">
         <span className="h-px flex-1 bg-gradient-to-r from-transparent to-fit-300/40" />oppure<span className="h-px flex-1 bg-gradient-to-l from-transparent to-fit-300/40" />
       </div>
 
@@ -87,7 +87,7 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
             <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Prenota la call gratuita
           </Link>
         </div>
-        <div className="fit-ba mx-auto grid w-full max-w-[30rem] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+        <div className="fit-ba mx-auto grid w-full max-w-[44rem] grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
           <div>
             <p className="mb-2 text-center text-[0.6875rem] font-bold uppercase tracking-[0.18em] text-white/55">Prima</p>
             <Clip c={tu.clips[0]!} sound={sound === tu.clips[0]!.src} onSound={() => toggle(tu.clips[0]!.src)} />
