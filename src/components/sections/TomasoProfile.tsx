@@ -148,7 +148,7 @@ function getData(t: T) {
   const team: { name: string; role: string; text: string; photo?: string; href?: string; link?: string; tag: string }[] = [
     { name: "William Argintieri", role: t("Web Designer & Creative Developer"), tag: t("LyamFlow"), text: t("Progetta e sviluppa siti ed esperienze digitali su misura."), photo: "/team/william-close.webp", href: "https://lyamflow.com", link: "lyamflow.com" },
     { name: "Cian Pacifico", role: t("Partner storico · Marketer"), tag: t("Dal 2019"), text: t("Con Tomaso ha fondato 10x Marketing Lab. 400+ progetti in 11 paesi, anche per Beast Philanthropy, la fondazione di MrBeast."), photo: "/team/cian-pacifico.webp", href: "https://cianpacifico.com", link: "cianpacifico.com" },
-    { name: "Greg Ragusa", role: t("Esperto YouTube"), tag: t("60 canali"), text: t("Oltre 100.000 € in 2 anni con la YouTube Automation e un canale a 200.000+ visualizzazioni in 28 giorni."), photo: "/team/greg-ragusa.webp", href: "https://www.youtube.com/@GregRagusaYoutube", link: "@GregRagusaYoutube" },
+    { name: "Gregorio Ragusa", role: t("Crescita organica e viralità"), tag: t("60 canali"), text: t("Legge dati e trend per far crescere i canali in modo organico. Oltre 100.000 € in 2 anni con la YouTube Automation e un canale a 200.000+ visualizzazioni in 28 giorni."), photo: "/team/greg-ragusa.webp", href: "https://www.youtube.com/@GregRagusaYoutube", link: "@GregRagusaYoutube" },
     { name: "Edoardo Giani", role: t("Partner"), tag: t("Partner"), text: t("Collabora con il team sui progetti dei clienti."), photo: "/team/edoardo-giani.webp", href: "https://www.instagram.com/edoardo.giani/", link: "@edoardo.giani" },
   ];
 

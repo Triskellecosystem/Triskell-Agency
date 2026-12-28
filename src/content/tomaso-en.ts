@@ -254,10 +254,10 @@ const EN: Record<string, string> = {
   "Dal 2019": "Since 2019",
   "Con Tomaso ha fondato 10x Marketing Lab. 400+ progetti in 11 paesi, anche per Beast Philanthropy, la fondazione di MrBeast.":
     "Co-founded 10x Marketing Lab with Tomaso. 400+ projects in 11 countries, including for Beast Philanthropy, MrBeast's foundation.",
-  "Esperto YouTube": "YouTube expert",
+  "Crescita organica e viralità": "Organic growth & virality",
   "60 canali": "60 channels",
-  "Oltre 100.000 € in 2 anni con la YouTube Automation e un canale a 200.000+ visualizzazioni in 28 giorni.":
-    "Over €100,000 in 2 years with YouTube Automation, and a channel that hit 200,000+ views in 28 days.",
+  "Legge dati e trend per far crescere i canali in modo organico. Oltre 100.000 € in 2 anni con la YouTube Automation e un canale a 200.000+ visualizzazioni in 28 giorni.":
+    "Reads data and trends to grow channels organically. Over €100,000 in 2 years with YouTube Automation, and a channel that hit 200,000+ views in 28 days.",
   Partner: "Partner",
   "Collabora con il team sui progetti dei clienti.": "Works with the team on client projects.",
   "Altri collaboratori": "More collaborators",
