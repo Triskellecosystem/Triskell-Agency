@@ -77,7 +77,7 @@ export default function PalestrePage() {
   const cases = site.results.items.filter((c) => FIT_CASES.includes(c.id)).sort((a, b) => FIT_CASES.indexOf(a.id) - FIT_CASES.indexOf(b.id));
   const wa = site.brand.whatsapp;
   return (
-    <div className="fit fit-page">
+    <div className="fit fit-page text-pretty">
       <FitScrollLit />
       <FitOptin />
       {/* barra in alto, al posto del menu del sito */}
@@ -293,14 +293,14 @@ export default function PalestrePage() {
           <Reveal y={12} blur={0}>
             <Kicker>Perché solo fitness</Kicker>
             <Title id="fit-know">La tua palestra? <G>Sappiamo già come farla crescere</G>.</Title>
-            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">Chi segue ogni tipo di attività, con te parte da zero. Noi no: sappiamo cosa succede tra una prova gratuita e un abbonamento firmato.</p>
+            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">Chi segue ogni tipo di attività, con te parte da zero. Noi no: sappiamo come si passa dalla prova gratuita all&apos;abbonamento.</p>
           </Reveal>
           <Reveal y={0} blur={0}>
             <ul className="grid gap-3">
               {fit.know.map((k, i) => (
                 <li key={k} className="fit-slide fit-card flex items-center gap-4 rounded-xl p-4 sm:px-5" style={{ "--i": i, "--dir": 1 } as React.CSSProperties}>
                   <Icon name="check" className="h-7 w-7 shrink-0 rounded-full bg-fit-300 p-1.5 text-black" strokeWidth={3.6} />
-                  <span className="text-[1rem] font-bold leading-snug text-white">{k}</span>
+                  <span className="text-balance text-[1rem] font-bold leading-snug text-white">{k}</span>
                 </li>
               ))}
             </ul>
@@ -318,7 +318,7 @@ export default function PalestrePage() {
               heading={
                 <>
                   <Kicker>Le riprese</Kicker>
-                  <Title id="fit-shoot" className="!text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Veniamo noi in palestra <G>o registri tu</G>: decidi tu.</Title>
+                  <Title id="fit-shoot" className="!text-[clamp(1.75rem,1.2rem+2vw,2.75rem)]">Due modi per girare <G>i tuoi video</G>.</Title>
                 </>
               }
             />
@@ -334,7 +334,7 @@ export default function PalestrePage() {
           <Reveal y={12} blur={0} className="text-center">
             <Kicker>I numeri delle palestre che seguiamo</Kicker>
             <Title id="fit-numbers" className="mx-auto max-w-3xl">Ecco cosa possiamo <G>portarti</G>.</Title>
-            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Prima guardiamo la tua palestra, la tua zona e chi hai intorno. Poi costruiamo il piano insieme a te.</p>
+            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Prima guardiamo la tua palestra, la tua zona e chi hai intorno. Poi costruiamo il piano insieme.</p>
           </Reveal>
           <Reveal y={0} blur={0} className="mt-12">
             <ul className="fit-helix mx-auto grid max-w-4xl grid-cols-2 gap-3 lg:grid-cols-4">

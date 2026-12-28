@@ -18,7 +18,7 @@ export const fit = {
 
   /** Perché solo fitness: cosa sappiamo già di una palestra. */
   know: [
-    "Sappiamo quando spingere le iscrizioni e come muoverci nei mesi vuoti",
+    "Sappiamo quando spingere e cosa fare nei mesi vuoti",
     "Non spendiamo budget su corsi già al completo",
     "Ragioniamo in prove, abbonamenti e rinnovi",
     "Palestre seguite a Varese, Lecco, Monza e Avellino",

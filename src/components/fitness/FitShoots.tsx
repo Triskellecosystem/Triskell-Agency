@@ -7,8 +7,8 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 
 type Clip = { src: string; poster: string; tag: string; wide: boolean };
 const MODES: Array<{ id: string; icon: IconName; label: string; title: string; points: string[]; clips: Clip[] }> = [
-  { id: "noi", icon: "camera", label: "Veniamo noi in palestra", title: "Giriamo noi, tu alleni", points: ["Riprese professionali in palestra", "Coach, attrezzi e clienti veri", "Montaggio e pubblicazione inclusi"], clips: [{ src: "/video/riprese-1.mp4", poster: "/video/riprese-1.jpg", tag: "Dietro le quinte", wide: true }, { src: "/video/riprese-2.mp4", poster: "/video/riprese-2.jpg", tag: "Sul set", wide: true }] },
-  { id: "tu", icon: "smartphone", label: "Registri tu", title: "Registri tu, al resto pensiamo noi", points: ["Script pronti da leggere", "Indicazioni su luce e inquadrature", "Editing professionale fatto da noi"], clips: [{ src: "/video/fit-raw.mp4", poster: "/video/fit-raw.jpg", tag: "Girato da te", wide: false }, { src: "/video/fit-edited.mp4", poster: "/video/fit-edited.jpg", tag: "Editato da noi", wide: false }] },
+  { id: "noi", icon: "camera", label: "Veniamo noi in palestra", title: "Tu alleni, noi giriamo.", points: ["Riprese professionali", "Coach e clienti veri", "Montaggio e pubblicazione"], clips: [{ src: "/video/riprese-1.mp4", poster: "/video/riprese-1.jpg", tag: "Dietro le quinte", wide: true }, { src: "/video/riprese-2.mp4", poster: "/video/riprese-2.jpg", tag: "Sul set", wide: true }] },
+  { id: "tu", icon: "smartphone", label: "Registri tu", title: "Con il telefono. Al resto pensiamo noi.", points: ["Script pronti da leggere", "Indicazioni su luce e inquadrature", "Editing professionale fatto da noi"], clips: [{ src: "/video/fit-raw.mp4", poster: "/video/fit-raw.jpg", tag: "Girato da te", wide: false }, { src: "/video/fit-edited.mp4", poster: "/video/fit-edited.jpg", tag: "Editato da noi", wide: false }] },
 ];
 
 /** Un video nel suo formato originale, senza audio all'inizio e con il pulsante per attivarlo. */
@@ -39,6 +39,19 @@ function Clip({ c, sound, onSound }: { c: Clip; sound: boolean; onSound: () => v
   );
 }
 
+/** Titolo di una modalità: icona, nome e una riga sotto. */
+function ModeTitle({ icon, label, title }: { icon: IconName; label: string; title: string }) {
+  return (
+    <div className="flex shrink-0 items-center gap-4">
+      <span className="fit-ico grid h-14 w-14 shrink-0 place-items-center rounded-2xl"><Icon name={icon} className="h-7 w-7" strokeWidth={2} /></span>
+      <div>
+        <h3 className="fit-h text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white sm:whitespace-nowrap">{label}</h3>
+        <p className="mt-1.5 text-[1rem] font-semibold text-fit-300">{title}</p>
+      </div>
+    </div>
+  );
+}
+
 /** Riprese: le due modalità una sotto l'altra, già visibili senza cliccare. In "Registri tu" il prima → dopo affiancato. */
 export function FitShoots({ heading }: { heading?: React.ReactNode }) {
   const [sound, setSound] = useState<string | null>(null);
@@ -46,14 +59,13 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
   const [noi, tu] = [MODES[0]!, MODES[1]!];
   return (
     <div>
-      {heading && <div className="mb-8 text-center [&_h2]:mx-auto">{heading}</div>}
+      {heading && <div className="mb-10 text-center lg:mb-14 [&_h2]:mx-auto">{heading}</div>}
 
       {/* 1 · VENIAMO NOI */}
       <div>
-        <div className="mx-auto flex flex-col items-center text-center">
-          <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={noi.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 1 · {noi.label}</p>
-          <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{noi.title}</h3>
-          <ul className="mt-4 flex flex-col gap-x-7 gap-y-2 text-left sm:flex-row sm:flex-wrap sm:justify-center">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <ModeTitle icon={noi.icon} label={noi.label} title={noi.title} />
+          <ul className="flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:flex-wrap">
             {noi.points.map((p) => (
               <li key={p} className="flex items-center gap-3 text-[0.9375rem] text-white/80">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>{p}
@@ -73,9 +85,8 @@ export function FitShoots({ heading }: { heading?: React.ReactNode }) {
       {/* 2 · REGISTRI TU: prima → dopo */}
       <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-10">
         <div>
-          <p className="fit-tab fit-tab--on inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[0.8125rem] font-bold"><Icon name={tu.icon} className="h-4 w-4" strokeWidth={2.2} />Opzione 2 · {tu.label}</p>
-          <h3 className="fit-h mt-4 text-[clamp(1.3rem,1.1rem+0.9vw,1.85rem)] leading-[1.05] text-white">{tu.title}</h3>
-          <ul className="mt-4 space-y-2">
+          <ModeTitle icon={tu.icon} label={tu.label} title={tu.title} />
+          <ul className="mt-6 space-y-2">
             {tu.points.map((p) => (
               <li key={p} className="flex items-center gap-3 text-[0.9375rem] text-white/80">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-fit-300/15 text-fit-300"><Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} /></span>{p}
