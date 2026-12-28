@@ -101,7 +101,7 @@ export function TeamIntro() {
             <span ref={arrow} aria-hidden="true" className="ti-arrow"><Icon name="arrow-down" className="h-7 w-7" /></span>
             <div ref={frame} className="ti-frame">
               <div data-img="" className="absolute inset-0 origin-[50%_40%] will-change-transform">
-                <Image src="/team/team-3b.webp" alt="Tomaso Forno (founder, marketing e AI), Gregorio Ragusa (crescita organica e viralità) e William Argintieri (web designer e creative developer) alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="object-contain" />
+                <Image src="/team/team-3c.webp" alt="Tomaso Forno (founder, marketing e AI), Gregorio Ragusa (crescita organica e viralità) e William Argintieri (web designer e creative developer) alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="object-contain" />
               </div>
               <span ref={sweep} aria-hidden="true" className="ti-sweep" />
             </div>
