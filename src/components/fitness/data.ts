@@ -2,14 +2,48 @@ import type { IconName } from "@/components/ui/Icon";
 
 /** Contenuti della landing palestre (pagina non collegata dal sito: si raggiunge solo dal link diretto). */
 export const fit = {
+  /** Chi non siamo: le alternative che una palestra ha già provato. */
+  others: [
+    { who: "L'agenzia tuttofare", title: "Un cliente vale l'altro.", text: "Stesso piano per la palestra, il dentista e il negozio di scarpe. Come funziona la tua sala, glielo insegni tu." },
+    { who: "L'amico che fa i social", title: "Pubblica quando ha tempo.", text: "Una grafica oggi, una storia tra due settimane. E i corsi restano mezzi vuoti." },
+    { who: "L'agenzia delle slide", title: "Tanti grafici, poche iscrizioni.", text: "Report pieni di parole inglesi, ma nessuno ti dice quanti abbonamenti sono entrati." },
+  ],
+
+  /** Il sistema in tre passi. */
+  steps: [
+    { title: "Ti scopre chi abita vicino", text: "Le campagne fanno conoscere la tua palestra a persone della zona che oggi non sanno che esisti." },
+    { title: "Capisce cosa trova da te", text: "Coach, ambiente, risultati: i video mostrano com'è allenarsi lì, prima ancora di entrare." },
+    { title: "Prova, si iscrive, resta", text: "La segretaria AI lo contatta, tu lo accogli in sala. E ogni mese contiamo insieme i nuovi abbonamenti." },
+  ],
+
+  /** Perché solo fitness: cosa sappiamo già di una palestra. */
+  know: [
+    "Sappiamo quando spingere le iscrizioni e come muoverci nei mesi vuoti",
+    "Non spendiamo budget su corsi già al completo",
+    "Ragioniamo in prove, abbonamenti e rinnovi",
+    "Palestre seguite a Varese, Lecco, Monza e Avellino",
+  ],
+
+  /** Gli strumenti che mettiamo in campo. */
+  system: [
+    { icon: "megaphone", title: "Facebook e Instagram Ads", text: "La tua palestra davanti a chi vive in zona." },
+    { icon: "search", title: "Google Ads", text: "Ti trova chi sta già cercando dove allenarsi." },
+    { icon: "wand", title: "Video creati con l'AI", text: "Spot e reel d'effetto, senza fermare la sala per girare." },
+    { icon: "user", title: "Avatar AI", text: "Un volto digitale che presenta corsi e offerte al posto tuo." },
+    { icon: "globe", title: "Sito web", text: "Corsi, orari, coach e prova gratuita da richiedere online." },
+    { icon: "send", title: "Email marketing", text: "Offerte, rinnovi e un messaggio a chi non si vede da un po'." },
+    { icon: "bot", title: "Segretaria AI", text: "Scrive su WhatsApp a ogni contatto, anche la sera." },
+    { icon: "database", title: "CRM", text: "Sai chi richiamare, chi ha provato e chi si è iscritto." },
+  ] satisfies Array<{ icon: IconName; title: string; text: string }>,
+
   /** Oggi → Con Triskell Fitness: ogni problema accanto al vantaggio che lo risolve. */
   compare: [
     { icon: "calendar", now: "Pieno a settembre, vuoto a luglio", next: "Contatti nuovi ogni mese, anche d'estate, con campagne sempre attive" },
     { icon: "smartphone", now: "Social fatti quando c'è tempo", next: "Contenuti pianificati ogni settimana, con script pronti e riprese" },
-    { icon: "megaphone", now: "Pubblicità che non porta abbastanza risultati", next: "Campagne Meta e Google mirate sulla tua zona, ottimizzate ogni settimana e misurate al centesimo" },
+    { icon: "megaphone", now: "Soldi spesi in pubblicità senza sapere cosa torna", next: "Campagne Meta e Google mirate sulla tua zona, ottimizzate ogni settimana e misurate al centesimo" },
     { icon: "phone", now: "Contatti che nessuno richiama", next: "La segretaria AI scrive a ogni contatto in pochi secondi, anche la sera" },
     { icon: "chart", now: "Non sai quanto ti costa un iscritto", next: "Report mensile: costo per contatto, prove prenotate e iscrizioni" },
-    { icon: "users", now: "Concorrenza a ogni angolo", next: "Un profilo che ti fa scegliere, non solo trovare" },
+    { icon: "users", now: "Concorrenza a ogni angolo", next: "Lavoriamo con una sola palestra per zona: la tua, non quella accanto" },
   ] satisfies Array<{ icon: IconName; now: string; next: string }>,
 
   numbers: [
@@ -50,6 +84,7 @@ export const fit = {
   },
 
   faq: [
+    { q: "Ho già provato con un'agenzia e non è servito. Cosa cambia?", a: "Partiamo dai tuoi incassi, non dai post. Guardiamo la palestra, la zona e i concorrenti, poi costruiamo il piano insieme a te. E ogni mese guardiamo i numeri insieme: costo per contatto, prove prenotate e iscrizioni." },
     { q: "Funziona anche per una palestra piccola?", a: "Sì: la maggior parte dei nostri clienti fitness sono palestre e studi locali. Le campagne lavorano sulla tua zona, quindi conta essere i più convincenti lì, non essere grandi." },
     { q: "Quanto devo investire in pubblicità?", a: "Dipende dalla zona e dagli obiettivi. Nei nostri casi fitness il budget va da circa 200–250€ a circa 700€ al mese, a parte il nostro lavoro. Lo definiamo insieme in call." },
     { q: "Devo registrare io i video?", a: "Scegli tu: veniamo noi in palestra a girare, oppure registri tu con script pronti e indicazioni passo passo. L'editing lo facciamo sempre noi." },

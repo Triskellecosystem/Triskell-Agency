@@ -45,12 +45,19 @@ function GoogleG() {
   );
 }
 
+interface ReviewsProps {
+  title?: string;
+  line?: string;
+  /** Nomi da mostrare per primi; le altre restano in "Leggi tutte". */
+  first?: string[];
+}
+
 /**
  * Recensioni in home: a sinistra le due video-recensioni dello stesso cliente (ForMe Fitness) in un unico player a
  * "storie" (1 Davide → 2 Fabio, si passa avanti o indietro, a fine video parte il successivo); a destra il riepilogo
  * Google 5,0 e le recensioni vere che scorrono, con "Leggi tutte" che le apre tutte.
  */
-export function Reviews() {
+export function Reviews({ title = "Cosa dicono [i nostri clienti]", line = "Video veri e recensioni Google: parlano le persone che seguiamo.", first = [] }: ReviewsProps) {
   const [cur, setCur] = useState(0);
   const [prog, setProg] = useState(0);
   const [muted, setMuted] = useState(true);
@@ -85,12 +92,14 @@ export function Reviews() {
   }, [cur]);
 
   const go = (i: number) => setCur((i + VIDEOS.length) % VIDEOS.length);
-  const shown = all ? REVIEWS : REVIEWS.slice(0, 4);
+  const rank = (n: string) => (first.includes(n) ? first.indexOf(n) : first.length);
+  const sorted = [...REVIEWS].sort((a, b) => rank(a.name) - rank(b.name));
+  const shown = all ? sorted : sorted.slice(0, 4);
 
   return (
     <Section id="recensioni" labelledBy="recensioni-title" className="overflow-hidden">
       <SectionGlow />
-      <SectionHeading id="recensioni-title" overline="Recensioni" title="Cosa dicono [i nostri clienti]" line="Video veri e recensioni Google: parlano le persone che seguiamo." align="center" />
+      <SectionHeading id="recensioni-title" overline="Recensioni" title={title} line={line} align="center" />
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
         {/* video-storie dello stesso cliente */}
         <Reveal y={20} blur={0}>

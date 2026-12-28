@@ -104,13 +104,13 @@ export default function PalestrePage() {
           <div>
             <Reveal y={12} blur={0}><Kicker>Per palestre e centri fitness</Kicker></Reveal>
             <Reveal y={18} blur={6} delay={0.1}>
-              <h1 id="fit-title" className="fit-h mt-5 text-[clamp(2.1rem,1.2rem+3.4vw,4.25rem)] leading-[0.94] text-white">
-                <span className="whitespace-nowrap">Hai un&apos;attività</span> di fitness e vuoi <G>più clienti</G>?
+              <h1 id="fit-title" className="fit-h mt-5 text-[clamp(2.1rem,1.2rem+2.9vw,3.75rem)] leading-[0.94] text-white">
+                Seguiamo solo palestre che vogliono <G>più clienti ogni mese</G>.
               </h1>
             </Reveal>
             <Reveal y={12} blur={0} delay={0.2}>
               <p className="fit-sub-hero mt-6 max-w-xl text-[clamp(1rem,0.9rem+0.4vw,1.25rem)] leading-relaxed text-white/75">
-                Siamo la soluzione al tuo caso: <strong className="text-white">social, campagne e automazioni pensati solo per il fitness</strong>, con risultati misurati su palestre vere.
+                <strong className="text-white">Campagne, video, segretaria AI e CRM</strong> lavorano insieme: portano persone a provare la tua palestra e ti aiutano a trasformarle in iscritti.
               </p>
             </Reveal>
             <Reveal y={12} blur={0} delay={0.3} className="mt-8 flex flex-wrap gap-3">
@@ -123,7 +123,7 @@ export default function PalestrePage() {
             </Reveal>
             <Reveal y={10} blur={0} delay={0.4}>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.875rem] text-white/60 fit-desk-only">
-                {["Call gratuita di 30 minuti", "Casi studio solo fitness", "Nessun impegno"].map((x) => (
+                {["Call gratuita di 30 minuti", "Una sola palestra per zona", "Nessun impegno"].map((x) => (
                   <li key={x} className="flex items-center gap-1.5"><Icon name="check" className="h-4 w-4 text-fit-300" strokeWidth={3} />{x}</li>
                 ))}
               </ul>
@@ -160,6 +160,32 @@ export default function PalestrePage() {
         </div>
       </div>
 
+      {/* NON PER TUTTI */}
+      <section aria-labelledby="fit-only" className="fit-bg-dots relative isolate overflow-hidden py-16 lg:py-24">
+        <div className="container-x">
+          <Reveal y={12} blur={0} className="mx-auto max-w-3xl text-center">
+            <Kicker>Chi non siamo</Kicker>
+            <Title id="fit-only">Non lavoriamo <G>con chiunque</G>.</Title>
+            <p className="mx-auto mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-white/75">Settembre pieno, luglio vuoto, prove prenotate e mai fatte, abbonamenti in scadenza: una palestra ha le sue regole. Noi lavoriamo su quelle, e partiamo da un numero solo: <strong className="text-white">quanto incassi</strong>.</p>
+          </Reveal>
+          <Reveal y={0} blur={0} className="mx-auto mt-9 max-w-5xl">
+            <ul className="grid gap-3 md:grid-cols-3">
+              {fit.others.map((c, i) => (
+                <li key={c.who} className="fit-pop" style={{ "--i": i } as React.CSSProperties}>
+                  <div className="fit-card h-full rounded-2xl p-5 sm:p-6">
+                    <p className="flex items-center gap-2 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-[#ff7a6a]"><Icon name="close" className="h-3.5 w-3.5 shrink-0" strokeWidth={3.2} />{c.who}</p>
+                    <h3 className="fit-h mt-4 text-[1.375rem] leading-[1.08] text-white">{c.title}</h3>
+                    <p className="mt-3 text-[0.9375rem] leading-relaxed text-white/70">{c.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <Sep />
+
       {/* DOVE SEI ORA → DOVE PUOI ARRIVARE */}
       <section aria-labelledby="fit-pains" className="fit-bg-beams relative isolate overflow-hidden py-20 lg:py-28">
         <div className="fit-squares" aria-hidden="true" />
@@ -174,12 +200,21 @@ export default function PalestrePage() {
           </Reveal>
           <Reveal y={16} blur={0} className="fit-answer relative mt-14 overflow-hidden rounded-3xl p-8 text-center sm:p-12">
             <FitGrid cell={40} density={0.06} />
-            <p className="relative text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fit-300">Noi rispondiamo a una domanda sola</p>
+            <p className="relative text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fit-300">Come lavoriamo</p>
             <p className="fit-h relative mx-auto mt-4 max-w-4xl text-[clamp(1.6rem,1.1rem+2.2vw,3rem)] leading-[1.04] text-white">
-              «Come faccio ad avere <G>più clienti</G> ogni mese?»
+              Il marketing da solo non basta.<br /> Serve <G>un sistema</G>.
             </p>
+            <ol className="relative mt-8 grid gap-3 text-left md:grid-cols-3">
+              {fit.steps.map((s, i) => (
+                <li key={s.title} className={`rounded-2xl p-5 sm:p-6 ${i === 1 ? "bg-fit-300 text-black shadow-[0_0_44px_-10px_#a6ff00]" : "fit-card"}`}>
+                  <span className={`fit-num block text-[2.25rem] leading-none ${i === 1 ? "!bg-none !text-black ![-webkit-text-fill-color:#000] ![text-shadow:none]" : ""}`}>0{i + 1}</span>
+                  <span className={`mt-4 block text-[1.125rem] font-bold leading-tight ${i === 1 ? "text-black" : "text-white"}`}>{s.title}</span>
+                  <span className={`mt-2.5 !block text-[0.9375rem] leading-relaxed ${i === 1 ? "text-black/80" : "text-white/70"}`}>{s.text}</span>
+                </li>
+              ))}
+            </ol>
             <Link href="#contatti" className="fit-btn fit-btn--pulse relative mt-7">
-              <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Scoprilo in una call gratuita
+              <Icon name="calendar" className="h-5 w-5" strokeWidth={2.2} /> Scopri come in una call gratuita
             </Link>
           </Reveal>
         </div>
@@ -217,8 +252,61 @@ export default function PalestrePage() {
 
       {/* RECENSIONI */}
       <div className="fit-bg-glow fit-reviews">
-        <Reviews />
+        <Reviews
+          title="Noi siamo di parte. [Senti loro.]"
+          line="Video veri e recensioni Google di chi lavora con noi."
+          first={["Davide Rosignoli", "Mia Perna", "Alex", "Kristian di Lillo"]}
+        />
       </div>
+
+      <Sep />
+
+      {/* IL SISTEMA COMPLETO */}
+      <section aria-labelledby="fit-system" className="fit-bg-rays relative isolate overflow-hidden py-16 lg:py-24">
+        <div className="fit-squares" aria-hidden="true" />
+        <div className="container-x relative">
+          <Reveal y={12} blur={0} className="mx-auto max-w-3xl text-center">
+            <Kicker>Cosa mettiamo in campo</Kicker>
+            <Title id="fit-system">Gli strumenti giusti per <G>riempire la palestra</G>.</Title>
+          </Reveal>
+          <Reveal y={0} blur={0} className="mx-auto mt-9 max-w-5xl">
+            <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {fit.system.map((c, i) => (
+                <li key={c.title} className="fit-pop" style={{ "--i": i } as React.CSSProperties}>
+                  <div className="fit-card h-full rounded-2xl p-4 sm:p-5">
+                    <span className="fit-ico grid h-10 w-10 place-items-center rounded-lg"><Icon name={c.icon} className="h-5 w-5" strokeWidth={2.2} /></span>
+                    <p className="mt-3 text-[1rem] font-bold leading-tight text-white">{c.title}</p>
+                    <p className="mt-1.5 text-[0.8125rem] leading-snug text-white/70 sm:text-[0.875rem]">{c.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <Sep />
+
+      {/* PERCHÉ SOLO FITNESS */}
+      <section aria-labelledby="fit-know" className="fit-bg-glow relative isolate overflow-hidden py-16 lg:py-24">
+        <div className="container-x relative grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <Reveal y={12} blur={0}>
+            <Kicker>Perché solo fitness</Kicker>
+            <Title id="fit-know">La tua palestra? <G>La capiamo già</G>.</Title>
+            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/75">Chi segue ogni tipo di attività, con te parte da zero. Noi no: sappiamo cosa succede tra una prova gratuita e un abbonamento firmato.</p>
+          </Reveal>
+          <Reveal y={0} blur={0}>
+            <ul className="grid gap-3">
+              {fit.know.map((k, i) => (
+                <li key={k} className="fit-slide fit-card flex items-center gap-4 rounded-xl p-4 sm:px-5" style={{ "--i": i, "--dir": 1 } as React.CSSProperties}>
+                  <Icon name="check" className="h-7 w-7 shrink-0 rounded-full bg-fit-300 p-1.5 text-black" strokeWidth={3.6} />
+                  <span className="text-[1rem] font-bold leading-snug text-white">{k}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
 
       <Sep />
 
@@ -246,7 +334,7 @@ export default function PalestrePage() {
           <Reveal y={12} blur={0} className="text-center">
             <Kicker>I numeri delle palestre che seguiamo</Kicker>
             <Title id="fit-numbers" className="mx-auto max-w-3xl">Ecco cosa possiamo <G>portarti</G>.</Title>
-            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Grazie al nostro metodo: social, campagne e segretaria AI che lavorano insieme, gestiti da un solo team.</p>
+            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Prima guardiamo la tua palestra, la tua zona e chi hai intorno. Poi costruiamo il piano insieme a te.</p>
           </Reveal>
           <Reveal y={0} blur={0} className="mt-12">
             <ul className="fit-helix mx-auto grid max-w-4xl grid-cols-2 gap-3 lg:grid-cols-4">
@@ -279,7 +367,7 @@ export default function PalestrePage() {
             <Reveal y={12} blur={0}>
               <Kicker>Il nostro vantaggio competitivo</Kicker>
               <Title id="fit-ai" className="text-[clamp(1.9rem,1.3rem+2vw,3rem)]">La segretaria AI che <G>non ti fa perdere</G> nessun cliente.</Title>
-              <p className="mt-4 max-w-xl text-[1rem] text-white/70 fit-sub">Arriva un contatto dalla campagna: l&apos;assistente AI gli scrive subito su WhatsApp, raccoglie quando vuole essere richiamato e tu chiami un cliente già pronto.</p>
+              <p className="mt-4 max-w-xl text-[1rem] text-white/70 fit-sub">Un contatto che aspetta è un iscritto che può andare dal concorrente. L&apos;assistente AI gli scrive subito su WhatsApp, chiede quando vuole essere richiamato e tu chiami una persona già pronta.</p>
             </Reveal>
             <Reveal y={0} blur={0} className="mt-5">
               <dl className="grid max-w-md grid-cols-3 gap-2">
@@ -338,7 +426,7 @@ export default function PalestrePage() {
             <Reveal from="far-right" y={0} blur={0}>
               <Kicker>Il CRM per la tua palestra</Kicker>
               <Title id="fit-crm">Tutti i tuoi contatti <G>in un posto solo</G>.</Title>
-              <p className="mt-5 max-w-xl text-[1.0625rem] text-white/70 fit-sub">Il CRM è l&apos;archivio intelligente dei tuoi clienti: ogni persona che ti scrive finisce lì, con nome, provenienza e a che punto è. Così sai sempre chi richiamare, chi ha fatto la prova e chi si è iscritto.</p>
+              <p className="mt-5 max-w-xl text-[1.0625rem] text-white/70 fit-sub">Basta nomi persi tra chat, fogli e post-it. Chi ti scrive finisce nel CRM, con nome, provenienza e a che punto è: sai sempre chi richiamare, chi ha fatto la prova e chi si è iscritto.</p>
             </Reveal>
             <Reveal y={0} blur={0} className="mt-7">
               <ul className="grid gap-2.5 sm:grid-cols-2">
@@ -386,8 +474,8 @@ export default function PalestrePage() {
         <div className="container-x relative grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <Reveal y={12} blur={0}>
             <Kicker>Call gratuita · 30 minuti</Kicker>
-            <Title id="fit-contact">Prenota la tua <G>call gratuita</G>.</Title>
-            <p className="mt-5 max-w-lg text-[1.0625rem] text-white/70 fit-sub">Lasciaci i tuoi dati: subito dopo ti mostriamo un video di 4 minuti su come portiamo nuovi iscritti alle palestre, e scegli quando sentirci.</p>
+            <Title id="fit-contact">Scopri come portare <G>nuovi iscritti</G> in palestra.</Title>
+            <p className="mt-5 max-w-lg text-[1.0625rem] text-white/70 fit-sub">In 30 minuti guardiamo insieme la tua situazione e ti diciamo da dove partire. Lasciaci i tuoi dati: subito dopo vedi un video di 4 minuti sul nostro metodo e scegli quando sentirci.</p>
             <ul className="mt-6 grid max-w-md gap-2.5">
               {(
                 [
