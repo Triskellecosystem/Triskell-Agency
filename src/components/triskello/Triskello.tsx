@@ -39,36 +39,11 @@ function Rich({ text }: { text: string }) {
 /** Triskello: lo stesso assistente AI del sito Triskell Ecosystem, in basso a destra. */
 export function Triskello() {
   const [open, setOpen] = useState(false);
-  const [hello, setHello] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("tk-triskello") === "1";
-    } catch {}
-    if (seen) return;
-    const t = window.setTimeout(() => setHello(true), 2500);
-    return () => window.clearTimeout(t);
-  }, []);
-
-  // su cellulare il fumetto copre parte della pagina: dopo qualche secondo si chiude da solo
-  useEffect(() => {
-    if (!hello || window.innerWidth >= 640) return;
-    const t = window.setTimeout(() => setHello(false), 8000);
-    // e appena si scorre la pagina, così non resta sopra ai contenuti
-    const y0 = window.scrollY;
-    const onScroll = () => Math.abs(window.scrollY - y0) > 120 && setHello(false);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [hello]);
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight });
@@ -81,13 +56,6 @@ export function Triskello() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
-
-  const dismiss = () => {
-    setHello(false);
-    try {
-      sessionStorage.setItem("tk-triskello", "1");
-    } catch {}
-  };
 
   const send = async (text: string) => {
     const q = text.trim();
@@ -198,19 +166,9 @@ export function Triskello() {
         </section>
       )}
 
-      {hello && !open && (
-        <div role="status" className="triski-bubble absolute bottom-[calc(100%+0.75rem)] right-0 w-[16rem] max-w-[calc(100vw-1.5rem)] rounded-2xl rounded-br-sm border border-azure-300/50 bg-night-raised/95 p-3.5 text-[0.875rem] leading-snug text-fg shadow-[0_16px_40px_-10px_rgb(0_0_0/0.8)] backdrop-blur">
-          <button type="button" onClick={dismiss} aria-label="Chiudi il messaggio" className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center after:absolute after:-inset-2.5 after:content-[''] rounded-full border border-line-strong bg-night text-[0.75rem] text-fg-2 hover:text-fg">×</button>
-          {TRISKELLO_HELLO}
-        </div>
-      )}
-
       <button
         type="button"
-        onClick={() => {
-          setOpen((o) => !o);
-          dismiss();
-        }}
+        onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Chiudi Triskello" : "Apri Triskello, l'assistente AI"}
         className="group/t relative grid h-[3.25rem] w-[3.25rem] place-items-center rounded-full border-2 border-azure-300/70 bg-night-raised/90 shadow-[0_10px_34px_-6px_rgb(0_0_0/0.8),0_0_30px_-6px_rgb(58_164_212/0.7)] backdrop-blur transition-[border-color,box-shadow,transform] duration-[var(--dur-base)] ease-out-expo hover:border-gold-300 hover:shadow-[0_10px_34px_-6px_rgb(0_0_0/0.8),0_0_36px_-4px_rgb(247_200_92/0.7)] sm:h-[4.75rem] sm:w-[4.75rem]"
