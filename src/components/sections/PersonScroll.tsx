@@ -27,7 +27,7 @@ function cameraAt(keys: CameraKey[], t: number) {
 
 /** Contenuto di una fase (stesso markup su desktop e telefono). */
 function PhaseContent({ ph, tone, big }: { ph: PersonPhase; tone: Person["tone"]; big?: boolean }) {
-  const accent = tone === "azure" ? "text-azure-300" : "text-ember-300";
+  const accent = { azure: "text-azure-300", red: "text-ember-300", green: "text-jade-300" }[tone];
   return (
     <div className="ps-card">
       <p className="flex items-center gap-2 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-gold-300">
@@ -56,7 +56,7 @@ function PhaseContent({ ph, tone, big }: { ph: PersonPhase; tone: Person["tone"]
       {ph.tags && (
         <ul className="mt-6 flex flex-wrap gap-2">
           {ph.tags.map((t) => (
-            <li key={t} className={cn("rounded-full border px-3.5 py-1.5 text-[0.8125rem] font-semibold", tone === "azure" ? "border-azure-300/50 text-azure-200" : "border-ember-300/50 text-ember-200")}>
+            <li key={t} className={cn("rounded-full border px-3.5 py-1.5 text-[0.8125rem] font-semibold", { azure: "border-azure-300/50 text-azure-200", red: "border-ember-300/50 text-ember-200", green: "border-jade-300/50 text-jade-200" }[tone])}>
               {t}
             </li>
           ))}
@@ -65,7 +65,7 @@ function PhaseContent({ ph, tone, big }: { ph: PersonPhase; tone: Person["tone"]
       {ph.blocks && (
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {ph.blocks.map((b, bi) => (
-            <li key={b.title} className={cn("rounded-xl border p-3 backdrop-blur-sm", tone === "azure" ? "border-azure-300/35 bg-azure-400/[0.07]" : "border-ember-300/35 bg-ember-400/[0.07]")}>
+            <li key={b.title} className={cn("rounded-xl border p-3 backdrop-blur-sm", { azure: "border-azure-300/35 bg-azure-400/[0.07]", red: "border-ember-300/35 bg-ember-400/[0.07]", green: "border-jade-300/35 bg-jade-400/[0.07]" }[tone])}>
               <p className="font-display text-[0.9375rem] font-semibold tracking-tight text-fg"><span className={cn("mr-2 font-mono text-[0.6875rem]", accent)}>{String(bi + 1).padStart(2, "0")}</span>{b.title}</p>
               <p className="mt-0.5 text-[0.8125rem] leading-snug text-fg-2">{b.text}</p>
             </li>

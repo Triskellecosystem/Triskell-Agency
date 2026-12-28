@@ -110,10 +110,10 @@ export function TeamIntro() {
               <span ref={sweep} aria-hidden="true" className="ti-sweep" />
               <div ref={labels} className="ti-labels">
                 {t.labels.map((l) => (
-                  <div key={l.name} className={cn("ti-label", l.side === "left" ? "text-left" : "text-right")}>
-                    <span className={cn("inline-block rounded-2xl border bg-night/75 px-3.5 py-2 backdrop-blur-md sm:px-5 sm:py-3", l.tone === "azure" ? "border-azure-300/60 shadow-[0_0_30px_-8px_rgb(42_144_195/0.7)]" : "border-ember-300/60 shadow-[0_0_30px_-8px_rgb(255_77_46/0.7)]")}>
+                  <div key={l.name} className={cn("ti-label", l.side === "left" ? "text-left" : l.side === "center" ? "text-center" : "text-right")}>
+                    <span className={cn("inline-block rounded-2xl border bg-night/75 px-3.5 py-2 backdrop-blur-md sm:px-5 sm:py-3", { azure: "border-azure-300/60 shadow-[0_0_30px_-8px_rgb(42_144_195/0.7)]", red: "border-ember-300/60 shadow-[0_0_30px_-8px_rgb(255_77_46/0.7)]", green: "border-jade-300/60 shadow-[0_0_30px_-8px_rgb(31_174_122/0.7)]" }[l.tone])}>
                       <span className="block font-display text-[0.9375rem] font-bold leading-tight text-fg sm:text-[1.25rem]">{l.name}</span>
-                      <span className={cn("block text-[0.6875rem] font-semibold uppercase tracking-[0.12em] sm:text-[0.75rem]", l.tone === "azure" ? "text-azure-300" : "text-ember-300")}>{l.role}</span>
+                      <span className={cn("hidden text-[0.6875rem] font-semibold uppercase tracking-[0.12em] sm:block sm:text-[0.75rem]", { azure: "text-azure-300", red: "text-ember-300", green: "text-jade-300" }[l.tone])}>{l.role}</span>
                     </span>
                   </div>
                 ))}

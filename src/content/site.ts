@@ -144,12 +144,15 @@ export interface CameraKey {
   scene: number;
 }
 
+/** Colore che identifica ogni persona del team. */
+export type PersonTone = "azure" | "red" | "green";
+
 export interface Person {
   id: string;
   name: string;
   short: string;
   role: string;
-  tone: "azure" | "red";
+  tone: PersonTone;
   /** Da che lato sta la figura su desktop. */
   layout: "left" | "right";
   /** Foto isolata dallo sfondo (PNG/WebP con alpha), proporzioni 2:3. */
@@ -875,6 +878,7 @@ export const site = {
       hint: "Scorri",
       labels: [
         { name: "Tomaso Forno", role: "Founder · Marketing e AI", tone: "azure", side: "left" },
+        { name: "Greg Ragusa", role: "Esperto YouTube", tone: "green", side: "center" },
         { name: "William Argintieri", role: "Web Designer & Creative Developer", tone: "red", side: "right" },
       ],
     },
@@ -919,6 +923,47 @@ export const site = {
           },
           { id: "triskell", from: 0.69, to: 0.89, kicker: "In Triskell", title: "Strategia, clienti e metodo", text: "Segue la strategia dei clienti e coordina Agency e Academy.", stats: [{ value: "100+", label: "clienti seguiti" }, { value: "100K+", label: "lead generati" }, { value: "+5M€", label: "budget ADV gestito" }] },
           { id: "chiusura", from: 0.92, to: 9, kicker: "Il suo contributo", title: "«L'AI ti permette di donare al mondo ogni idea che prima avresti messo nel cassetto.»", text: "In Triskell Ecosystem porta visione, metodo e crescita.", quote: true },
+        ],
+      },
+      {
+        id: "greg",
+        name: "Greg Ragusa",
+        short: "Greg",
+        role: "Esperto YouTube",
+        tone: "green",
+        layout: "right",
+        cutout: "/team/greg-cut.webp",
+        scene: "/team/greg-close.webp",
+        camera: [
+          { at: 0.0, u: 0.5, v: 0.42, tz: 260, ry: 12, rx: 0, scene: 0 },
+          { at: 0.17, u: 0.5, v: 0.5, tz: 40, ry: 6, rx: 0, scene: 0 },
+          { at: 0.34, u: 0.52, v: 0.3, tz: 420, ry: -9, rx: 1, scene: 0 },
+          { at: 0.46, u: 0.52, v: 0.2, tz: 700, ry: -11, rx: 2, scene: 0 },
+          { at: 0.6, u: 0.52, v: 0.19, tz: 760, ry: 5, rx: 2, scene: 0 },
+          { at: 0.67, u: 0.5, v: 0.5, tz: 120, ry: 0, rx: 0, scene: 0 },
+          { at: 0.78, u: 0.5, v: 0.5, tz: 60, ry: -4, rx: 0, scene: 1 },
+          { at: 0.88, u: 0.5, v: 0.5, tz: 110, ry: 4, rx: 0, scene: 1 },
+          { at: 1.0, u: 0.5, v: 0.5, tz: 0, ry: 0, rx: 0, scene: 1 },
+        ],
+        phases: [
+          { id: "intro", from: 0.0, to: 0.19, kicker: "Esperto YouTube", title: "Greg Ragusa", text: "Segue la parte YouTube di Triskell Ecosystem. Porta nel team l'esperienza di chi i canali li ha costruiti e fatti crescere davvero.", tags: ["YouTube", "YouTube Automation", "Crescita dei canali"] },
+          { id: "numeri", from: 0.22, to: 0.43, kicker: "I numeri", title: "60 canali seguiti", text: "Oltre 100.000 € in 2 anni con la YouTube Automation, e un canale portato a più di 200.000 visualizzazioni in 28 giorni.", stats: [{ value: "60", label: "canali" }, { value: "100K€+", label: "in 2 anni" }, { value: "200K+", label: "views in 28 giorni" }] },
+          {
+            id: "competenze",
+            from: 0.46,
+            to: 0.65,
+            kicker: "Competenze",
+            title: "Il metodo YouTube",
+            text: "Quello che porta nei progetti, in quattro blocchi.",
+            blocks: [
+              { title: "Strategia del canale", text: "Nicchia, format e piano dei contenuti." },
+              { title: "YouTube Automation", text: "Canali che producono con un sistema, non a caso." },
+              { title: "Titoli e miniature", text: "Il pacchetto che fa cliccare il video." },
+              { title: "Analisi e crescita", text: "Dati alla mano, si tiene quello che funziona." },
+            ],
+          },
+          { id: "triskell", from: 0.69, to: 0.89, kicker: "In Triskell", title: "YouTube, dall'idea al canale che cresce", text: "Affianca Tomaso sui progetti YouTube dei clienti e sui canali di Triskell Ecosystem." },
+          { id: "chiusura", from: 0.92, to: 9, kicker: "Il suo contributo", title: "Canali che crescono con un metodo.", text: "In Triskell Ecosystem porta strategia e numeri del mondo YouTube." },
         ],
       },
       {

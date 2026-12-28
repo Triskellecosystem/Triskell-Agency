@@ -64,6 +64,12 @@
   --color-ember-500: #e63a1f;
   --color-ember-700: #7a1d12;
 
+  /* Verde "giada": identifica Greg (come lo sfondo delle sue foto) */
+  --color-jade-200: #a8f0d2;
+  --color-jade-300: #4fd6a2;
+  --color-jade-400: #1fae7a;
+  --color-jade-500: #12865c;
+
   /* Verde "fatto": spunte e stato attivo dell'agente AI */
   --color-lime-300: #7fe0a0;
 

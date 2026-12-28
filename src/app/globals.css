@@ -787,6 +787,7 @@ li:hover > .slide-x .svc-card { animation-play-state: paused; }
    ========================================================================== */
 .ps { --tc: var(--color-azure-300); --tc2: var(--color-azure-400); --tg: rgb(42 144 195 / 0.5); }
 .ps[data-tone="red"] { --tc: var(--color-ember-300); --tc2: var(--color-ember-400); --tg: rgb(255 77 46 / 0.5); }
+.ps[data-tone="green"] { --tc: var(--color-jade-300); --tc2: var(--color-jade-400); --tg: rgb(31 174 122 / 0.5); }
 .ps { content-visibility: auto; contain-intrinsic-size: auto 100vw 560vh; }
 @media (max-width: 1023px) { .ps { contain-intrinsic-size: auto 100vw 320vh; } }
 .ps-track { height: 560vh; }
