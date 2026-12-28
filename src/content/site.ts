@@ -189,7 +189,7 @@ export const site = {
     description:
       "Triskell Agency porta più clienti alla tua attività: Meta Ads e Google Ads, social, siti web, CRM, automazioni e agenti AI. Deleghi tutto a noi.",
     url: "https://triskellagency.com", // TODO: dominio definitivo
-    email: "triskel.ecosystem@gmail.com",
+    email: "triskell.ecosystem@gmail.com",
     vat: "IT02759140995",
     owner: "Tomaso Forno",
     whatsapp: "https://wa.me/393484301500",
