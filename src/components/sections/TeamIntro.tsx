@@ -24,7 +24,7 @@ export function TeamIntro() {
   const t = site.about.intro;
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
-  const beam = useRef<HTMLSpanElement>(null);
+  const arrow = useRef<HTMLSpanElement>(null);
   const sweep = useRef<HTMLSpanElement>(null);
   const labels = useRef<HTMLDivElement>(null);
 
@@ -42,16 +42,13 @@ export function TeamIntro() {
       const r = tr.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
       const p = Math.min(1, Math.max(0, -r.top / span));
-      const e1 = smooth(0.02, 0.3, p); // la linea si allarga
-      const e2 = smooth(0.22, 0.62, p); // la finestra si apre
       const e3 = smooth(0.12, 0.9, p); // zoom/assestamento
-      fr.style.clipPath = `circle(${(4 + e1 * 10 + e2 * 66).toFixed(2)}% at 50% 50%)`;
-      fr.style.filter = `brightness(${(1 + (1 - e2) * 0.9).toFixed(2)})`;
+      // all'inizio niente foto, solo la freccia: la foto si apre da un rettangolo centrale mentre sfuma dentro
+      const o = smooth(0.08, 0.5, p);
+      fr.style.opacity = o.toFixed(3);
+      fr.style.clipPath = `inset(${((1 - o) * 30).toFixed(2)}% ${((1 - o) * 40).toFixed(2)}% round 1.25rem)`;
+      if (arrow.current) arrow.current.style.opacity = (1 - smooth(0.02, 0.2, p)).toFixed(3);
       if (img) img.style.transform = `scale(${(1.35 - e3 * 0.35).toFixed(3)})`;
-      if (beam.current) {
-        beam.current.style.opacity = (e1 * (1 - e2)).toFixed(3);
-        beam.current.style.transform = `translate(-50%, -50%) scale(${(0.18 + e1 * 0.22 + e2 * 1.3).toFixed(3)})`;
-      }
       if (sweep.current) {
         const s = smooth(0.5, 0.88, p);
         sweep.current.style.transform = `translateX(${(-120 + s * 260).toFixed(1)}%) skewX(-18deg)`;
@@ -101,7 +98,7 @@ export function TeamIntro() {
           </header>
 
           <div className="ti-wrap">
-            <span ref={beam} aria-hidden="true" className="ti-beam" />
+            <span ref={arrow} aria-hidden="true" className="ti-arrow"><Icon name="arrow-down" className="h-7 w-7" /></span>
             <div ref={frame} className="ti-frame">
               <div data-img="" className="absolute inset-0 origin-[50%_40%] will-change-transform">
                 <Image src="/team/team-3.webp" alt="Tomaso Forno, Gregorio Ragusa e William Argintieri alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="team-kenburns object-cover" />
