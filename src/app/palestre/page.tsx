@@ -105,7 +105,7 @@ export default function PalestrePage() {
             <Reveal y={12} blur={0}><Kicker>Per palestre e centri fitness</Kicker></Reveal>
             <Reveal y={18} blur={6} delay={0.1}>
               <h1 id="fit-title" className="fit-h mt-5 text-[clamp(2.1rem,1.2rem+2.9vw,3.75rem)] leading-[0.94] text-white">
-                Seguiamo solo palestre che vogliono <G>più clienti ogni mese</G>.
+                Seguiamo solo <G>palestre</G> che vogliono <G>più clienti ogni mese</G>.
               </h1>
             </Reveal>
             <Reveal y={12} blur={0} delay={0.2}>
@@ -199,7 +199,7 @@ export default function PalestrePage() {
             <FitCompare />
           </Reveal>
           <Reveal y={16} blur={0} className="fit-answer relative mt-14 overflow-hidden rounded-3xl p-8 text-center sm:p-12">
-            <FitGrid cell={40} density={0.06} />
+            <FitGrid cell={40} calm />
             <p className="relative text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-fit-300">Come lavoriamo</p>
             <p className="fit-h relative mx-auto mt-4 max-w-6xl text-[clamp(1.6rem,1.1rem+2.2vw,3rem)] leading-[1.04] text-white">
               Il marketing da solo <span className="whitespace-nowrap">non basta.</span><br /> Serve <G>un sistema</G>.
@@ -333,8 +333,8 @@ export default function PalestrePage() {
         <div className="container-x">
           <Reveal y={12} blur={0} className="text-center">
             <Kicker>I numeri delle palestre che seguiamo</Kicker>
-            <Title id="fit-numbers" className="mx-auto max-w-3xl">Ecco cosa possiamo <G>portarti</G>.</Title>
-            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70">Prima guardiamo la tua palestra, la tua zona e chi hai intorno. Poi costruiamo il piano insieme.</p>
+            <Title id="fit-numbers" className="mx-auto max-w-5xl">Ecco cosa possiamo <G>portarti</G>.</Title>
+            <p className="mx-auto mt-4 max-w-2xl text-[1rem] text-white/70"><span className="block text-balance">Prima guardiamo la tua palestra, la tua zona e chi hai intorno.</span><span className="mt-1 block text-balance">Poi costruiamo il piano insieme.</span></p>
           </Reveal>
           <Reveal y={0} blur={0} className="mt-12">
             <ul className="fit-helix mx-auto grid max-w-4xl grid-cols-2 gap-3 lg:grid-cols-4">

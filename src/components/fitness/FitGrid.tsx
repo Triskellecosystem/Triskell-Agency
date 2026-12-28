@@ -5,8 +5,9 @@ import { useEffect, useRef } from "react";
 /**
  * Sfondo a "quadratoni" verde fluo: griglia sottile, quadrati che si accendono da soli qua e là e una scia di
  * quadrati accesi che segue il mouse (o il dito). Canvas, si ferma quando non è sullo schermo.
+ * calm = pochi quadrati alla volta, che compaiono e svaniscono piano in dissolvenza.
  */
-export function FitGrid({ cell = 64, density = 0.035, className }: { cell?: number; density?: number; className?: string }) {
+export function FitGrid({ cell = 64, density = 0.035, calm = false, className }: { cell?: number; density?: number; calm?: boolean; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const cv = ref.current;
@@ -16,6 +17,8 @@ export function FitGrid({ cell = 64, density = 0.035, className }: { cell?: numb
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, cols = 0, rows = 0, dpr = 1, raf = 0, on = true, last = 0;
     let heat = new Float32Array(0);
+    let life = new Float32Array(0); // solo calm: avanzamento 0→1 della dissolvenza di ogni quadrato
+    let wait = 0;
     const size = () => {
       const r = cv.getBoundingClientRect();
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -24,6 +27,7 @@ export function FitGrid({ cell = 64, density = 0.035, className }: { cell?: numb
       const c = w < 640 ? cell * 0.75 : cell;
       cols = Math.ceil(w / c) + 1; rows = Math.ceil(h / c) + 1;
       heat = new Float32Array(cols * rows);
+      life = new Float32Array(cols * rows);
       return c;
     };
     let c = size();
@@ -39,19 +43,32 @@ export function FitGrid({ cell = 64, density = 0.035, className }: { cell?: numb
       ctx.clearRect(0, 0, w, h);
       // quadrati accesi
       const mob = w < 640;
-      if (!reduced && Math.random() < density * (dt / 16) * (mob ? 1.2 : 6)) {
+      if (calm) {
+        wait -= dt;
+        if (!reduced && wait <= 0) {
+          const k = Math.floor(Math.random() * life.length);
+          if (!life[k]) life[k] = 0.001;
+          wait = mob ? 1400 : 700;
+        }
+      } else if (!reduced && Math.random() < density * (dt / 16) * (mob ? 1.2 : 6)) {
         const k = Math.floor(Math.random() * heat.length);
         heat[k] = 0.55 + Math.random() * 0.45;
       }
       for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-        const k = j * cols + i, v = heat[k]!;
+        const k = j * cols + i;
+        let v = heat[k]!;
+        if (life[k]) {
+          v = Math.max(v, 0.7 * Math.sin(Math.PI * life[k]!) ** 2);
+          life[k] = life[k]! + dt / 6000;
+          if (life[k]! >= 1) life[k] = 0;
+        }
         if (v <= 0.01) continue;
         ctx.fillStyle = `rgba(166,255,0,${(v * (w < 640 ? 0.1 : 0.22)).toFixed(3)})`;
         ctx.fillRect(i * c + 1, j * c + 1, c - 2, c - 2);
         ctx.strokeStyle = `rgba(190,255,60,${(v * (w < 640 ? 0.35 : 0.7)).toFixed(3)})`;
         ctx.lineWidth = 1;
         ctx.strokeRect(i * c + 1.5, j * c + 1.5, c - 3, c - 3);
-        heat[k] = v * Math.pow(w < 640 ? 0.985 : 0.965, dt / 16);
+        heat[k] = heat[k]! * Math.pow(w < 640 ? 0.985 : 0.965, dt / 16);
       }
       // griglia
       ctx.strokeStyle = w < 640 ? "rgba(166,255,0,0.035)" : "rgba(166,255,0,0.07)";
@@ -79,6 +96,6 @@ export function FitGrid({ cell = 64, density = 0.035, className }: { cell?: numb
     window.addEventListener("pointermove", move, { passive: true });
     raf = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
-  }, [cell, density]);
+  }, [cell, density, calm]);
   return <canvas ref={ref} aria-hidden="true" className={className ?? "pointer-events-none absolute inset-0 h-full w-full"} />;
 }
