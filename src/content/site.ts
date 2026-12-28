@@ -891,7 +891,7 @@ export const site = {
         role: "Founder · Marketing e AI",
         tone: "azure",
         layout: "left",
-        cutout: "/team/tomaso-cut.webp",
+        cutout: "/team/tomaso-cut-2.webp",
         scene: "/team/tomaso-close-2.webp",
         camera: [
           { at: 0.0, u: 0.5, v: 0.5, tz: 0, ry: -12, rx: 0, scene: 0 },

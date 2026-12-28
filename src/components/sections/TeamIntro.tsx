@@ -48,7 +48,7 @@ export function TeamIntro() {
       fr.style.opacity = o.toFixed(3);
       fr.style.clipPath = `inset(${((1 - o) * 30).toFixed(2)}% ${((1 - o) * 40).toFixed(2)}% round 1.25rem)`;
       if (arrow.current) arrow.current.style.opacity = (1 - smooth(0.02, 0.2, p)).toFixed(3);
-      if (img) img.style.transform = `scale(${(1.35 - e3 * 0.35).toFixed(3)})`;
+      if (img) img.style.transform = `scale(${(1.12 - e3 * 0.12).toFixed(3)})`;
       if (sweep.current) {
         const s = smooth(0.5, 0.88, p);
         sweep.current.style.transform = `translateX(${(-120 + s * 260).toFixed(1)}%) skewX(-18deg)`;
@@ -101,20 +101,9 @@ export function TeamIntro() {
             <span ref={arrow} aria-hidden="true" className="ti-arrow"><Icon name="arrow-down" className="h-7 w-7" /></span>
             <div ref={frame} className="ti-frame">
               <div data-img="" className="absolute inset-0 origin-[50%_40%] will-change-transform">
-                <Image src="/team/team-3.webp" alt="Tomaso Forno, Gregorio Ragusa e William Argintieri alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="team-kenburns object-cover" />
+                <Image src="/team/team-3b.webp" alt="Tomaso Forno (founder, marketing e AI), Gregorio Ragusa (crescita organica e viralità) e William Argintieri (web designer e creative developer) alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="object-contain" />
               </div>
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" />
               <span ref={sweep} aria-hidden="true" className="ti-sweep" />
-              <div ref={labels} className="ti-labels">
-                {t.labels.map((l) => (
-                  <div key={l.name} className={cn("ti-label", l.side === "left" ? "text-left" : l.side === "center" ? "text-center" : "text-right")}>
-                    <span className={cn("inline-block rounded-2xl border bg-night/75 px-3.5 py-2 backdrop-blur-md sm:px-5 sm:py-3", { azure: "border-azure-300/60 shadow-[0_0_30px_-8px_rgb(42_144_195/0.7)]", red: "border-ember-300/60 shadow-[0_0_30px_-8px_rgb(255_77_46/0.7)]", green: "border-jade-300/60 shadow-[0_0_30px_-8px_rgb(31_174_122/0.7)]" }[l.tone])}>
-                      <span className="block font-display text-[0.9375rem] font-bold leading-tight text-fg sm:text-[1.25rem]">{l.name}</span>
-                      <span className={cn("hidden text-[0.6875rem] font-semibold uppercase tracking-[0.12em] sm:block sm:text-[0.75rem]", { azure: "text-azure-300", red: "text-ember-300", green: "text-jade-300" }[l.tone])}>{l.role}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
 

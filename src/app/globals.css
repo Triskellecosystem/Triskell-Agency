@@ -964,7 +964,7 @@ html[data-no-loader] .loader { display: none; }
 }
 @media (max-width: 767px) {
   /* Chi siamo: la foto del team è larga quanto il contenuto, quindi perfettamente centrata */
-  .ti-wrap, .ti-track .ti-wrap { width: 100%; aspect-ratio: 4 / 3; }
+  .ti-wrap, .ti-track .ti-wrap { width: 100%; aspect-ratio: 16 / 9; }
   /* risorse: il libro un po' più piccolo, così la prima schermata mostra già l'archivio */
   .book-stage { --bw: 11rem; --bh: 16.5rem; --bd: 1.8rem; }
 }
