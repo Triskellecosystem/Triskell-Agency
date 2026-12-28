@@ -104,7 +104,7 @@ export function TeamIntro() {
             <span ref={beam} aria-hidden="true" className="ti-beam" />
             <div ref={frame} className="ti-frame">
               <div data-img="" className="absolute inset-0 origin-[50%_40%] will-change-transform">
-                <Image src="/team/trio.webp" alt="Tomaso Forno, Gregorio Ragusa e William Argintieri alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="team-kenburns object-cover" />
+                <Image src="/team/team-3.webp" alt="Tomaso Forno, Gregorio Ragusa e William Argintieri alla scrivania, con il logo Triskell Ecosystem alle spalle" fill priority sizes="(min-width: 1024px) 64rem, 94vw" className="team-kenburns object-cover" />
               </div>
               <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/80 via-transparent to-transparent" />
               <span ref={sweep} aria-hidden="true" className="ti-sweep" />
