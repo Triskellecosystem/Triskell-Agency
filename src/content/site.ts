@@ -1102,7 +1102,7 @@ export const site = {
         suffix: "+",
         text: "persone ci seguono su tutti i nostri profili",
         chips: [
-          { label: "follower su Instagram", value: "16,7 mila" },
+          { label: "follower su Instagram", value: "17 mila" },
           { label: "follower su TikTok", value: "2,6 mila" },
           { label: "iscritti su YouTube", value: "1.520" },
           { label: "views negli ultimi 28 giorni", value: "1M+" },
@@ -1110,12 +1110,12 @@ export const site = {
       },
       /** Numeri dei profili per le anteprime disegnate (dati pubblici, dicembre 2026). */
       numbers: {
-        instagram: { posts: "43", followers: "16,7K", following: "137" },
+        instagram: { posts: "43", followers: "17K", following: "137" },
         tiktok: { following: "131", followers: "2,6K", likes: "11,2K", videos: "397" },
         youtube: { subs: "1,5K", videos: "282" },
       },
       youtube: { title: "Il nostro canale YouTube", text: "Tutorial e novità sull'AI, spiegati semplici.", cta: "Iscriviti al canale", subs: "1.520 iscritti · 282 video" },
-      instagram: { title: "Instagram", handle: "@triskell_ecosystem", text: "Idee, risultati e dietro le quinte.", cta: "Seguici su Instagram", stats: [{ v: "16,7 mila", l: "follower" }, { v: "43", l: "post" }] },
+      instagram: { title: "Instagram", handle: "@triskell_ecosystem", text: "Idee, risultati e dietro le quinte.", cta: "Seguici su Instagram", stats: [{ v: "17 mila", l: "follower" }, { v: "43", l: "post" }] },
       tiktok: { title: "TikTok", handle: "@triskell.ecosystem", text: "Video brevi sull'AI e sul business.", cta: "Seguici su TikTok", stats: [{ v: "2,6 mila", l: "follower" }, { v: "11,2 mila", l: "mi piace" }], top: "98.517 visualizzazioni sul video più visto" },
       academy: { title: "Triskell Academy", handle: "triskellacademy.com", text: "Corsi pratici su AI e marketing: 12 corsi e 141 lezioni.", cta: "Scopri l'Academy" },
       whatsapp: { title: "WhatsApp", text: "Scrivici: ti rispondiamo noi.", cta: "Scrivici ora" },

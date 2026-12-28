@@ -318,7 +318,7 @@ const EN: Record<string, string> = {
   "follower su Instagram": "Instagram followers",
   "follower su TikTok": "TikTok followers",
   "iscritti su YouTube": "YouTube subscribers",
-  "16,7 mila": "16.7K",
+  "17 mila": "17K",
   "2,6 mila": "2.6K",
   "11,2 mila": "11.2K",
   "Il nostro canale YouTube": "Our YouTube channel",
